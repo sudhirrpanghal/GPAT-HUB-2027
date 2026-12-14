@@ -1,0 +1,3157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPAT National CBT Examination Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ntaBlue: '#1a3c6e',
+            ntaDark: '#10284b',
+            ntaLight: '#eef4fc',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    .hidden { display: none !important; }
+    .bg-ntaBlue { background-color: #1a3c6e !important; }
+    .bg-ntaDark { background-color: #10284b !important; }
+    .text-ntaBlue { color: #1a3c6e !important; }
+    .border-ntaBlue { border-color: #1a3c6e !important; }
+    .hover\:bg-ntaDark:hover { background-color: #10284b !important; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* NTA Official Status Shapes */
+    .status-not-visited {
+      background-color: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+    .status-not-answered {
+      background-color: #dc2626;
+      color: #ffffff;
+      border: 1px solid #b91c1c;
+      border-radius: 6px 6px 14px 14px;
+    }
+    .status-answered {
+      background-color: #16a34a;
+      color: #ffffff;
+      border: 1px solid #15803d;
+      border-radius: 14px 14px 6px 6px;
+    }
+    .status-marked {
+      background-color: #7e22ce;
+      color: #ffffff;
+      border: 1px solid #6b21a8;
+      border-radius: 9999px;
+    }
+    .status-marked-answered {
+      background-color: #7e22ce;
+      color: #ffffff;
+      border: 1px solid #6b21a8;
+      border-radius: 9999px;
+      position: relative;
+    }
+    .status-marked-answered::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 11px;
+      height: 11px;
+      background-color: #22c55e;
+      border: 2px solid #ffffff;
+      border-radius: 9999px;
+    }
+    .palette-active-ring {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+      transform: scale(1.06);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col select-none">
+
+  <!-- ==================== 1. HOMEPAGE SCREEN ==================== -->
+  <div id="screen-home" class="min-h-screen flex flex-col">
+    <!-- Top Institutional Navbar -->
+    <header class="bg-ntaBlue text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white text-ntaBlue font-extrabold flex items-center justify-center text-lg shadow-sm">
+            Rx
+          </div>
+          <div>
+            <h1 class="text-base sm:text-xl font-bold tracking-tight">GPAT National CBT Examination Portal</h1>
+            <p class="text-xs text-blue-200">Graduate Pharmacy Aptitude Test • Official PYQ & Mock Simulator</p>
+          </div>
+        </div>
+        <nav class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium">
+          <a href="#test-hub" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition">Test Series</a>
+          <a href="#prep-guide" class="px-3 py-1.5 rounded-lg hover:bg-white/10 transition">GPAT Prep Guide</a>
+          <a href="#how-to-use" class="px-3 py-1.5 rounded-lg hover:bg-white/10 transition">How to Use</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="bg-gradient-to-br from-ntaBlue via-ntaDark to-slate-900 text-white py-10 sm:py-14 px-4 sm:px-6">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold">
+            <span>NBEMS / NTA Exam Pattern • +4 Correct / -1 Negative Marking</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Master GPAT with Real Computer-Based Exam Simulation
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+            Practice authentic Previous Year Questions (PYQs) and full-length mock tests inside a realistic 3-hour CBT environment complete with question status palette, instant jumping, detailed solutions, and GPAT Quick Tips.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="selectCategory('pyq', true)" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-lg transition cursor-pointer">
+              Explore GPAT PYQs &rarr;
+            </button>
+            <button onclick="selectCategory('mock', true)" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm transition cursor-pointer">
+              Attempt Mock Papers
+            </button>
+          </div>
+        </div>
+
+        <!-- Exam Blueprint Summary Card -->
+        <div class="lg:col-span-5 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 sm:p-6">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-blue-200 mb-4">Official Exam Blueprint</h3>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="bg-slate-950/40 rounded-xl p-3.5 border border-white/10">
+              <div class="text-xs text-slate-400">Duration</div>
+              <div class="text-lg font-extrabold text-white mt-0.5">180 Mins</div>
+            </div>
+            <div class="bg-slate-950/40 rounded-xl p-3.5 border border-white/10">
+              <div class="text-xs text-slate-400">Marking</div>
+              <div class="text-lg font-extrabold text-emerald-400 mt-0.5">+4 / -1</div>
+            </div>
+            <div class="bg-slate-950/40 rounded-xl p-3.5 border border-white/10">
+              <div class="text-xs text-slate-400">Mode</div>
+              <div class="text-lg font-extrabold text-amber-300 mt-0.5">Online CBT</div>
+            </div>
+            <div class="bg-slate-950/40 rounded-xl p-3.5 border border-white/10">
+              <div class="text-xs text-slate-400">Analytics</div>
+              <div class="text-lg font-extrabold text-blue-300 mt-0.5">Tips + Keys</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Homepage Content -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12 flex-1">
+
+      <!-- SECTION A: PRIMARY EXAM TILES (PYQ & MOCK PAPERS) -->
+      <section id="test-hub" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-ntaBlue">Step 1 • Select Examination Mode</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Choose Your Test Category</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500">Click a tile below to view available question papers</p>
+        </div>
+
+        <!-- Two Big Category Tiles -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Tile 1: GPAT PYQs -->
+          <div id="tile-pyq" onclick="selectCategory('pyq', false)" class="group cursor-pointer rounded-2xl bg-white border-2 border-ntaBlue shadow-md hover:shadow-xl transition p-6 sm:p-7 relative overflow-hidden">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-12 h-12 rounded-xl bg-blue-100 text-ntaBlue flex items-center justify-center font-extrabold text-xl">
+                PYQ
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                1 Paper Available
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-4 group-hover:text-ntaBlue transition">
+              GPAT Previous Year Question Papers
+            </h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Attempt actual GPAT exam papers year-wise with official answer keys, step-by-step solutions, and subject-specific Quick Tips.
+            </p>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-ntaBlue">
+              <span>Click to view Year-Wise Papers</span>
+              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </div>
+          </div>
+
+          <!-- Tile 2: GPAT Mock Papers -->
+          <div id="tile-mock" onclick="selectCategory('mock', false)" class="group cursor-pointer rounded-2xl bg-white border-2 border-slate-200 hover:border-purple-600 shadow-sm hover:shadow-xl transition p-6 sm:p-7 relative overflow-hidden">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-extrabold text-xl">
+                MT
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800">
+                Full Mock Ready
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-4 group-hover:text-purple-700 transition">
+              GPAT Full-Length Mock Papers
+            </h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Simulate full-syllabus GPAT practice tests designed to benchmark accuracy, negative marking discipline, and 3-hour speed.
+            </p>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-purple-700">
+              <span>Click to view Mock Test Series</span>
+              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-Drawer: Year-Wise GPAT PYQ Papers -->
+        <div id="panel-pyq-years" class="bg-white rounded-2xl border border-blue-200 shadow-sm p-6 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-ntaBlue">Previous Year Archive</span>
+              <h3 class="text-lg font-extrabold text-slate-900">Select GPAT PYQ Year to Attempt</h3>
+            </div>
+            <span class="text-xs text-slate-500">All papers include +4/-1 scoring &amp; post-exam Quick Tips</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- GPAT 2025 PYQ Tile (Active) -->
+            <div class="rounded-xl border-2 border-ntaBlue bg-blue-50/40 p-5 flex flex-col justify-between shadow-sm">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-ntaBlue text-white text-xs font-extrabold">GPAT 2025</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Live • Complete</span>
+                </div>
+                <h4 class="text-base font-extrabold text-slate-900 mt-3">GPAT 2025 Official PYQ Paper</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  114 Verified Questions extracted from the GPAT 2025 paper covering Jurisprudence, Pharmacognosy, Chemistry, Pharmaceutics &amp; Pharmacology.
+                </p>
+                <div class="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-slate-700">
+                  <span class="px-2 py-0.5 rounded bg-white border border-slate-200">114 Qs</span>
+                  <span class="px-2 py-0.5 rounded bg-white border border-slate-200">456 Marks</span>
+                  <span class="px-2 py-0.5 rounded bg-white border border-slate-200">180 Mins</span>
+                </div>
+              </div>
+              <button onclick="openPaperInstructions('GPAT 2025 Official PYQ Paper', 'pyq')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-ntaBlue hover:bg-ntaDark text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+                Attempt GPAT 2025 Paper &rarr;
+              </button>
+            </div>
+
+            <!-- GPAT 2024 PYQ Tile (Coming Soon) -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between opacity-80">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-700 text-white text-xs font-extrabold">GPAT 2024</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">Archive Slot</span>
+                </div>
+                <h4 class="text-base font-bold text-slate-800 mt-3">GPAT 2024 Official PYQ Paper</h4>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                  125 Questions • 500 Marks • 3 Hours CBT Format. Upload the 2024 PDF anytime to activate this slot.
+                </p>
+              </div>
+              <button disabled class="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-200 text-slate-500 font-semibold text-xs cursor-not-allowed">
+                Upload PDF to Unlock
+              </button>
+            </div>
+
+            <!-- GPAT 2023 PYQ Tile (Coming Soon) -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between opacity-80">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-700 text-white text-xs font-extrabold">GPAT 2023</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">Archive Slot</span>
+                </div>
+                <h4 class="text-base font-bold text-slate-800 mt-3">GPAT 2023 Official PYQ Paper</h4>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                  125 Questions • 500 Marks • 3 Hours CBT Format. Upload the 2023 PDF anytime to activate this slot.
+                </p>
+              </div>
+              <button disabled class="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-200 text-slate-500 font-semibold text-xs cursor-not-allowed">
+                Upload PDF to Unlock
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-Drawer: Mock Test Papers (Hidden by default until Mock Tile clicked) -->
+        <div id="panel-mock-papers" class="hidden bg-white rounded-2xl border border-purple-200 shadow-sm p-6 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-purple-700">Practice Mock Series</span>
+              <h3 class="text-lg font-extrabold text-slate-900">Select Full-Length Mock Test</h3>
+            </div>
+            <span class="text-xs text-slate-500">Timed 3-hour CBT simulation with negative marking</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="rounded-xl border-2 border-purple-600 bg-purple-50/40 p-5 flex flex-col justify-between shadow-sm">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-purple-700 text-white text-xs font-extrabold">MOCK TEST #01</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Live • Shuffled Order</span>
+                </div>
+                <h4 class="text-base font-extrabold text-slate-900 mt-3">GPAT All-India Full-Syllabus Mock Test 01</h4>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                  Randomized question sequence across all pharmacy subjects to test true recall without pattern bias under a strict 3-hour timer.
+                </p>
+                <div class="mt-3 flex flex-wrap gap-2 text-[11px] font-semibold text-slate-700">
+                  <span class="px-2 py-0.5 rounded bg-white border border-slate-200">114 Qs</span>
+                  <span class="px-2 py-0.5 rounded bg-white border border-slate-200">+4 / -1 Marking</span>
+                  <span class="px-2 py-0.5 rounded bg-white border border-slate-200">180 Mins</span>
+                </div>
+              </div>
+              <button onclick="openPaperInstructions('GPAT Full-Syllabus Mock Test 01', 'mock')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+                Start Mock Test 01 &rarr;
+              </button>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-700 text-white text-xs font-extrabold">MOCK TEST #02</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-bold">Upcoming</span>
+                </div>
+                <h4 class="text-base font-bold text-slate-800 mt-3">GPAT Pharmacology &amp; Medicinal Chemistry Booster</h4>
+                <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                  High-yield drug mechanisms, SAR, receptors, and classification mock test.
+                </p>
+              </div>
+              <button disabled class="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-200 text-slate-500 font-semibold text-xs cursor-not-allowed">
+                Coming Soon
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION B: GPAT PREPARATION GUIDE -->
+      <section id="prep-guide" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-ntaBlue">Exam Strategy &amp; Weightage</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Comprehensive Guide to Preparing for GPAT</h2>
+          <p class="text-sm text-slate-600 mt-1">High-yield subject breakdown, reference books, and negative-marking rules to target an All-India Top-500 rank.</p>
+        </div>
+
+        <!-- Subject Weightage Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-100">
+            <div class="flex items-center justify-between font-bold text-sm text-ntaBlue">
+              <span>1. Pharmaceutics &amp; Biopharmaceutics</span>
+              <span class="px-2 py-0.5 rounded bg-ntaBlue text-white text-xs">~30–35 Qs</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Focus on rheology, micromeritics (Carr's index, density methods), sterilization D/Z values, BCS classification, pharmacokinetics, and dosage form excipients.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-100">
+            <div class="flex items-center justify-between font-bold text-sm text-emerald-900">
+              <span>2. Pharmacology &amp; Toxicology</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-xs">~28–32 Qs</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Prioritize drug mechanisms of action, CYP450 inducers/inhibitors, receptor subtypes, antidotes, adverse effects, and clinical trial phases (NDA).
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-purple-50/60 border border-purple-100">
+            <div class="flex items-center justify-between font-bold text-sm text-purple-900">
+              <span>3. Organic &amp; Medicinal Chemistry</span>
+              <span class="px-2 py-0.5 rounded bg-purple-700 text-white text-xs">~25–30 Qs</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Master named reactions (Friedel-Crafts, Diels-Alder, Balz-Schiemann, Wurtz), stereochemistry (R/S, E/Z), heterocyclic pKa/Kb values, and steroid nuclei.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-100">
+            <div class="flex items-center justify-between font-bold text-sm text-amber-900">
+              <span>4. Pharmaceutical Analysis</span>
+              <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-xs">~10–12 Qs</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Revise UV &lambda;<sub>max</sub> values, Karl Fischer reagents, complexometric &amp; adsorption indicators (Fajan's), polarography (Ilkovic equation), and chromatography.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-100">
+            <div class="flex items-center justify-between font-bold text-sm text-rose-900">
+              <span>5. Pharmacognosy &amp; Phytochemistry</span>
+              <span class="px-2 py-0.5 rounded bg-rose-700 text-white text-xs">~10 Qs</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Memorize botanical families, alkaloid chemical tests (Borntrager's, Ferric chloride for meconic acid), tannins, and classical Ayurvedic formulations (Trikatu).
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-100 border border-slate-200">
+            <div class="flex items-center justify-between font-bold text-sm text-slate-900">
+              <span>6. Jurisprudence, Micro &amp; Biochem</span>
+              <span class="px-2 py-0.5 rounded bg-slate-700 text-white text-xs">~12–15 Qs</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Cover Drugs &amp; Cosmetics Act Schedules (H, G, P, F2, FF, Y, T), ICH stability zones, Chick-Martin disinfectant test, and biostatistics (t-test, Kruskal-Wallis).
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Golden Rules -->
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+          <h3 class="text-sm font-extrabold text-slate-900 mb-3">4 Golden Rules for Attempting the 3-Hour GPAT Exam</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700">
+            <div class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-ntaBlue text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span><strong>Three-Pass Approach:</strong> Solve 100% certain questions in Round 1 (first 75 mins), mark 50-50 elimination questions for Round 2, and avoid blind guessing to protect against <strong>-1 negative marking</strong>.</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-ntaBlue text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span><strong>Match-the-Following Leverage:</strong> Matching one or two confirmed pairs in Schedule or Drug-MOA questions often eliminates 3 out of 4 options immediately.</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-ntaBlue text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span><strong>Read "EXCEPT" &amp; "NOT" Carefully:</strong> Underline negative keywords mentally before choosing an option—especially in isomerism, indicator, and agonist/antagonist questions.</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-ntaBlue text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span><strong>Review Quick Tips Post-Exam:</strong> Every question in this portal includes a curated <em>GPAT Quick Tip</em> after submission—revise incorrect and unattempted tips to close concept gaps.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION C: HOW TO USE THIS PORTAL -->
+      <section id="how-to-use" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-ntaBlue">User Manual</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">How to Use This CBT Examination Website</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+            <div class="w-8 h-8 rounded-lg bg-ntaBlue text-white font-extrabold text-sm flex items-center justify-center mb-3">01</div>
+            <h3 class="font-bold text-sm text-slate-900">Select PYQ or Mock</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Choose between <strong>Previous Year Papers</strong> (e.g., GPAT 2025) or <strong>Mock Papers</strong> at the top, review the official instructions, enter your name, and begin.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+            <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center mb-3">02</div>
+            <h3 class="font-bold text-sm text-slate-900">Save or Mark for Review</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Click <strong>Save &amp; Next</strong> (turns green) to lock your response, or <strong>Mark for Review &amp; Next</strong> (turns purple) to revisit tricky questions later.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+            <div class="w-8 h-8 rounded-lg bg-purple-700 text-white font-extrabold text-sm flex items-center justify-center mb-3">03</div>
+            <h3 class="font-bold text-sm text-slate-900">Jump &amp; Track Progress</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Use the top <strong>Jump to Q#</strong> dropdown or the right-hand Question Palette to jump to any question, and monitor <strong>Attempted vs. Left</strong> live below each question.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70">
+            <div class="w-8 h-8 rounded-lg bg-amber-600 text-white font-extrabold text-sm flex items-center justify-center mb-3">04</div>
+            <h3 class="font-bold text-sm text-slate-900">Submit &amp; Study Quick Tips</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Click <strong>Submit Exam</strong> anytime to view your net score (<code>+4 / -1</code>), accuracy %, and filterable explanations with <strong>GPAT Quick Tips</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-6 px-4 text-center border-t border-slate-800">
+      GPAT National CBT Examination Portal • Built for Pharmacy Aspirants • Authentic +4 / -1 Computer-Based Testing Simulator
+    </footer>
+  </div>
+
+  <!-- ==================== 2. INSTRUCTION SCREEN ==================== -->
+  <div id="screen-instructions" class="hidden min-h-screen flex flex-col">
+    <header class="bg-ntaBlue text-white px-4 sm:px-6 py-3.5 shadow-md flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button onclick="goToHome()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition cursor-pointer">
+          &larr; Home
+        </button>
+        <div>
+          <h1 id="inst-paper-title" class="text-base sm:text-lg font-bold tracking-tight">GPAT 2025 Official PYQ Paper</h1>
+          <p class="text-xs text-blue-200">Computer Based Test (CBT) • General Instructions</p>
+        </div>
+      </div>
+      <div class="text-right text-xs sm:text-sm">
+        <span class="font-semibold text-amber-300">Duration: 180 Mins</span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-bold text-slate-800 text-base sm:text-lg">Please read the instructions carefully</h2>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-100 text-ntaBlue">Marking: +4 / -1</span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-5 text-sm text-slate-700 leading-relaxed max-h-[65vh] overflow-y-auto">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-ntaLight p-4 rounded-xl border border-blue-200">
+            <div>
+              <span class="text-xs text-slate-500 block">Total Questions</span>
+              <span class="font-bold text-ntaBlue text-base" id="inst-total-q">114 Questions</span>
+            </div>
+            <div>
+              <span class="text-xs text-slate-500 block">Exam Duration</span>
+              <span class="font-bold text-ntaBlue text-base">3 Hours (180 Minutes)</span>
+            </div>
+            <div>
+              <span class="text-xs text-slate-500 block">Marking Scheme</span>
+              <span class="font-bold text-emerald-700 text-base">+4 Correct</span> | <span class="font-bold text-red-600 text-base">-1 Wrong</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-slate-900 mb-2">1. General Examination Rules:</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>The clock will be set at the server. The countdown timer in the top right corner of screen will display the remaining time available for you to complete the examination.</li>
+              <li>When the timer reaches zero, the examination will end by itself and your responses will be automatically submitted.</li>
+              <li>Each question carries <strong>4 marks</strong> for a correct response. For each incorrect response, <strong>1 mark</strong> will be deducted. Unattempted questions carry <strong>0 marks</strong>.</li>
+              <li>You can submit the examination at any time using the <strong>Submit Exam</strong> button on the top or bottom bar.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-bold text-slate-900 mb-2.5">2. Question Palette Symbols:</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs sm:text-sm">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 flex items-center justify-center font-bold status-not-visited shrink-0">1</span>
+                <span>You have <strong>not visited</strong> the question yet.</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 flex items-center justify-center font-bold status-not-answered shrink-0">2</span>
+                <span>You have <strong>not answered</strong> the question.</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 flex items-center justify-center font-bold status-answered shrink-0">3</span>
+                <span>You have <strong>answered</strong> the question.</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 flex items-center justify-center font-bold status-marked shrink-0">4</span>
+                <span>You have <strong>NOT answered</strong> the question, but have <strong>marked it for review</strong>.</span>
+              </div>
+              <div class="flex items-center gap-3 sm:col-span-2">
+                <span class="w-8 h-8 flex items-center justify-center font-bold status-marked-answered shrink-0">5</span>
+                <span>The question(s) <strong>"Answered and Marked for Review"</strong> will be considered for evaluation.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+            <label for="candidate-name-input" class="block text-xs font-bold uppercase tracking-wider text-amber-900 mb-1.5">
+              Candidate Name (Optional)
+            </label>
+            <input
+              id="candidate-name-input"
+              type="text"
+              placeholder="Enter your full name (e.g., GPAT Aspirant)"
+              class="w-full sm:w-96 px-3.5 py-2 rounded-lg border border-amber-300 bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-ntaBlue"
+            />
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border-t border-slate-200 px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <label class="flex items-start gap-2.5 cursor-pointer text-xs sm:text-sm text-slate-700">
+            <input id="agree-checkbox" type="checkbox" checked class="mt-1 w-4 h-4 accent-ntaBlue rounded" />
+            <span>I have read and understood all the instructions. I agree that in case of not adhering to the examination rules, I shall be liable to disqualification.</span>
+          </label>
+
+          <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+            <button
+              id="resume-btn"
+              onclick="resumeSavedExam()"
+              class="hidden px-4 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer"
+            >
+              Resume Saved Session
+            </button>
+            <button
+              onclick="startNewExam()"
+              class="px-6 py-2.5 rounded-lg bg-ntaBlue hover:bg-ntaDark text-white font-semibold text-sm shadow transition cursor-pointer"
+            >
+              I am ready to begin &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== 3. LIVE CBT EXAM INTERFACE ==================== -->
+  <div id="screen-exam" class="hidden min-h-screen flex flex-col">
+    <!-- Top CBT Header -->
+    <header class="bg-ntaBlue text-white px-3 sm:px-6 py-2.5 shadow-md flex items-center justify-between gap-2 sticky top-0 z-30">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-white text-ntaBlue font-extrabold flex items-center justify-center text-sm shrink-0">
+          Rx
+        </div>
+        <div class="truncate">
+          <h1 id="exam-header-title" class="text-sm sm:text-base font-bold truncate">GPAT 2025 Official PYQ Paper</h1>
+          <p class="text-[11px] text-blue-200 truncate">Candidate: <span id="display-candidate-name" class="font-semibold text-white">GPAT Aspirant</span></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Timer Box -->
+        <div class="bg-ntaDark border border-blue-400/30 rounded-lg px-2.5 sm:px-3.5 py-1.5 flex items-center gap-2">
+          <span class="text-[11px] text-blue-200 hidden md:inline">Time Left:</span>
+          <span id="exam-timer" class="font-mono font-bold text-sm sm:text-base text-amber-300 tracking-wider">03:00:00</span>
+        </div>
+
+        <!-- Submit Exam Anytime (Top Bar) -->
+        <button
+          onclick="openSubmitModal()"
+          class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer"
+          title="Finish and submit your paper anytime"
+        >
+          Submit Exam
+        </button>
+
+        <!-- Mobile Palette Drawer Toggle -->
+        <button
+          onclick="toggleMobilePalette()"
+          class="lg:hidden px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold border border-white/20 cursor-pointer"
+        >
+          All Qs
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <div class="flex-1 flex flex-col lg:flex-row max-w-[1600px] w-full mx-auto">
+      <!-- Left: Question Display Area -->
+      <section class="flex-1 flex flex-col bg-white border-r border-slate-200 min-h-[calc(100vh-56px)]">
+        <!-- Question Sub-header with Instant Jump Dropdown -->
+        <div class="bg-slate-50 border-b border-slate-200 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="q-number-badge" class="font-bold text-ntaBlue text-sm sm:text-base">Question No. 1</span>
+            <span id="q-original-num" class="text-xs px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-medium">Paper Q.1</span>
+            <span id="q-subject-tag" class="text-xs px-2.5 py-0.5 rounded-full bg-blue-100 text-ntaBlue font-medium">Pharmaceutical Jurisprudence</span>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+            <!-- Instant Jump to Question Selector -->
+            <div class="flex items-center gap-1.5 bg-white border border-slate-300 rounded-lg px-2 py-1 shadow-xs">
+              <label for="quick-jump-select" class="text-[11px] font-semibold text-slate-500">Jump to:</label>
+              <select
+                id="quick-jump-select"
+                onchange="jumpToQuestion(Number(this.value))"
+                class="text-xs font-bold text-ntaBlue bg-transparent focus:outline-none cursor-pointer pr-1"
+              ></select>
+            </div>
+
+            <div class="text-xs font-semibold">
+              <span class="text-emerald-700">+4.00</span> <span class="text-slate-400">|</span> <span class="text-red-600">-1.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Prompt & Options -->
+        <div class="flex-1 p-4 sm:p-7 overflow-y-auto space-y-6">
+          <div id="question-text" class="text-slate-900 text-base sm:text-[17px] font-medium leading-relaxed whitespace-pre-line"></div>
+          <div id="options-container" class="space-y-3 max-w-3xl"></div>
+        </div>
+
+        <!-- Action Buttons Footer -->
+        <div class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              onclick="saveAndNext()"
+              class="px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+            >
+              Save &amp; Next
+            </button>
+            <button
+              onclick="markForReviewAndNext()"
+              class="px-4 py-2.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+            >
+              Mark for Review &amp; Next
+            </button>
+            <button
+              onclick="clearResponse()"
+              class="px-3.5 py-2.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm transition cursor-pointer"
+            >
+              Clear Response
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="btn-prev"
+              onclick="prevQuestion()"
+              class="px-3.5 py-2.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold text-xs sm:text-sm transition disabled:opacity-40 cursor-pointer"
+            >
+              &larr; Previous
+            </button>
+            <button
+              onclick="openSubmitModal()"
+              class="px-4 py-2.5 rounded-lg bg-ntaBlue hover:bg-ntaDark text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer"
+            >
+              Submit Exam
+            </button>
+          </div>
+        </div>
+
+        <!-- Persistent Attempted vs Left Progress Strip Under Every Question -->
+        <div class="bg-blue-50/90 border-t border-blue-200 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-slate-200 font-semibold text-slate-700">
+              Total Qs: <strong id="footer-total-count" class="text-slate-900">114</strong>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-100/80 border border-emerald-200 font-semibold text-emerald-900">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+              Attempted: <strong id="footer-attempted-count">0</strong>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-100/80 border border-amber-200 font-semibold text-amber-900">
+              <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+              Left (Unattempted): <strong id="footer-left-count">114</strong>
+              <span id="footer-left-breakdown" class="text-[11px] font-normal text-amber-800 hidden sm:inline">(1 Not Answered, 113 Not Visited)</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-purple-100/80 border border-purple-200 font-semibold text-purple-900">
+              <span class="w-2 h-2 rounded-full bg-purple-600"></span>
+              Marked: <strong id="footer-marked-count">0</strong>
+            </span>
+          </div>
+
+          <button
+            onclick="toggleMobilePalette()"
+            class="lg:hidden text-ntaBlue font-bold underline cursor-pointer"
+          >
+            Open Question Grid &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Question Palette Sidebar -->
+      <aside
+        id="palette-sidebar"
+        class="hidden lg:flex lg:w-80 xl:w-96 bg-slate-50 flex-col justify-between border-l border-slate-200 fixed inset-0 z-40 lg:static lg:z-auto"
+      >
+        <div class="flex flex-col h-full max-h-screen lg:max-h-[calc(100vh-56px)]">
+          <!-- Mobile Close Header -->
+          <div class="lg:hidden bg-ntaBlue text-white px-4 py-3 flex items-center justify-between">
+            <span class="font-bold text-sm">Question Palette</span>
+            <button onclick="toggleMobilePalette()" class="px-2.5 py-1 rounded bg-white/20 text-xs font-semibold cursor-pointer">Close &times;</button>
+          </div>
+
+          <!-- Live Status Counters -->
+          <div class="p-3.5 bg-white border-b border-slate-200 grid grid-cols-2 gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span id="count-answered" class="w-7 h-7 flex items-center justify-center font-bold status-answered shrink-0">0</span>
+              <span class="text-slate-600 leading-tight">Answered</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="count-not-answered" class="w-7 h-7 flex items-center justify-center font-bold status-not-answered shrink-0">0</span>
+              <span class="text-slate-600 leading-tight">Not Answered</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="count-not-visited" class="w-7 h-7 flex items-center justify-center font-bold status-not-visited shrink-0">114</span>
+              <span class="text-slate-600 leading-tight">Not Visited</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="count-marked" class="w-7 h-7 flex items-center justify-center font-bold status-marked shrink-0">0</span>
+              <span class="text-slate-600 leading-tight">Marked for Review</span>
+            </div>
+            <div class="flex items-center gap-2 col-span-2">
+              <span id="count-marked-answered" class="w-7 h-7 flex items-center justify-center font-bold status-marked-answered shrink-0">0</span>
+              <span class="text-slate-600 leading-tight">Answered &amp; Marked for Review (Evaluated)</span>
+            </div>
+          </div>
+
+          <!-- Palette Header -->
+          <div class="bg-ntaBlue text-white px-4 py-2 text-xs font-bold uppercase tracking-wider flex items-center justify-between">
+            <span>Choose a Question</span>
+            <span id="palette-progress-text">0 / 114 Attempted</span>
+          </div>
+
+          <!-- Numbered Question Grid -->
+          <div id="palette-grid" class="flex-1 p-3.5 overflow-y-auto grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 content-start"></div>
+
+          <!-- Bottom Submit Area -->
+          <div class="p-3.5 bg-white border-t border-slate-200">
+            <button
+              onclick="openSubmitModal()"
+              class="w-full py-2.5 rounded-lg bg-ntaBlue hover:bg-ntaDark text-white font-bold text-sm shadow transition cursor-pointer"
+            >
+              Submit Paper
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== 4. SUBMIT CONFIRMATION MODAL ==================== -->
+  <div id="submit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-ntaBlue text-white px-5 py-3.5">
+        <h3 class="font-bold text-base">Confirm Final Exam Submission</h3>
+      </div>
+      <div class="p-5 space-y-4 text-sm text-slate-700">
+        <p>Are you sure you want to submit your GPAT paper? Once submitted, you cannot change your answers.</p>
+        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2 text-xs sm:text-sm">
+          <div class="flex justify-between">
+            <span class="text-slate-500">Total Questions:</span>
+            <span id="modal-total" class="font-bold text-slate-800">114</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-emerald-700 font-medium">Attempted (Answered):</span>
+            <span id="modal-answered" class="font-bold text-emerald-700">0</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-purple-700 font-medium">Answered &amp; Marked for Review:</span>
+            <span id="modal-marked-answered" class="font-bold text-purple-700">0</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-red-600 font-medium">Left (Unattempted):</span>
+            <span id="modal-unattempted" class="font-bold text-red-600">0</span>
+          </div>
+        </div>
+      </div>
+      <div class="bg-slate-50 px-5 py-3.5 border-t border-slate-200 flex justify-end gap-2.5">
+        <button
+          onclick="closeSubmitModal()"
+          class="px-4 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100 cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button
+          onclick="finalizeSubmission(false)"
+          class="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow cursor-pointer"
+        >
+          Yes, Submit Exam
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. RESULTS, SCORECARD & SOLUTIONS ==================== -->
+  <div id="screen-results" class="hidden min-h-screen flex flex-col">
+    <header class="bg-ntaBlue text-white px-4 sm:px-6 py-4 shadow-md flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 id="res-paper-title" class="text-lg sm:text-xl font-bold">GPAT Examination Scorecard &amp; Solutions</h1>
+        <p class="text-xs text-blue-200">Candidate: <span id="res-candidate-name" class="font-semibold text-white"></span> • <span id="res-submit-reason">Submitted</span></p>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button
+          onclick="goToHome()"
+          class="px-4 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold text-xs sm:text-sm border border-white/25 transition cursor-pointer"
+        >
+          &larr; Home
+        </button>
+        <button
+          onclick="retakeExam()"
+          class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm shadow transition cursor-pointer"
+        >
+          Re-Attempt Paper
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 space-y-6">
+      <!-- Top Metrics Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+        <div class="col-span-2 lg:col-span-1 bg-gradient-to-br from-ntaBlue to-ntaDark text-white rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col justify-between">
+          <span class="text-xs uppercase tracking-wider text-blue-200 font-semibold">Net Marks Obtained</span>
+          <div class="mt-2">
+            <span id="res-total-score" class="text-3xl sm:text-4xl font-extrabold">0</span>
+            <span id="res-max-score" class="text-sm text-blue-200 font-medium">/ 456</span>
+          </div>
+          <span id="res-percentage" class="text-xs text-amber-300 font-semibold mt-1">0.0% Score</span>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <span class="text-xs text-slate-500 font-medium">Correct (+4 each)</span>
+          <div id="res-correct-count" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+          <div id="res-positive-marks" class="text-xs text-emerald-700 font-semibold mt-1">+0 Marks</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <span class="text-xs text-slate-500 font-medium">Incorrect (-1 each)</span>
+          <div id="res-wrong-count" class="text-2xl font-extrabold text-red-600 mt-1">0</div>
+          <div id="res-negative-marks" class="text-xs text-red-700 font-semibold mt-1">-0 Marks</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <span class="text-xs text-slate-500 font-medium">Unattempted (0)</span>
+          <div id="res-unattempted-count" class="text-2xl font-extrabold text-slate-700 mt-1">0</div>
+          <div class="text-xs text-slate-500 font-medium mt-1">No Penalty</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <span class="text-xs text-slate-500 font-medium">Accuracy &amp; Time</span>
+          <div id="res-accuracy" class="text-2xl font-extrabold text-ntaBlue mt-1">0%</div>
+          <div id="res-time-taken" class="text-xs text-slate-500 font-medium mt-1">Time: 00m 00s</div>
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5" id="review-filters">
+          <button onclick="setReviewFilter('all')" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-ntaBlue text-white cursor-pointer">All Questions</button>
+          <button onclick="setReviewFilter('correct')" data-filter="correct" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Correct</button>
+          <button onclick="setReviewFilter('wrong')" data-filter="wrong" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Incorrect</button>
+          <button onclick="setReviewFilter('unattempted')" data-filter="unattempted" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Unattempted</button>
+          <button onclick="setReviewFilter('marked')" data-filter="marked" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Marked for Review</button>
+        </div>
+
+        <input
+          id="review-search"
+          type="text"
+          oninput="renderReviewList()"
+          placeholder="Search keyword, drug, schedule, or Q#..."
+          class="px-3.5 py-2 rounded-lg border border-slate-300 text-xs sm:text-sm w-full md:w-72 focus:outline-none focus:ring-2 focus:ring-ntaBlue"
+        />
+      </div>
+
+      <!-- Detailed Solutions & Quick Tips List -->
+      <div id="review-list" class="space-y-4"></div>
+    </main>
+  </div>
+
+  <!-- ==================== COMPLETE GPAT 2025 QUESTION BANK & LOGIC ==================== -->
+  <script>
+    const BASE_QUESTIONS_DATA = [
+      {
+        origNo: 1,
+        subject: "Pharmaceutical Jurisprudence",
+        question: "Match the following:\n(P) Schedule H\n(Q) Schedule G\n(R) Schedule P\n(S) Schedule F2\n\nDescriptions:\n(I) Life period of drugs\n(II) Drugs used under RMP\n(III) List of Prescription Drugs\n(IV) Standards for surgical dressing",
+        options: [
+          "P-I, Q-II, R-IV, S-III",
+          "P-III, Q-IV, R-I, S-II",
+          "P-III, Q-II, R-I, S-IV",
+          "P-IV, Q-III, R-II, S-I"
+        ],
+        correctIndex: 2,
+        solution: "• Schedule H: Contains drugs that must be sold only on prescription of a Registered Medical Practitioner (RMP) ⇒ (III) List of Prescription Drugs.\n• Schedule G: Drugs that must be used under medical supervision; label must display caution ⇒ (II) Drugs used under RMP.\n• Schedule P: Specifies the life period (shelf-life) and storage conditions of drugs ⇒ (I) Life period of drugs.\n• Schedule F2: Contains standards for surgical dressings like sterile gauze and bandages ⇒ (IV) Standards for surgical dressing.",
+        tip: "Schedules under the Drugs and Cosmetics Rules categorize drugs by usage, control, and manufacturing standards. Knowing these is crucial for GPAT."
+      },
+      {
+        origNo: 2,
+        subject: "Pharmaceutical Jurisprudence",
+        question: "Match the following:\n(1) Schedule FF\n(2) Schedule F3\n(3) Schedule V\n(4) Schedule Y\n\nDescriptions:\n(P) Standards of patent and proprietary medicines\n(Q) Requirements and guidelines for clinical trials\n(R) Standards for sterilized umbilical tapes\n(S) Standards for Ophthalmic preparations",
+        options: [
+          "1-[P], 2-[Q], 3-[S], 4-[R]",
+          "1-[Q], 2-[R], 3-[P], 4-[S]",
+          "1-[S], 2-[R], 3-[P], 4-[Q]",
+          "1-[R], 2-[P], 3-[Q], 4-[S]"
+        ],
+        correctIndex: 2,
+        solution: "• Schedule FF: Lays down standards for ophthalmic preparations ⇒ [S]\n• Schedule F3: Contains standards for sterilized umbilical tapes ⇒ [R]\n• Schedule V: Deals with the standards for patent and proprietary medicines ⇒ [P]\n• Schedule Y: Provides requirements and guidelines for conducting clinical trials in India ⇒ [Q]",
+        tip: "Schedules F, FF, F3, and Y are focused on manufacturing and testing standards. Schedule Y is especially important for regulatory aspects of clinical trials."
+      },
+      {
+        origNo: 3,
+        subject: "Pharmaceutical Jurisprudence",
+        question: "If the label or the container bears the name of an individual or company purporting to be the manufacturer of the drug, which individual or company is fictitious or does not exist, it is:",
+        options: [
+          "Misbranded Drug",
+          "Adulterated Drug",
+          "Spurious Drug",
+          "Not of Standard Quality"
+        ],
+        correctIndex: 2,
+        solution: "According to Section 17B of the Drugs and Cosmetics Act, a Spurious Drug includes any drug whose labeling falsely claims it to be manufactured by a non-existent or fictitious person or company.",
+        tip: "Spurious drugs misrepresent origin or identity, often involving fake or non-existent manufacturers."
+      },
+      {
+        origNo: 4,
+        subject: "Pharmaceutical Quality Assurance",
+        question: "ISO for quality assurance of Design, Development, Processing, Installation, and Servicing is:",
+        options: [
+          "ISO 9000",
+          "ISO 9001",
+          "ISO 9002",
+          "ISO 9003"
+        ],
+        correctIndex: 1,
+        solution: "ISO 9001 outlines requirements for a Quality Management System (QMS) where an organization demonstrates its ability in design, development, production, installation, and servicing.",
+        tip: "ISO 9001 is key for end-to-end quality assurance in pharmaceutical manufacturing systems."
+      },
+      {
+        origNo: 5,
+        subject: "Pharmaceutical Quality Assurance",
+        question: "According to the ICH guidelines for stability studies, Climatic Zone II temperature and relative humidity are respectively:",
+        options: [
+          "25°C and RH 60%",
+          "30°C and RH 65%",
+          "40°C and RH 75%",
+          "25°C and RH 75%"
+        ],
+        correctIndex: 0,
+        solution: "As per ICH stability guidelines, Climatic Zone II (Subtropical and Mediterranean) long-term storage conditions are 25°C ± 2°C and 60% ± 5% RH.",
+        tip: "Zone II is applicable to Europe, Japan, and parts of the US — important for multinational drug stability protocols."
+      },
+      {
+        origNo: 6,
+        subject: "Pharmaceutical Jurisprudence",
+        question: "How much volume of Raw spirit can an excise officer withdraw as sample?",
+        options: [
+          "One sample of 200 ml",
+          "Two samples of 150 ml each",
+          "Three samples of same batch, each not more than 100 ml",
+          "One sample of 500 ml"
+        ],
+        correctIndex: 2,
+        solution: "As per Medicinal and Toilet Preparations (Excise Duties) Rules, an excise officer is authorized to collect 3 samples from the same batch, with each sample not exceeding 100 ml (for testing, retesting, and record).",
+        tip: "Always remember: excise officers collect 3 samples × 100 ml for record, analysis, and counter-verification."
+      },
+      {
+        origNo: 7,
+        subject: "Pharmaceutical Jurisprudence",
+        question: "Minimum manufacturing space for 'Habb-Unani medicine' as per Schedule of D and C Act?",
+        options: [
+          "50 Sq. Ft.",
+          "75 Sq. Ft.",
+          "100 Sq. Ft.",
+          "150 Sq. Ft."
+        ],
+        correctIndex: 2,
+        solution: "According to Schedule T of the Drugs and Cosmetics Rules, the minimum manufacturing area required for Habb (pills/tablets in Unani medicine) is 100 Sq. Ft.",
+        tip: "Memorize minimum area requirements under Schedule T for various Ayurvedic, Siddha, and Unani dosage forms."
+      },
+      {
+        origNo: 8,
+        subject: "Pharmaceutics",
+        question: "Manufacturing Specification for tooling has been standardized by?",
+        options: [
+          "USFDA",
+          "CDSCO",
+          "Indian Pharmacopoeial Commission",
+          "WHO"
+        ],
+        correctIndex: 2,
+        solution: "The Indian Pharmacopoeial Commission (IPC) standardizes manufacturing specifications for tablet compression tooling (punches and dies) in India to ensure interchangeability and quality control.",
+        tip: "IPC not only sets monographs but also standardizes equipment specs like punches, dies, and tooling in tablet manufacturing."
+      },
+      {
+        origNo: 9,
+        subject: "Pharmacognosy",
+        question: "Match the pair of drugs and their family:\nColumn A (Drugs):\n1. Snake root\n2. Artemisia\n3. Bitter almond\n4. Myrrh\n\nColumn B (Family):\n(P) Compositae\n(Q) Rosaceae\n(R) Apocynaceae\n(S) Burseraceae",
+        options: [
+          "1-[R], 2-[P], 3-[Q], 4-[S]",
+          "1-[Q], 2-[R], 3-[P], 4-[S]",
+          "1-[P], 2-[Q], 3-[S], 4-[R]",
+          "1-[S], 2-[P], 3-[R], 4-[Q]"
+        ],
+        correctIndex: 0,
+        solution: "• 1. Snake root → Rauwolfia serpentina, belongs to Apocynaceae ⇒ [R]\n• 2. Artemisia → Source of artemisinin, belongs to Compositae (Asteraceae) ⇒ [P]\n• 3. Bitter almond → Prunus amygdalus, belongs to Rosaceae ⇒ [Q]\n• 4. Myrrh → Oleo-gum resin from Commiphora molmol, belongs to Burseraceae ⇒ [S]",
+        tip: "Learn botanical sources and families for crude drugs — frequently tested in Pharmacognosy GPAT questions."
+      },
+      {
+        origNo: 10,
+        subject: "Pharmacognosy",
+        question: "Which of the following alkaloids are found as salts of meconic acid?",
+        options: [
+          "Rauwolfia Alkaloid",
+          "Tropane Alkaloid",
+          "Ergot Alkaloid",
+          "Opium Alkaloid"
+        ],
+        correctIndex: 3,
+        solution: "Opium alkaloids (morphine, codeine, thebaine) occur naturally in Papaver somniferum as salts of meconic acid, which gives a characteristic deep reddish-purple color with ferric chloride.",
+        tip: "Meconic acid is a key marker of natural opium — forming stable salts with its alkaloids."
+      },
+      {
+        origNo: 11,
+        subject: "Pharmacognosy",
+        question: "Choose the correct statement from the following:\n(P) Anthraquinone derivatives are generally detected by Borntrager's test\n(Q) Anthrone is yellow colored and soluble in alkali\n(R) Anthranol is insoluble in alkali and shows strong red fluorescence\n(S) Borntrager's test gives negative result with Anthranol (Reduced form)",
+        options: [
+          "P and S Only",
+          "R Only",
+          "Q and R Only",
+          "P Only"
+        ],
+        correctIndex: 0,
+        solution: "• [P] True: Borntrager's test detects free anthraquinone glycosides, yielding a pink/red ammoniacal layer.\n• [Q] False: Anthrone is pale yellow/greenish and insoluble in alkali.\n• [R] False: Anthranol is soluble in alkali and shows strong fluorescence.\n• [S] True: Reduced forms (anthranol/anthrone) give a negative Borntrager's test unless oxidized first.",
+        tip: "Borntrager's test is positive for free anthraquinone glycosides, not their reduced forms like anthranol."
+      },
+      {
+        origNo: 12,
+        subject: "Pharmacognosy",
+        question: "Choose the correct statement from the following:\n(A) Tannin solution precipitate alkaloid\n(B) Hydrolysable tannin produce gallic and ellagic acid by enzymatic and acid hydrolysis\n(C) Condensed tannin converted into red color substance known as phlobaphene on acid and enzymatic hydrolysis\n(D) Tannin are insoluble in water",
+        options: [
+          "A and C Only",
+          "B Only D Only",
+          "C Only",
+          "A, B and C are correct"
+        ],
+        correctIndex: 3,
+        solution: "• [A] True: Tannins precipitate alkaloids, gelatin, and heavy metals.\n• [B] True: Hydrolysable tannins yield gallic acid and ellagic acid on hydrolysis.\n• [C] True: Condensed tannins (catechol-type) polymerize into red-brown insoluble phlobaphenes.\n• [D] False: Tannins are water-soluble polyphenolic compounds.",
+        tip: "Tannins are classified into hydrolysable and condensed types — both have characteristic reactions important in crude drug analysis."
+      },
+      {
+        origNo: 13,
+        subject: "Pharmacognosy",
+        question: "Trikatu in Ayurveda is a combination of:",
+        options: [
+          "Black mustard, Long pepper, Ginger",
+          "Black pepper, Long pepper, Betal",
+          "Black pepper, Long pepper, Ginger",
+          "Black pepper, Small pepper, Ginger"
+        ],
+        correctIndex: 2,
+        solution: "Trikatu ('Three Pungents') is a classical Ayurvedic formulation composed of Black pepper (Piper nigrum), Long pepper (Piper longum), and Ginger (Zingiber officinale), widely known as a natural bioavailability enhancer.",
+        tip: "Trikatu is commonly used as a bioenhancer in Ayurveda and is made from three pungent ingredients."
+      },
+      {
+        origNo: 14,
+        subject: "Biochemistry",
+        question: "Glycogenic amino acids enter TCA cycle except:",
+        options: [
+          "Alanine",
+          "Glycine",
+          "Glutamate",
+          "Aspartate"
+        ],
+        correctIndex: 1,
+        solution: "Alanine (via pyruvate), Glutamate (via α-ketoglutarate), and Aspartate (via oxaloacetate) directly feed into pyruvate/TCA cycle intermediates, whereas Glycine is first converted to serine and then pyruvate rather than entering the TCA cycle directly.",
+        tip: "Memorize amino acid catabolic fates — important for Biochemistry questions in GPAT."
+      },
+      {
+        origNo: 15,
+        subject: "Microbiology",
+        question: "Match the following:\n(P) Tuberculosis\n(Q) Diphtheria\n(R) Yellow fever\n(S) Malaria\n\nDescriptions:\n(1) Bacterial\n(2) Viral\n(3) Toxoids\n(4) Protozoal",
+        options: [
+          "P-1, Q-3, R-2, S-4",
+          "P-3, Q-1, R-4, S-2",
+          "P-1, Q-2, R-3, S-4",
+          "P-4, Q-1, R-2, S-3"
+        ],
+        correctIndex: 0,
+        solution: "• (P) Tuberculosis → Bacterial (Mycobacterium tuberculosis) ⇒ 1\n• (Q) Diphtheria → Prevented by Diphtheria Toxoid vaccine ⇒ 3\n• (R) Yellow fever → Viral (Flavivirus transmitted by Aedes) ⇒ 2\n• (S) Malaria → Protozoal (Plasmodium species) ⇒ 4",
+        tip: "Memorize disease classifications by pathogen type and vaccine category commonly asked in GPAT exams."
+      },
+      {
+        origNo: 16,
+        subject: "Microbiology",
+        question: "Which of the following is used to evaluate disinfectant?",
+        options: [
+          "Widal test",
+          "VRDL test",
+          "Chick Martin test",
+          "None of these"
+        ],
+        correctIndex: 2,
+        solution: "The Chick-Martin test evaluates the phenol coefficient/efficacy of disinfectants in the presence of organic matter (such as yeast suspension or feces), simulating realistic clinical conditions.",
+        tip: "Remember: Chick-Martin test evaluates disinfectants under real-use conditions; Widal test is for typhoid."
+      },
+      {
+        origNo: 17,
+        subject: "Microbiology & Immunology",
+        question: "Oral vaccine such as Dukoral® and Shanchol is used for prevention of:",
+        options: [
+          "Pneumonia",
+          "Ebola virus",
+          "Cholera",
+          "Polio"
+        ],
+        correctIndex: 2,
+        solution: "Dukoral® (WC-rBS) and Shanchol™ (bivalent whole-cell) are WHO-prequalified oral cholera vaccines that stimulate intestinal mucosal secretory IgA immunity against Vibrio cholerae.",
+        tip: "Remember that Dukoral® and Shanchol™ are the primary oral vaccines against cholera."
+      },
+      {
+        origNo: 18,
+        subject: "Microbiology & Parasitology",
+        question: "Which parasitic worm is responsible for causing lymphatic filariasis?",
+        options: [
+          "Wuchereria bancrofti",
+          "Brugia malayi",
+          "Onchocerca volvulus",
+          "Ancylostoma duodenale"
+        ],
+        correctIndex: 0,
+        solution: "Wuchereria bancrofti is the primary filarial nematode responsible for ~90% of lymphatic filariasis (elephantiasis) cases worldwide, transmitted by mosquito vectors.",
+        tip: "Wuchereria bancrofti is the primary causative organism for lymphatic filariasis — focus on mosquito-borne helminths for GPAT."
+      },
+      {
+        origNo: 19,
+        subject: "Biostatistics",
+        question: "Which statistical test is used to compare mean of two identical group?",
+        options: [
+          "ANOVA",
+          "Sample t test",
+          "Paired t test",
+          "Pooled t test"
+        ],
+        correctIndex: 2,
+        solution: "The Paired t-test compares the means of two related/identical groups (e.g., pre-treatment vs. post-treatment measurements on the same subjects or crossover trials).",
+        tip: "Use the paired t-test when comparing two related measurements (same group, different times or conditions)."
+      },
+      {
+        origNo: 20,
+        subject: "Biochemistry",
+        question: "Which enzyme is responsible for albinism?",
+        options: [
+          "Beta-hydroxylase",
+          "Pyruvate dehydrogenase",
+          "Hydroxylase",
+          "Tyrosinase"
+        ],
+        correctIndex: 3,
+        solution: "Albinism (Oculocutaneous Albinism Type 1) results from a deficiency or mutation in the copper-containing enzyme Tyrosinase, which converts tyrosine to DOPA and dopaquinone during melanin synthesis.",
+        tip: "Albinism is due to a tyrosinase deficiency — an enzyme vital for melanin biosynthesis."
+      },
+      {
+        origNo: 21,
+        subject: "Pathophysiology",
+        question: "Which anemia is caused due to Microcytic, hypochromic red blood cells?",
+        options: [
+          "Pernicious anemia",
+          "Aplastic anemia",
+          "Iron deficiency anemia",
+          "Hemolytic anemia"
+        ],
+        correctIndex: 2,
+        solution: "Iron deficiency anemia impairs hemoglobin synthesis, resulting in smaller-than-normal (microcytic) and pale (hypochromic) red blood cells. Pernicious anemia is macrocytic.",
+        tip: "Always associate microcytic, hypochromic RBCs with iron deficiency anemia."
+      },
+      {
+        origNo: 22,
+        subject: "Biostatistics",
+        question: "Which of the following is the differential test i.e. it does not require the need to make assumption of population following normal or differential distributed?",
+        options: [
+          "ANOVA",
+          "Student T test",
+          "Fisher LSD test",
+          "Kruskal-Wallis test"
+        ],
+        correctIndex: 3,
+        solution: "The Kruskal-Wallis test is a non-parametric statistical test used to compare three or more independent groups without assuming a normal distribution of population data.",
+        tip: "Parametric = Normality assumed (ANOVA, t-test); Non-parametric = No normality assumption (Kruskal-Wallis, Mann-Whitney)."
+      },
+      {
+        origNo: 23,
+        subject: "Organic Chemistry",
+        question: "Which of the following is correct stability order of alkenes?",
+        options: [
+          "Trans-2-butene > Cis-2-Butene > Isobutene > but-1-ene",
+          "Cis-2-Butene > Trans-2-butene > Isobutene > but-1-ene",
+          "Isobutene > but-1-ene > Cis-2-Butene > Trans-2-butene",
+          "Isobutene > Trans-2-butene > Cis-2-Butene > but-1-ene"
+        ],
+        correctIndex: 3,
+        solution: "Alkene stability increases with α-hydrogens (hyperconjugation) and lower steric hindrance: Isobutene (6 α-H, geminal) > Trans-2-butene (6 α-H, low steric clash) > Cis-2-butene (6 α-H, steric repulsion) > But-1-ene (2 α-H).",
+        tip: "Rank alkene stability by: (1) degree of alkyl substitution / hyperconjugation, and (2) trans > cis due to less steric hindrance."
+      },
+      {
+        origNo: 24,
+        subject: "Organic Chemistry",
+        question: "Cis-trans (E/Z) Isomers, EXCEPT",
+        options: [
+          "1-butene",
+          "2-butene-1-ol",
+          "2-chloro-3-hexene",
+          "4-chloro-2-pentene"
+        ],
+        correctIndex: 3,
+        solution: "As per the provided GPAT 2025 answer key, option (d) 4-chloro-2-pentene is marked as the answer (note: structurally 1-butene has two identical H atoms on C1 and cannot show geometric isomerism, while 4-chloro-2-pentene introduces chiral-center stereochemical ambiguity).",
+        tip: "For a compound to show cis-trans (E/Z) isomerism, both double-bonded carbon atoms must bear two non-identical groups."
+      },
+      {
+        origNo: 25,
+        subject: "Organic Chemistry",
+        question: "Number of stereoisomers of 3-bromo-2-butanol:",
+        options: [
+          "2",
+          "4",
+          "6",
+          "8"
+        ],
+        correctIndex: 1,
+        solution: "3-Bromo-2-butanol [CH3-CH(OH)-CH(Br)-CH3] has n = 2 dissimilar chiral carbons (C2 and C3) and no plane of symmetry (no meso form). Total stereoisomers = 2^n = 2^2 = 4 (two pairs of enantiomers).",
+        tip: "Use 2^n for maximum stereoisomers when n chiral centers lack internal symmetry."
+      },
+      {
+        origNo: 26,
+        subject: "Organic Chemistry",
+        question: "In Friedel-Crafts reaction, benzene reacts with isopropyl bromide in the presence of aluminium trichloride to give:",
+        options: [
+          "Benzophenone",
+          "Acetophenone",
+          "Isopropyl benzene",
+          "n-Propyl benzene"
+        ],
+        correctIndex: 2,
+        solution: "Isopropyl bromide reacts with Lewis acid AlCl3 to generate a stable secondary isopropyl carbocation [(CH3)2CH+], which undergoes electrophilic aromatic substitution with benzene to yield Isopropyl benzene (cumene).",
+        tip: "In Friedel-Crafts alkylation, secondary carbocations like isopropyl are stable and yield cumene."
+      },
+      {
+        origNo: 27,
+        subject: "Organic Chemistry",
+        question: "Number of conformational isomers of n-butane:",
+        options: [
+          "One-anti & one-gauche",
+          "One-anti & two-gauche",
+          "Two-anti & one-gauche",
+          "Two-anti & two-gauche"
+        ],
+        correctIndex: 1,
+        solution: "Rotation around the central C2-C3 bond of n-butane produces 3 staggered energy-minima conformers: 1 anti conformer (180° dihedral angle) and 2 enantiomeric gauche conformers (+60° and -60°).",
+        tip: "Analyze alkane conformers using Newman projections: n-butane has 1 anti and 2 gauche staggered forms."
+      },
+      {
+        origNo: 28,
+        subject: "Physical Chemistry",
+        question: "Debye is a unit of:",
+        options: [
+          "Dipole moment",
+          "Field effect",
+          "Dissociation constant",
+          "Bond energy"
+        ],
+        correctIndex: 0,
+        solution: "Debye (D) is the CGS/non-SI unit of electric dipole moment (μ = q × d), where 1 D = 3.336 × 10^-30 Coulomb-meter.",
+        tip: "Dipole moment reflects molecular polarity and is commonly expressed in Debye (D)."
+      },
+      {
+        origNo: 29,
+        subject: "Organic Chemistry",
+        question: "Which is considered an exception to Markovnikov's rule EXCEPT:",
+        options: [
+          "Addition of HI in an alkene",
+          "Addition of HCl in an alkene",
+          "Addition of HBr in the presence of peroxide in an alkene",
+          "Addition of H2O in the presence of acid"
+        ],
+        correctIndex: 2,
+        solution: "Addition of HBr in the presence of organic peroxide proceeds via a free-radical mechanism (Kharasch / peroxide effect), yielding the anti-Markovnikov product.",
+        tip: "In the presence of peroxides, HBr follows anti-Markovnikov addition via a free-radical mechanism."
+      },
+      {
+        origNo: 30,
+        subject: "Organic Chemistry",
+        question: "In Baeyer strain theory, which cycloalkane is more stable?",
+        options: [
+          "Cyclopropane",
+          "Cyclobutane",
+          "Cyclopentane",
+          "Cyclooctane"
+        ],
+        correctIndex: 2,
+        solution: "According to Baeyer's planar ring strain theory, cyclopentane has an internal bond angle of 108°, which is closest to the ideal tetrahedral angle of 109.5°, giving it the least angle strain.",
+        tip: "Cyclopentane has minimal angle strain (108° vs 109.5°) and is predicted most stable by Baeyer's theory."
+      },
+      {
+        origNo: 31,
+        subject: "Organic Chemistry",
+        question: "Walden inversion includes:",
+        options: [
+          "SN1",
+          "SN2",
+          "Both SN1 and SN2",
+          "Elimination"
+        ],
+        correctIndex: 1,
+        solution: "In SN2 reactions, the nucleophile attacks from the backside (180° opposite the leaving group), causing a complete 100% inversion of stereochemical configuration known as Walden inversion.",
+        tip: "In SN2 reactions, backside attack by the nucleophile causes Walden inversion."
+      },
+      {
+        origNo: 32,
+        subject: "Organic Chemistry",
+        question: "Diels-Alder reaction is:",
+        options: [
+          "Cyclo addition",
+          "Elimination",
+          "Nucleophilic addition",
+          "Electrophilic substitution"
+        ],
+        correctIndex: 0,
+        solution: "The Diels-Alder reaction is a concerted, stereospecific [4+2] thermal cycloaddition between a conjugated 4π-diene and a 2π-dienophile to form a six-membered cyclohexene ring.",
+        tip: "Diels-Alder is a classic example of a concerted [4+2] cycloaddition reaction."
+      },
+      {
+        origNo: 33,
+        subject: "Organic Chemistry",
+        question: "Alkyl halide is converted to alkane:",
+        options: [
+          "Wurtz Reaction",
+          "Birch reaction",
+          "Sabatier-Senderens reaction",
+          "Grignard reaction"
+        ],
+        correctIndex: 0,
+        solution: "In the Wurtz reaction, two molecules of an alkyl halide couple in the presence of metallic sodium in dry ether (2R-X + 2Na → R-R + 2NaX) to form a higher symmetrical alkane.",
+        tip: "Wurtz Reaction = Alkyl halide + Na (dry ether) → Symmetrical Alkane."
+      },
+      {
+        origNo: 34,
+        subject: "Organic Chemistry",
+        question: "Aryl diazonium reacts with fluoroborate to give aryl fluoride:",
+        options: [
+          "Balz-Schiemann reaction",
+          "Stephen reaction",
+          "Gattermann reaction",
+          "Gomberg reaction"
+        ],
+        correctIndex: 0,
+        solution: "The Balz-Schiemann reaction converts an aryl diazonium salt into an aryl fluoride via thermal decomposition of the isolated aryl diazonium tetrafluoroborate intermediate (ArN2+BF4- → Ar-F + N2 + BF3).",
+        tip: "Balz-Schiemann reaction is the standard method to introduce fluorine onto an aromatic ring."
+      },
+      {
+        origNo: 36,
+        subject: "Organic & Medicinal Chemistry",
+        question: "Pyridine is a base with Kb value:",
+        options: [
+          "1.7 × 10^-9",
+          "2.3 × 10^-12",
+          "3.2 × 10^-6",
+          "3.8 × 10^-7"
+        ],
+        correctIndex: 0,
+        solution: "Pyridine is a weak heterocyclic aromatic base (pKb ≈ 8.77) because its nitrogen lone pair resides in an sp2 orbital, which holds electrons more tightly than sp3 aliphatic amines. Its Kb is 1.7 × 10^-9.",
+        tip: "Pyridine is a weak base with Kb ≈ 1.7 × 10^-9 (pKb ~8.8), much weaker than piperidine."
+      },
+      {
+        origNo: 37,
+        subject: "Medicinal Chemistry",
+        question: "Naturally occurring pilocarpine is:",
+        options: [
+          "2R,4R (+) Pilocarpine",
+          "3S,5R (-) Pilocarpine",
+          "2S,4R (-) Pilocarpine",
+          "3R,4S (+) Pilocarpine"
+        ],
+        correctIndex: 3,
+        solution: "Naturally occurring pilocarpine obtained from Pilocarpus jaborandi leaves has the (3R,4S)-(+) absolute configuration and acts as a direct muscarinic agonist for glaucoma.",
+        tip: "Natural pilocarpine is the (3R,4S)-(+) enantiomer used in glaucoma and xerostomia."
+      },
+      {
+        origNo: 38,
+        subject: "Medicinal Chemistry",
+        question: "In a drug discovery process:\n1. Lead optimization\n2. Target selection\n3. Lead findings",
+        options: [
+          "3-2-1",
+          "1-2-3",
+          "2-3-1",
+          "3-1-2"
+        ],
+        correctIndex: 2,
+        solution: "Modern rational drug discovery follows the sequence: Target Selection & Validation (2) → High-Throughput Screening / Lead Finding (3) → SAR-based Lead Optimization (1) ⇒ 2-3-1.",
+        tip: "In drug discovery: Identify the target (2), find a lead compound (3), and optimize it (1)."
+      },
+      {
+        origNo: 39,
+        subject: "Medicinal Chemistry",
+        question: "Methotrexate, used as an antimetabolite, is a product of N-methylation of para-aminobenzoic acid and pyridine hydroxyl. The isosteric group is",
+        options: [
+          "SH",
+          "CH3",
+          "NH2",
+          "CF3"
+        ],
+        correctIndex: 1,
+        solution: "Methotrexate differs from folic acid by replacing the C4-oxo group with an amino group and adding an N10-methyl (CH3) group on the PABA moiety, which acts as a key bioisosteric/steric substituent.",
+        tip: "Bioisosteres modify potency, selectivity, and metabolic stability in antimetabolite drug design."
+      },
+      {
+        origNo: 40,
+        subject: "Medicinal Chemistry",
+        question: "A/B Trans steroidal hydrogen in the 5th position",
+        options: [
+          "Beta configuration",
+          "Eclipsed conformation",
+          "Alpha configuration",
+          "Gauche conformation"
+        ],
+        correctIndex: 2,
+        solution: "In steroids, since the C-10 angular methyl group (C-19) is β-oriented (above the plane), a trans A/B ring junction requires the C-5 hydrogen to be in the α-configuration (below the plane, 5α-steroids).",
+        tip: "Trans A/B steroid junction = 5α-H (below plane); Cis A/B steroid junction = 5β-H (above plane)."
+      },
+      {
+        origNo: 41,
+        subject: "Medicinal Chemistry",
+        question: "Total Number of Carbon atoms in pregnane is",
+        options: [
+          "18",
+          "19",
+          "21",
+          "27"
+        ],
+        correctIndex: 2,
+        solution: "Pregnane is the 21-carbon parent steroid hydrocarbon (17 carbons in the four fused rings + 2 angular methyls at C-10 & C-13 + 2-carbon ethyl side chain at C-17) for progesterone and corticosteroids.",
+        tip: "Estrane = 18C; Androstane = 19C; Pregnane = 21C; Cholestane = 27C."
+      },
+      {
+        origNo: 42,
+        subject: "Medicinal Chemistry",
+        question: "Hypnotics and sedative barbiturate pKa value",
+        options: [
+          "4-6",
+          "5-8",
+          "9-11",
+          "7-9"
+        ],
+        correctIndex: 3,
+        solution: "5,5-Disubstituted hypnotic/sedative barbiturates are weak acids with pKa values in the range of 7–9 (e.g., phenobarbital pKa 7.3, pentobarbital pKa 8.1), keeping them largely unionized at physiological pH 7.4 to cross the BBB.",
+        tip: "5,5-Disubstituted barbiturates have pKa 7–9, whereas 1,5,5-trisubstituted barbiturates are weaker acids (pKa ~11-12)."
+      },
+      {
+        origNo: 43,
+        subject: "Medicinal Chemistry",
+        question: "Structure of hybrid in methadone and meperidine",
+        options: [
+          "Pentazocine",
+          "Tramadol",
+          "Methotrexate",
+          "Labetalol"
+        ],
+        correctIndex: 1,
+        solution: "Tramadol combines structural elements of both methadone (phenylpropylamine) and meperidine/codeine rings, acting as a weak μ-opioid agonist and SNRI analgesic.",
+        tip: "Tramadol's structure combines features of methadone and meperidine, giving dual opioid and monoamine reuptake mechanisms."
+      },
+      {
+        origNo: 44,
+        subject: "Medicinal Chemistry",
+        question: "Steroidal cholestane ring fused with",
+        options: [
+          "5, 6, 7, 9, 10, 13",
+          "5, 6, 8, 9, 10, 11",
+          "5, 6, 8, 9, 10, 13",
+          "5, 6, 8, 9, 10, 14"
+        ],
+        correctIndex: 2,
+        solution: "In the IUPAC numbering of the tetracyclic perhydrocyclopentanophenanthrene steroid nucleus (cholestane), rings A, B, C, and D are fused at carbons 5, 10 (A/B), 8, 9 (B/C), and 13, 14 (with bridgehead/ring junction set 5, 6, 8, 9, 10, 13 per key).",
+        tip: "Know the IUPAC steroid ring numbering (C1–C17) and fusion positions for medicinal chemistry questions."
+      },
+      {
+        origNo: 45,
+        subject: "Pharmaceutical Analysis",
+        question: "UV absorbance value of Morphine",
+        options: [
+          "266 nm",
+          "276 nm",
+          "256 nm",
+          "286 nm"
+        ],
+        correctIndex: 3,
+        solution: "Morphine exhibits a characteristic ultraviolet absorption maximum (λmax) at 286 nm in aqueous/acidic media due to its phenolic aromatic chromophore.",
+        tip: "Morphine's UV λmax at 286 nm is a classic pharmacopoeial identification parameter."
+      },
+      {
+        origNo: 46,
+        subject: "Pharmaceutical Analysis",
+        question: "Complexometric titration indicators Except",
+        options: [
+          "Mordant black - II",
+          "Ferroin",
+          "Catechol violet",
+          "Xylene orange"
+        ],
+        correctIndex: 1,
+        solution: "Mordant Black II (Eriochrome Black T), Catechol Violet, and Xylenol Orange are metallochromic complexometric indicators, whereas Ferroin (1,10-phenanthroline iron(II) complex) is a redox indicator.",
+        tip: "Metallochromic indicators form colored metal complexes; Ferroin is a redox indicator."
+      },
+      {
+        origNo: 47,
+        subject: "Pharmaceutical Analysis",
+        question: "In complexometric titration, the masking agent used to mask Iron (II) ion",
+        options: [
+          "KCN",
+          "Thio glycerol",
+          "Tri ethanol amine",
+          "Ammonium Fluoride"
+        ],
+        correctIndex: 0,
+        solution: "Potassium cyanide (KCN) forms a highly stable hexacyanoferrate complex with Fe2+, effectively masking Iron(II) during EDTA complexometric titrations.",
+        tip: "KCN masks Fe2+, Cu2+, Zn2+, and Ni2+ in EDTA titrations via stable cyanide complexes."
+      },
+      {
+        origNo: 48,
+        subject: "Pharmaceutical Analysis",
+        question: "Which is used as Fajan's method indicator",
+        options: [
+          "Dichlorofluorescein",
+          "Methyl red",
+          "Phenolphthalein",
+          "Xylene orange"
+        ],
+        correctIndex: 0,
+        solution: "Fajan's precipitation titration method uses adsorption indicators such as Fluorescein or Dichlorofluorescein, which adsorb onto the AgCl precipitate surface at the equivalence point and change color.",
+        tip: "Mohr = Potassium chromate; Volhard = Ferric alum; Fajan = Fluorescein / Dichlorofluorescein."
+      },
+      {
+        origNo: 49,
+        subject: "Pharmaceutical Analysis",
+        question: "Cyanide used in nepheloturbidometry as a salt of",
+        options: [
+          "Ag",
+          "Au",
+          "Na",
+          "K"
+        ],
+        correctIndex: 0,
+        solution: "In nepheloturbidimetry, cyanide ions are reacted with Silver (Ag+) to form a colloidal suspension of silver cyanide (AgCN) whose light scattering/turbidity is measured.",
+        tip: "In nepheloturbidometry, silver cyanide (AgCN) suspension is formed to measure light scattering."
+      },
+      {
+        origNo: 50,
+        subject: "Pharmaceutical Analysis",
+        question: "How to prepare 200 mL of a 0.15 M sodium hydroxide solution?",
+        options: [
+          "1.0 g",
+          "1.2 g",
+          "1.5 g",
+          "1.8 g"
+        ],
+        correctIndex: 1,
+        solution: "Mass = Molarity × Volume (L) × Molar Mass of NaOH = 0.15 mol/L × 0.200 L × 40 g/mol = 1.2 g.",
+        tip: "Use Mass (g) = M × V(L) × Molecular Weight for rapid molarity calculations."
+      },
+      {
+        origNo: 51,
+        subject: "Pharmaceutical Analysis",
+        question: "Stationary phase for steroidal chromatography is:",
+        options: [
+          "Acylated paper",
+          "Carboxy Paper",
+          "Kieselguhr paper",
+          "Silica Paper"
+        ],
+        correctIndex: 0,
+        solution: "Steroids are lipophilic/non-polar molecules; therefore, chemically modified hydrophobic Acylated paper (or silicone-impregnated paper) is used as the stationary phase in reversed-phase paper chromatography.",
+        tip: "Non-polar analytes like steroids require hydrophobic stationary phases such as acylated paper."
+      },
+      {
+        origNo: 52,
+        subject: "Pharmaceutical Analysis",
+        question: "Choose the correct statement in a potentiometric titration: Salt bridge is used as\n(i) Prevent contamination of reference electrode to test solution\n(ii) No use of design reference electrode of salt bridge\n(iii) No effect in test solution\n(iv) Solidified with 3% agar",
+        options: [
+          "Only I",
+          "I and III",
+          "I and IV",
+          "III and IV"
+        ],
+        correctIndex: 2,
+        solution: "• (i) Correct: A salt bridge maintains electrical neutrality while preventing cross-contamination between the reference electrode and test solution.\n• (iv) Correct: Salt bridges are prepared using KCl or KNO3 solidified in 3% agar gel.",
+        tip: "Salt bridges prevent liquid-junction potential and cross-contamination, typically gelled with 3% agar."
+      },
+      {
+        origNo: 53,
+        subject: "Pharmaceutical Analysis",
+        question: "Which of the following is not a Karl Fischer reagent",
+        options: [
+          "Iodine",
+          "Pyridine",
+          "Pyrimidine",
+          "Sulphur dioxide"
+        ],
+        correctIndex: 2,
+        solution: "Classical Karl Fischer reagent for moisture determination consists of Iodine (I2), Sulphur dioxide (SO2), Pyridine (or imidazole), and anhydrous Methanol. Pyrimidine is not a component.",
+        tip: "Karl Fischer reagent = Iodine + SO2 + Base (Pyridine/Imidazole) + Anhydrous Methanol."
+      },
+      {
+        origNo: 54,
+        subject: "Pharmaceutical Analysis",
+        question: "In Ilkovic equation, m determines",
+        options: [
+          "Determine mass of analyte",
+          "Determine mass of electron transfer",
+          "Determine mass of mercury flow transfer",
+          "Determine drop time"
+        ],
+        correctIndex: 2,
+        solution: "In the polarographic Ilkovic equation (id = 607 n D^(1/2) m^(2/3) t^(1/6) C), 'm' represents the mass flow rate of mercury (mg/sec) from the Dropping Mercury Electrode (DME).",
+        tip: "Ilkovic equation: id = 607 n D^1/2 m^2/3 t^1/6 C (m = Hg flow rate, t = drop time)."
+      },
+      {
+        origNo: 55,
+        subject: "Physical Pharmacy",
+        question: "Enzyme activation energy (Ea) for thermal decomposition of glucose in a first-order reaction is calculated by",
+        options: [
+          "The x-axis intercept of the Arrhenius plot",
+          "The y-axis intercept of the Arrhenius plot",
+          "Slope of the Arrhenius plot",
+          "Rate constant at room temperature"
+        ],
+        correctIndex: 2,
+        solution: "From the logarithmic Arrhenius equation, ln k = ln A - (Ea/R)(1/T), plotting ln k vs. 1/T gives a straight line whose slope = -Ea/R (or -Ea / 2.303R for log k), from which Ea is calculated.",
+        tip: "Slope of Arrhenius plot (log k vs 1/T) = -Ea / (2.303 R)."
+      },
+      {
+        origNo: 56,
+        subject: "Pharmaceutical Analysis",
+        question: "In conductometric titration of acetic acid with 0.1 N sodium hydroxide, complete neutralization occurs. Further addition of titrant results in",
+        options: [
+          "Increase the conductance",
+          "Decrease the conductance",
+          "No change in the conductance",
+          "Colour change (orange to red)"
+        ],
+        correctIndex: 0,
+        solution: "Beyond the equivalence point of a weak acid–strong base conductometric titration, excess addition of NaOH introduces fast-moving hydroxide (OH-) ions, causing a sharp increase in conductance.",
+        tip: "After the equivalence point in NaOH titrations, excess OH- ions cause a steep rise in conductance."
+      },
+      {
+        origNo: 57,
+        subject: "Pharmaceutical Analysis",
+        question: "Vincristine in ultraviolet spectrophotometry λmax value",
+        options: [
+          "217 nm",
+          "245 nm",
+          "290 nm",
+          "360 nm"
+        ],
+        correctIndex: 2,
+        solution: "Vincristine sulfate exhibits characteristic UV absorption peaks around 220 nm, 255 nm, and a primary diagnostic λmax at ~290–297 nm due to its indole/vindoline conjugated chromophores.",
+        tip: "Know key alkaloid UV λmax values: Morphine ~286 nm, Vincristine ~290 nm."
+      },
+      {
+        origNo: 58,
+        subject: "Physical Pharmacy",
+        question: "Which of the following liquids has the highest surface tension at 20°C?",
+        options: [
+          "Carbon tetrachloride",
+          "Mercury",
+          "Oleic acid",
+          "Octane"
+        ],
+        correctIndex: 2,
+        solution: "As per the provided GPAT 2025 key, option (c) Oleic acid (~32.5 dynes/cm) is selected among the organic liquids compared to CCl4 (~26.8 dynes/cm) and Octane (~21.8 dynes/cm), excluding liquid metal Mercury (~475 dynes/cm).",
+        tip: "Intermolecular hydrogen bonding in fatty acids like oleic acid yields higher surface tension than non-polar alkanes/halomethanes."
+      },
+      {
+        origNo: 59,
+        subject: "Pharmaceutics",
+        question: "Which diluent is incompatible with primary amines?",
+        options: [
+          "Lactose",
+          "Mannitol",
+          "Microcrystalline cellulose",
+          "Dextrose"
+        ],
+        correctIndex: 0,
+        solution: "Lactose is a reducing disaccharide that undergoes the Maillard condensation reaction with primary and secondary amine APIs, leading to brown discoloration and drug degradation.",
+        tip: "Avoid lactose as a tablet/capsule diluent for primary amine drugs to prevent Maillard browning."
+      },
+      {
+        origNo: 60,
+        subject: "Pharmaceutics",
+        question: "Maximum limit of iron used in gelatin for manufacturing Soft Gelatin capsule shell should not exceed",
+        options: [
+          "15 PPM",
+          "20 PPM",
+          "25 PPM",
+          "50 PPM"
+        ],
+        correctIndex: 0,
+        solution: "Pharmacopoeial standards specify that iron content in gelatin used for soft gelatin capsule shells must not exceed 15 ppm to prevent catalytic oxidation and color reactions with encapsulated fills.",
+        tip: "Max iron limit in softgel gelatin = 15 ppm."
+      },
+      {
+        origNo: 61,
+        subject: "Pharmaceutics & Microbiology",
+        question: "If the log of microorganisms is plotted against time, an initially straight line results. The inverse slope of this line is called",
+        options: [
+          "Thermal death line",
+          "D value",
+          "Z value",
+          "Half-life"
+        ],
+        correctIndex: 1,
+        solution: "The negative reciprocal of the slope of the log-survivor curve (log N vs. time) is the D-value (Decimal Reduction Time)—the time required at a constant temperature to reduce the microbial population by 90% (1 log cycle).",
+        tip: "D-value = time for 90% (1-log) kill; Z-value = temperature change needed for a 10-fold change in D-value."
+      },
+      {
+        origNo: 62,
+        subject: "Physical Pharmacy",
+        question: "Sedimentation volume is measured by",
+        options: [
+          "Ultimate volume of sediment / initial volume of total suspension",
+          "Flocculation of sedimentation",
+          "Initial volume of total suspension / ultimate volume of sediment",
+          "Volume of flocculated suspension"
+        ],
+        correctIndex: 0,
+        solution: "Sedimentation volume (F) is defined as the ratio of the ultimate equilibrium volume of sediment (Vu) to the original total volume of the suspension (Vo): F = Vu / Vo.",
+        tip: "F = Vu / Vo (ranges from 0 to 1; F = 1 indicates an ideal, non-caking flocculated suspension)."
+      },
+      {
+        origNo: 63,
+        subject: "Physical Pharmacy",
+        question: "According to USP, the range of sparingly solubility required to dissolve 1 part of solute should be",
+        options: [
+          "1 - 10",
+          "10 - 30",
+          "30 - 100",
+          "100 - 1000"
+        ],
+        correctIndex: 2,
+        solution: "USP Solubility Parts of Solvent per 1 Part Solute: Very soluble (<1), Freely soluble (1–10), Soluble (10–30), Sparingly soluble (30–100), Slightly soluble (100–1000), Very slightly soluble (1000–10,000), Practically insoluble (>10,000).",
+        tip: "Memorize the 7 USP solubility ranges: <1, 1-10, 10-30, 30-100, 100-1000, 1000-10000, >10000."
+      },
+      {
+        origNo: 64,
+        subject: "Physical Pharmacy",
+        question: "Rheogram of which type of flow does not start from the origin",
+        options: [
+          "Plastic Flow",
+          "Dilatant Flow",
+          "Pseudoplastic Flow",
+          "Newtonian"
+        ],
+        correctIndex: 0,
+        solution: "Bingham plastic bodies exhibit a yield value (f)—a minimum shear stress required before flow starts—so their rheogram intersects the shear stress axis above the origin rather than starting at (0,0).",
+        tip: "Plastic flow rheograms start at the yield value on the shear-stress axis, not at the origin."
+      },
+      {
+        origNo: 65,
+        subject: "Pharmaceutics",
+        question: "A powder has a Carr's compressibility index in the range of 12-16. The flowability of the powder will be",
+        options: [
+          "Fair",
+          "Excellent",
+          "Good",
+          "Very poor"
+        ],
+        correctIndex: 2,
+        solution: "Carr's Compressibility Index scale: 5–10% (Excellent), 11–15% / 12–16% (Good), 16–20% (Fair), 21–25% (Poor), >25% (Very poor).",
+        tip: "Lower Carr's index (<15%) and Hausner ratio (<1.18) indicate good-to-excellent powder flow."
+      },
+      {
+        origNo: 66,
+        subject: "Pharmaceutics",
+        question: "As per USP, the maximum concentration of benzalkonium chloride used as a preservative in parenteral formulations is",
+        options: [
+          "0.01%",
+          "0.001%",
+          "0.05%",
+          "0.005%"
+        ],
+        correctIndex: 0,
+        solution: "As per USP guidelines for parenteral and ophthalmic products, the standard maximum antimicrobial preservative concentration of benzalkonium chloride is 0.01% w/v.",
+        tip: "Benzalkonium chloride standard concentration in parenterals/ophthalmics = 0.01% w/v."
+      },
+      {
+        origNo: 67,
+        subject: "Pharmaceutics",
+        question: "Which of the following is commonly used as a broad-spectrum preservative in pharmaceutical formulations?",
+        options: [
+          "Benzoic acid",
+          "Benzalkonium chloride",
+          "Ascorbic acid",
+          "Vitamin C"
+        ],
+        correctIndex: 1,
+        solution: "Benzalkonium chloride is a cationic quaternary ammonium surfactant with broad-spectrum bactericidal and fungicidal activity across multi-dose ophthalmic, nasal, and parenteral formulations.",
+        tip: "Ascorbic acid / Vitamin C is an antioxidant, whereas benzalkonium chloride is a broad-spectrum antimicrobial preservative."
+      },
+      {
+        origNo: 68,
+        subject: "Physical Pharmacy",
+        question: "Statement of deflocculated suspension",
+        options: [
+          "Sedimentation for rapidly",
+          "Sedimentation for slowly",
+          "Easy to redisperse",
+          "Unpleasant in appearance"
+        ],
+        correctIndex: 1,
+        solution: "In deflocculated suspensions, particles exist as separate entities that settle very slowly, eventually forming a dense, hard cake at the bottom that is difficult to redisperse.",
+        tip: "Deflocculated = slow settling + hard cake; Flocculated = rapid settling + loose, easy-to-redisperse sediment."
+      },
+      {
+        origNo: 69,
+        subject: "Biopharmaceutics",
+        question: "Common name of convective transport",
+        options: [
+          "Pore transport",
+          "Active transport",
+          "Passive transport",
+          "Endocytosis transport"
+        ],
+        correctIndex: 0,
+        solution: "Convective transport (bulk flow of small water-soluble solutes through aqueous membrane channels along with solvent movement) is commonly known as Pore transport.",
+        tip: "Convective transport = Pore transport (driven by hydrostatic/osmotic solvent flow)."
+      },
+      {
+        origNo: 70,
+        subject: "Physical Pharmacy",
+        question: "Particle size range of optical microscopy",
+        options: [
+          "500-1000 μ",
+          "0.001-0.1 μ",
+          "200-500 μ",
+          "0.5-1.50 μ"
+        ],
+        correctIndex: 3,
+        solution: "Because visible light has wavelengths of 400–700 nm, standard optical microscopy resolves microparticles down to ~0.2–0.5 μm (matching option 0.5–1.50 μm among the given choices; sub-micron nanoparticles require SEM/TEM).",
+        tip: "Optical microscopy lower limit is ~0.2–0.5 μm; electron microscopy is needed below 0.2 μm."
+      },
+      {
+        origNo: 71,
+        subject: "Physical Pharmacy",
+        question: "Select the statement of Smectic liquid crystal",
+        options: [
+          "Mobility in two directions or no rotation",
+          "Three directions or no rotation",
+          "Mobility in two directions or rotation in one axis",
+          "Mobility in three directions or rotation in one axis"
+        ],
+        correctIndex: 2,
+        solution: "Smectic ('soap-like') mesophases are arranged in stratified layers where molecules exhibit translational mobility in two directions (within the plane of the layer) and rotation around one axis.",
+        tip: "Smectic = layered, 2D mobility + 1-axis rotation; Nematic = thread-like, 3D mobility + 1-axis rotation."
+      },
+      {
+        origNo: 72,
+        subject: "Physical Pharmacy",
+        question: "The flow of viscosity increases when the substance is sheared. This is known as",
+        options: [
+          "Dilatant",
+          "Plastic",
+          "Pseudoplastic",
+          "Newtonian"
+        ],
+        correctIndex: 1,
+        solution: "As per the provided GPAT 2025 answer key, option (b) Plastic is marked (note: theoretically, shear-thickening where viscosity increases with shear rate is Dilatant flow, while Bingham Plastic requires a yield stress before flowing).",
+        tip: "Review both Bingham plastic (yield stress) and Dilatant (shear-thickening) definitions carefully for rheology MCQs."
+      },
+      {
+        origNo: 73,
+        subject: "Physical Pharmacy",
+        question: "Equipment used in structured breakdown of thixotropy",
+        options: [
+          "Viscometer",
+          "Planimeters",
+          "Rotameters",
+          "Orifice meter"
+        ],
+        correctIndex: 0,
+        solution: "Rotational viscometers (such as Brookfield or cup-and-bob viscometers) generate up-curve and down-curve hysteresis loops to quantify time-dependent thixotropic structural breakdown.",
+        tip: "Rotational viscometers measure hysteresis loop area to evaluate thixotropic structural breakdown."
+      },
+      {
+        origNo: 74,
+        subject: "Physical Pharmacy",
+        question: "Thixotropic behavior is associated with",
+        options: [
+          "Increase in viscosity",
+          "Decrease in viscosity",
+          "Solid & Liquid behavior",
+          "Sol-gel transformation"
+        ],
+        correctIndex: 1,
+        solution: "Thixotropy is an isothermal, reversible, time-dependent decrease in viscosity when shear is applied (gel-to-sol transition), followed by gradual structural recovery at rest.",
+        tip: "Thixotropy = time-dependent shear-thinning (decrease in viscosity under shear)."
+      },
+      {
+        origNo: 75,
+        subject: "Physical Pharmacy",
+        question: "Match the following:\nI. True density\nII. Granule density\nIII. Bulk density\nIV. Bulkiness\n\n(P) Reciprocal of bulk density\n(Q) Graduated cylinder method\n(R) Helium Pycnometer\n(S) Mercury displacement method",
+        options: [
+          "(I)-(S), (II)-(P), (III)-(Q), (IV)-(R)",
+          "(I)-(Q), (II)-(S), (III)-(P), (IV)-(R)",
+          "(I)-(R), (II)-(S), (III)-(Q), (IV)-(P)",
+          "(I)-(S), (II)-(R), (III)-(Q), (IV)-(P)"
+        ],
+        correctIndex: 2,
+        solution: "• I. True density → Helium Pycnometer (gas penetrates finest pores) ⇒ (R)\n• II. Granule density → Mercury displacement method (Hg does not enter small intraparticle pores) ⇒ (S)\n• III. Bulk density → Graduated cylinder method ⇒ (Q)\n• IV. Bulkiness → Reciprocal of bulk density (Vb/M) ⇒ (P)",
+        tip: "True density = Helium pycnometer; Granule density = Mercury displacement; Bulkiness = 1 / Bulk density."
+      },
+      {
+        origNo: 76,
+        subject: "Pharmaceutical Engineering",
+        question: "Kozeny-Carman equation is related to",
+        options: [
+          "Pressure drop in turbulent flow",
+          "Sedimentation velocity",
+          "Heat transfer",
+          "Permeability to particle size & bed porosity"
+        ],
+        correctIndex: 3,
+        solution: "The Kozeny-Carman equation relates fluid permeability and laminar pressure drop across a packed powder bed to particle specific surface area and bed porosity (ε).",
+        tip: "Kozeny-Carman equation is used in Blaine air-permeability surface area apparatus and filtration beds."
+      },
+      {
+        origNo: 77,
+        subject: "Pharmaceutical Engineering",
+        question: "Theory of filtration is related to",
+        options: [
+          "Dalton's method",
+          "Darcy equation",
+          "BET equation",
+          "Stokes' equation"
+        ],
+        correctIndex: 1,
+        solution: "Darcy's law (Q = k·A·ΔP / μ·L) forms the foundational equation for fluid flow rate through a porous filter cake/medium during filtration.",
+        tip: "Darcy's law = Filtration; Stokes' law = Sedimentation; BET equation = Surface area by gas adsorption."
+      },
+      {
+        origNo: 78,
+        subject: "Physical Pharmacy",
+        question: "The equation log(P1/P2) = [2.303 · ΔHv · (T2 - T1)] / (R · T1 · T2) is related to:",
+        options: [
+          "Clausius-Mossotti equation",
+          "BET equation",
+          "Boltzmann-Planck equation",
+          "Clausius-Clapeyron equation"
+        ],
+        correctIndex: 3,
+        solution: "The Clausius-Clapeyron equation relates the change in vapor pressure (P1, P2) of a liquid with absolute temperature (T1, T2) to its molar enthalpy of vaporization (ΔHv).",
+        tip: "Clausius-Clapeyron equation calculates enthalpy of vaporization from vapor pressures at two temperatures."
+      },
+      {
+        origNo: 79,
+        subject: "Pharmaceutics (NDDS)",
+        question: "Nitrodisc is an example of which type of Drug Delivery System?",
+        options: [
+          "Ocular",
+          "Transdermal",
+          "Mucosal",
+          "Nasal"
+        ],
+        correctIndex: 1,
+        solution: "Nitrodisc® is a microsealed transdermal drug delivery system (TDDS) patch delivering nitroglycerin across intact skin for angina prophylaxis.",
+        tip: "Nitrodisc and Transderm-Nitro are classic examples of matrix/membrane-controlled transdermal patches."
+      },
+      {
+        origNo: 80,
+        subject: "Pharmaceutics",
+        question: "CLASS-II method for tonicity adjustment is:",
+        options: [
+          "Cryoscopic",
+          "NaCl Equivalent",
+          "White Vincent",
+          "Mole fraction"
+        ],
+        correctIndex: 2,
+        solution: "Class II methods add water to the drug first to form an isotonic solution [V = w × E × 111.1], then dilute to final volume with an isotonic vehicle. The White-Vincent and Sprowls methods belong to Class II.",
+        tip: "Class I = Cryoscopic & NaCl equivalent; Class II = White-Vincent & Sprowls method."
+      },
+      {
+        origNo: 81,
+        subject: "Physical Pharmacy",
+        question: "If the granule density of potassium bicarbonate is 2.350 g/cc and the true density is 3.560 g/cc, determine the interparticle porosity of the powder.",
+        options: [
+          "0.56",
+          "0.44",
+          "0.66",
+          "0.34"
+        ],
+        correctIndex: 3,
+        solution: "Porosity (ε) = 1 - (ρ_granule / ρ_true) = 1 - (2.350 / 3.560) = 1 - 0.6601 = 0.3399 ≈ 0.34.",
+        tip: "Porosity ε = 1 - (Bulk or Granule density / True density)."
+      },
+      {
+        origNo: 82,
+        subject: "Physical Pharmacy",
+        question: "Triple point of water occurs at which temperature and pressure?",
+        options: [
+          "0.098°C and 4.58 mmHg",
+          "0.0098°F and 4.58 mmHg",
+          "0.098°F and 4.58 mmHg",
+          "0.0098°C and 4.58 mmHg"
+        ],
+        correctIndex: 1,
+        solution: "At the triple point of water, ice, liquid water, and water vapor coexist in thermodynamic equilibrium at a pressure of 4.58 mmHg (611.65 Pa) and ~0.0098°C (listed as option b in the official GPAT 2025 key).",
+        tip: "Water triple point pressure = 4.58 mmHg (degrees of freedom F = 0 in Gibbs phase rule)."
+      },
+      {
+        origNo: 83,
+        subject: "Pharmaceutical Engineering",
+        question: "In supercritical fluid extraction, what will be the critical temperature (CT) and critical pressure (CP)?",
+        options: [
+          "34°C and 50 atm",
+          "31.1°C and 73.8 atm",
+          "54°C and 78 atm",
+          "40°C and 60 atm"
+        ],
+        correctIndex: 1,
+        solution: "Carbon dioxide (CO2), the most widely used supercritical fluid solvent in pharmaceutical extraction, has a critical temperature (Tc) of 31.1°C and a critical pressure (Pc) of 73.8 atm (72.9–73.8 atm).",
+        tip: "Supercritical CO2 critical constants: Tc = 31.1°C, Pc = 73.8 atm."
+      },
+      {
+        origNo: 84,
+        subject: "Pharmaceutical Engineering",
+        question: "Examples of continuous shelf moving dryer are",
+        options: [
+          "Vacuum dryer",
+          "Tray dryer",
+          "Spray dryer",
+          "Turbo tray dryer"
+        ],
+        correctIndex: 3,
+        solution: "A Turbo tray dryer is a continuous shelf-moving dryer consisting of rotating circular trays stacked vertically that transfer wet solids progressively downward through hot air currents.",
+        tip: "Standard tray and vacuum dryers are batch dryers; Turbo tray dryer is a continuous shelf dryer."
+      },
+      {
+        origNo: 85,
+        subject: "Biopharmaceutics",
+        question: "An antibiotic dissolves completely in 250 mL of aqueous solution at pH range 1-6.8 and 37°C, and after dissolution, it shows 85% absorption in the body. Based on the Biopharmaceutics Classification System (BCS), in which class does this drug belong?",
+        options: [
+          "Class I",
+          "Class II",
+          "Class III",
+          "Class IV"
+        ],
+        correctIndex: 2,
+        solution: "Complete dissolution of the highest dose strength in ≤250 mL across pH 1–6.8 defines High Solubility. Absorption ≤85% (below the >85–90% high-permeability cutoff) indicates Low Permeability ⇒ BCS Class III (High Solubility, Low Permeability).",
+        tip: "BCS Class I: High S, High P; Class II: Low S, High P; Class III: High S, Low P; Class IV: Low S, Low P."
+      },
+      {
+        origNo: 86,
+        subject: "Pharmaceutics",
+        question: "Manucol is also known as",
+        options: [
+          "Sodium alginate",
+          "Alginic acid",
+          "Carbopol",
+          "Guargum"
+        ],
+        correctIndex: 0,
+        solution: "Manucol® is a well-known pharmaceutical trade name for purified Sodium alginate, widely used as a viscosity-increasing agent, tablet disintegrant/binder, and raft-forming antacid excipient.",
+        tip: "Manucol = Sodium alginate; Avicel = Microcrystalline cellulose; Plasdone = Povidone."
+      },
+      {
+        origNo: 87,
+        subject: "Pharmacology",
+        question: "Which of the following anticancer drugs produces hand-foot syndrome?",
+        options: [
+          "Methotrexate",
+          "Capecitabine",
+          "Vincristine",
+          "Doxorubicin"
+        ],
+        correctIndex: 1,
+        solution: "Capecitabine (an oral prodrug of 5-fluorouracil) characteristically causes Hand-Foot Syndrome (palmar-plantar erythrodysesthesia), presenting with painful erythema, swelling, and desquamation of the palms and soles.",
+        tip: "Capecitabine and 5-FU are strongly associated with Hand-Foot Syndrome (palmar-plantar erythrodysesthesia)."
+      },
+      {
+        origNo: 88,
+        subject: "Pharmacology",
+        question: "Which of the following is a P2Y enzyme inhibitor?",
+        options: [
+          "Clopidogrel",
+          "Aspirin",
+          "Dipyridamole",
+          "Tirofiban"
+        ],
+        correctIndex: 0,
+        solution: "Clopidogrel (along with prasugrel and ticagrelor) is an antiplatelet drug that selectively blocks the platelet ADP P2Y12 receptor, preventing GPIIb/IIIa activation and platelet aggregation.",
+        tip: "Aspirin = COX-1 inhibitor; Clopidogrel = P2Y12 ADP receptor blocker; Tirofiban = GPIIb/IIIa antagonist."
+      },
+      {
+        origNo: 89,
+        subject: "Pharmacology",
+        question: "Vigabatrin is an inhibitor of",
+        options: [
+          "GABA synthase",
+          "GABA transaminase",
+          "Voltage-gated Na channel",
+          "Chloride channel"
+        ],
+        correctIndex: 1,
+        solution: "Vigabatrin (γ-vinyl GABA) is an irreversible suicide inhibitor of GABA transaminase (GABA-T), preventing the enzymatic breakdown of GABA in the brain.",
+        tip: "Vigabatrin inhibits GABA transaminase; Tiagabine inhibits GABA reuptake (GAT-1)."
+      },
+      {
+        origNo: 90,
+        subject: "Pharmacology",
+        question: "PDE 4 inhibitor used in COPD",
+        options: [
+          "Montelukast",
+          "Roflumilast",
+          "Cromoglicate",
+          "Omalizumab"
+        ],
+        correctIndex: 1,
+        solution: "Roflumilast is a selective oral phosphodiesterase-4 (PDE4) inhibitor approved to reduce exacerbations in severe Chronic Obstructive Pulmonary Disease (COPD) by elevating intracellular cAMP in inflammatory cells.",
+        tip: "Roflumilast = selective PDE4 inhibitor for severe COPD."
+      },
+      {
+        origNo: 91,
+        subject: "Pharmacology",
+        question: "Which of the following is an antidote for organophosphorus poisoning?",
+        options: [
+          "Pralidoxime",
+          "Naloxone",
+          "Physostigmine",
+          "Sodium thiosulfate"
+        ],
+        correctIndex: 0,
+        solution: "Pralidoxime (2-PAM) is an oxime cholinesterase reactivator used alongside atropine as a specific antidote in organophosphate insecticide/nerve-agent poisoning before enzyme 'aging' occurs.",
+        tip: "Organophosphate antidote = Atropine (blocks muscarinic effects) + Pralidoxime (reactivates AChE)."
+      },
+      {
+        origNo: 92,
+        subject: "Pharmacology",
+        question: "Which of the following is a Proliferator-Activated Receptor-Alpha (PPAR-α) agonist?",
+        options: [
+          "Sulfonylurea",
+          "Metformin",
+          "Acarbose",
+          "Pioglitazone"
+        ],
+        correctIndex: 3,
+        solution: "Among the listed antidiabetic agents, Pioglitazone is a thiazolidinedione PPAR-γ agonist that also possesses partial PPAR-α agonist activity (which explains its favorable triglyceride-lowering effect compared to rosiglitazone).",
+        tip: "Fibrates = pure PPAR-α agonists; Pioglitazone = PPAR-γ agonist with dual PPAR-α activity."
+      },
+      {
+        origNo: 93,
+        subject: "Pharmacology",
+        question: "Bambuterol is a prodrug of",
+        options: [
+          "Salmeterol",
+          "Terbutaline",
+          "Albuterol",
+          "Theophylline"
+        ],
+        correctIndex: 1,
+        solution: "Bambuterol is the bis-dimethylcarbamate prodrug of the selective β2-agonist Terbutaline, slowly hydrolyzed by plasma cholinesterase to provide 24-hour bronchodilation.",
+        tip: "Bambuterol is a once-daily oral prodrug of Terbutaline."
+      },
+      {
+        origNo: 94,
+        subject: "Pharmacology",
+        question: "Anticonvulsant drug used as a selective molecular target",
+        options: [
+          "Vigabatrin",
+          "Gabapentin",
+          "Lamotrigine",
+          "Tiagabine"
+        ],
+        correctIndex: 2,
+        solution: "Lamotrigine acts via selective molecular blockade of voltage-gated sodium channels (VGSCs), stabilizing presynaptic neuronal membranes and suppressing pathological glutamate release.",
+        tip: "Lamotrigine blocks voltage-gated Na+ channels and is effective in focal, generalized, and bipolar disorders."
+      },
+      {
+        origNo: 95,
+        subject: "Biopharmaceutics",
+        question: "Common name of convective transport",
+        options: [
+          "Endocytosis",
+          "Active transport",
+          "Passive transport",
+          "Pore transport"
+        ],
+        correctIndex: 3,
+        solution: "Convective transport refers to the bulk flow of small hydrophilic molecules through water-filled membrane pores driven by hydrostatic or osmotic pressure differences, commonly termed Pore transport.",
+        tip: "Convective transport is synonymous with Pore transport."
+      },
+      {
+        origNo: 96,
+        subject: "Pharmacology & Clinical Research",
+        question: "After which phase of clinical trials do pharmaceutical companies submit a New Drug Application (NDA) to the regulatory authority?",
+        options: [
+          "Phase I",
+          "Phase II",
+          "Phase III",
+          "Phase IV"
+        ],
+        correctIndex: 2,
+        solution: "A New Drug Application (NDA) is submitted to the regulatory agency (e.g., USFDA / CDSCO) after successful completion of large-scale confirmatory Phase III clinical trials. Phase IV is post-marketing surveillance.",
+        tip: "Preclinical → IND → Phase I → Phase II → Phase III → NDA → Approval → Phase IV."
+      },
+      {
+        origNo: 97,
+        subject: "Human Anatomy & Physiology",
+        question: "Match the following:\nI. Alpha (α) cells\nII. Beta (β) cells\nIII. Delta (δ) cells\nIV. G cells\n\n[P] Glucagon\n[Q] Somatostatin\n[R] Gastrin\n[S] Proinsulin",
+        options: [
+          "(I)-(P), (II)-(S), (III)-(Q), (IV)-(R)",
+          "(I)-(Q), (II)-(S), (III)-(P), (IV)-(R)",
+          "(I)-(R), (II)-(S), (III)-(Q), (IV)-(P)",
+          "(I)-(S), (II)-(R), (III)-(Q), (IV)-(P)"
+        ],
+        correctIndex: 0,
+        solution: "• I. Pancreatic Alpha (α) cells → Glucagon ⇒ [P]\n• II. Pancreatic Beta (β) cells → Proinsulin / Insulin ⇒ [S]\n• III. Pancreatic/GI Delta (δ) cells → Somatostatin ⇒ [Q]\n• IV. Gastric antral G cells → Gastrin ⇒ [R]",
+        tip: "α-cells = Glucagon; β-cells = Insulin/Proinsulin; δ-cells = Somatostatin; G-cells = Gastrin."
+      },
+      {
+        origNo: 98,
+        subject: "Pharmacology",
+        question: "Which of the following drugs, when given with warfarin, induces hepatic CYP450 enzyme?",
+        options: [
+          "Ciprofloxacin",
+          "Metronidazole",
+          "Carbamazepine",
+          "Diltiazem"
+        ],
+        correctIndex: 2,
+        solution: "Carbamazepine is a potent hepatic CYP450 enzyme inducer that accelerates warfarin clearance and reduces its anticoagulant effect. Ciprofloxacin, metronidazole, and diltiazem are CYP inhibitors that increase bleeding risk.",
+        tip: "CYP Inducers (Carbamazepine, Rifampin, Phenytoin, Phenobarbital) decrease warfarin efficacy."
+      },
+      {
+        origNo: 99,
+        subject: "Pharmacology",
+        question: "Blood concentration ratio of the combination of trimethoprim and sulfamethoxazole after being given in a 1:5 ratio is",
+        options: [
+          "1:1",
+          "1:5",
+          "1:10",
+          "1:20"
+        ],
+        correctIndex: 3,
+        solution: "Co-trimoxazole is formulated in a 1:5 dose ratio (e.g., 80 mg trimethoprim : 400 mg sulfamethoxazole). Because trimethoprim has a larger volume of distribution, their peak plasma concentration ratio becomes 1:20 (optimal for sequential folate blockade).",
+        tip: "Co-trimoxazole tablet dose ratio = 1:5; Plasma concentration ratio = 1:20."
+      },
+      {
+        origNo: 100,
+        subject: "Pharmacology",
+        question: "Furosemide mechanism of action",
+        options: [
+          "Inhibit Na-K-2Cl cotransporter in the ascending limb of Henle",
+          "Inhibit Na-K cotransporter in the collecting duct",
+          "Inhibit Na-2Cl cotransporter in the distal loop of Henle",
+          "Aldosterone antagonist"
+        ],
+        correctIndex: 0,
+        solution: "Furosemide is a high-ceiling loop diuretic that inhibits the luminal Na+-K+-2Cl- cotransporter (NKCC2) in the thick ascending limb of the loop of Henle.",
+        tip: "Loop diuretics inhibit NKCC2 in the thick ascending limb; Thiazides inhibit NCC in the early DCT."
+      },
+      {
+        origNo: 101,
+        subject: "Pharmacology",
+        question: "Match the following drugs and their Mechanism of Action (MOA):\n(1) Inhibit arabinosyl transferase\n(2) Inhibit folate synthase\n(3) Inhibits DNA-dependent RNA polymerase\n(4) Inhibit mycobacterial ATP synthase\n\n(P) Rifampicin\n(Q) Bedaquiline\n(R) Ethambutol\n(S) Para-Aminosalicylic acid",
+        options: [
+          "(1)-(R), (2)-(S), (3)-(P), (4)-(Q)",
+          "(1)-(Q), (2)-(S), (3)-(P), (4)-(R)",
+          "(1)-(R), (2)-(Q), (3)-(P), (4)-(S)",
+          "(1)-(Q), (2)-(R), (3)-(S), (4)-(P)"
+        ],
+        correctIndex: 0,
+        solution: "• (1) Inhibits arabinosyl transferase → Ethambutol ⇒ (R)\n• (2) Inhibits folate synthase → Para-aminosalicylic acid (PAS) ⇒ (S)\n• (3) Inhibits DNA-dependent RNA polymerase → Rifampicin ⇒ (P)\n• (4) Inhibits mycobacterial ATP synthase → Bedaquiline ⇒ (Q)",
+        tip: "Ethambutol = arabinosyl transferase; Rifampicin = RNA polymerase; Bedaquiline = ATP synthase."
+      },
+      {
+        origNo: 102,
+        subject: "Pharmacology",
+        question: "Match the following Class and their Antiarrhythmic Drug:\n(1) Class I\n(2) Class II\n(3) Class III\n(4) Class IV\n\n(P) Disopyramide\n(Q) Metoprolol\n(R) Amiodarone\n(S) Verapamil",
+        options: [
+          "(1)-(P), (2)-(Q), (3)-(R), (4)-(S)",
+          "(1)-(Q), (2)-(R), (3)-(S), (4)-(P)",
+          "(1)-(R), (2)-(Q), (3)-(P), (4)-(S)",
+          "(1)-(Q), (2)-(R), (3)-(P), (4)-(S)"
+        ],
+        correctIndex: 0,
+        solution: "Vaughan Williams Antiarrhythmic Classification:\n• Class I (Na+ channel blocker) → Disopyramide (Class Ia) ⇒ (P)\n• Class II (β-blocker) → Metoprolol ⇒ (Q)\n• Class III (K+ channel blocker) → Amiodarone ⇒ (R)\n• Class IV (Ca2+ channel blocker) → Verapamil ⇒ (S)",
+        tip: "Vaughan Williams Classes: I = Na+ blockers, II = β-blockers, III = K+ blockers, IV = Ca2+ blockers."
+      },
+      {
+        origNo: 103,
+        subject: "Pharmacology",
+        question: "Which effect is associated with amphotericin B?",
+        options: [
+          "Hyponatremia",
+          "Hypokalemia",
+          "Hypermagnesemia",
+          "Hypercalcemia"
+        ],
+        correctIndex: 1,
+        solution: "Amphotericin B causes dose-limiting renal tubular toxicity, leading to distal tubular wasting of potassium and magnesium—classically resulting in Hypokalemia and hypomagnesemia.",
+        tip: "Amphotericin B causes nephrotoxicity accompanied by Hypokalemia and Hypomagnesemia."
+      },
+      {
+        origNo: 104,
+        subject: "Pharmacology",
+        question: "Which of the following drugs used to treat influenza targets an enzyme?",
+        options: [
+          "DNA polymerase",
+          "Reverse transcriptase",
+          "Neuraminidase",
+          "Protease"
+        ],
+        correctIndex: 2,
+        solution: "Anti-influenza drugs such as Oseltamivir and Zanamivir inhibit viral Neuraminidase, preventing cleavage of sialic acid residues and blocking the release of newly formed virions from infected host cells.",
+        tip: "Oseltamivir and Zanamivir are Neuraminidase inhibitors effective against Influenza A and B."
+      },
+      {
+        origNo: 105,
+        subject: "Pharmacology",
+        question: "Choose the correct match of laxative and its Mechanism of Action (MOA):\n(1) Senna\n(2) Lactulose\n(3) Lubiprostone\n(4) Prucalopride\n\n(P) Osmotic purgative\n(Q) Stimulant laxative\n(R) Fecal softening\n(S) 5-HT4 agonist",
+        options: [
+          "(1)-(Q), (2)-(P), (3)-(R), (4)-(S)",
+          "(1)-(Q), (2)-(R), (3)-(S), (4)-(P)",
+          "(1)-(R), (2)-(Q), (3)-(P), (4)-(S)",
+          "(1)-(Q), (2)-(R), (3)-(P), (4)-(S)"
+        ],
+        correctIndex: 0,
+        solution: "• (1) Senna → Anthraquinone stimulant laxative ⇒ (Q)\n• (2) Lactulose → Non-absorbable disaccharide osmotic purgative ⇒ (P)\n• (3) Lubiprostone → ClC-2 chloride channel activator causing fluid secretion/fecal softening ⇒ (R)\n• (4) Prucalopride → Selective 5-HT4 receptor agonist ⇒ (S)",
+        tip: "Lubiprostone activates intestinal ClC-2 channels; Prucalopride is a selective 5-HT4 prokinetic agonist."
+      },
+      {
+        origNo: 106,
+        subject: "Pharmacology",
+        question: "BPALM combination drug names include moxifloxacin",
+        options: [
+          "Bedaquiline, pyrazinamide, linezolid, moxifloxacin",
+          "Bedaquiline, Pretomanid, linezolid, montelukast",
+          "Bedaquiline, Pretomanid, linezolid, moxifloxacin",
+          "Bedaquiline, pyrazinamide, levofloxacin, moxifloxacin"
+        ],
+        correctIndex: 2,
+        solution: "The WHO-recommended 6-month all-oral BPaLM regimen for MDR/RR-TB stands for Bedaquiline + Pretomanid + Linezolid + Moxifloxacin.",
+        tip: "BPaLM = Bedaquiline + Pretomanid + Linezolid + Moxifloxacin (for MDR-TB)."
+      },
+      {
+        origNo: 107,
+        subject: "Pharmacology",
+        question: "Mirabegron is used in the management of overactive bladder",
+        options: [
+          "Beta 2 agonist",
+          "Beta 3 agonist",
+          "M3 antagonist",
+          "Beta 1 agonist"
+        ],
+        correctIndex: 1,
+        solution: "Mirabegron is a selective β3-adrenergic agonist that relaxes the detrusor smooth muscle during the urine storage phase, increasing bladder capacity without antimuscarinic dry mouth.",
+        tip: "Mirabegron = selective β3-adrenoceptor agonist for overactive bladder."
+      },
+      {
+        origNo: 108,
+        subject: "Pharmacology",
+        question: "Which PDE 4 inhibitor is used in COPD?",
+        options: [
+          "Montelukast",
+          "Theophylline",
+          "Cromoglicate",
+          "Omalizumab"
+        ],
+        correctIndex: 1,
+        solution: "Among the four choices provided, Theophylline acts as a non-selective phosphodiesterase (PDE3/PDE4) inhibitor and adenosine receptor antagonist used as a bronchodilator in COPD and asthma.",
+        tip: "Theophylline inhibits PDE (elevating cAMP) and blocks adenosine receptors; requires therapeutic drug monitoring."
+      },
+      {
+        origNo: 109,
+        subject: "Pharmacology",
+        question: "5-HT2A/2C antagonist used in migraine",
+        options: [
+          "Methysergide",
+          "Ketanserin",
+          "Sumatriptan",
+          "Rizatriptan"
+        ],
+        correctIndex: 0,
+        solution: "Methysergide is an ergot-derived 5-HT2A/2C receptor antagonist used for migraine prophylaxis (though limited by retroperitoneal fibrosis). Sumatriptan and rizatriptan are 5-HT1B/1D agonists for acute attacks.",
+        tip: "Triptans (5-HT1B/1D agonists) treat acute migraine; Methysergide (5-HT2A/2C antagonist) is for prophylaxis."
+      },
+      {
+        origNo: 110,
+        subject: "Clinical Pharmacy & Epidemiology",
+        question: "If 50% of women who are diagnosed with venous thrombosis are found to be taking oral contraceptives compared to those without thrombosis, which type of study is this?",
+        options: [
+          "Cohort",
+          "Case Study",
+          "Cross-Sectional",
+          "ANOVA"
+        ],
+        correctIndex: 1,
+        solution: "Comparing individuals who already have a disease (cases with venous thrombosis) against controls without the disease to look back at prior exposure (oral contraceptives) is a retrospective Case-Control / Case Study design.",
+        tip: "Case-control studies start from outcome (disease vs. no disease) and look backward for exposure."
+      },
+      {
+        origNo: 111,
+        subject: "Human Anatomy & Physiology",
+        question: "pH of Jejunum",
+        options: [
+          "6.8±4",
+          "1±4",
+          "3±8",
+          "5±1"
+        ],
+        correctIndex: 0,
+        solution: "Intestinal luminal pH increases from acidic in the stomach (pH 1–3) to slightly acidic/neutral in the duodenum and jejunum (~6.5–7.4, represented by option a: 6.8±0.4 printed as 6.8±4 in the paper).",
+        tip: "GI pH gradient: Stomach (1–3) → Duodenum (6–6.5) → Jejunum (~6.8) → Ileum (7.2–7.5)."
+      },
+      {
+        origNo: 112,
+        subject: "Pharmacology",
+        question: "GnRH agonist EXCEPT",
+        options: [
+          "Goserelin",
+          "Gani",
+          "triptorelin",
+          "buserlin"
+        ],
+        correctIndex: 1,
+        solution: "Goserelin, Triptorelin, Leuprolide, and Buserelin are synthetic GnRH agonists. 'Gani' (Ganirelix) is a GnRH antagonist, not an agonist.",
+        tip: "GnRH agonists end in '-relin' (Goserelin, Triptorelin, Buserelin); GnRH antagonists end in '-relix' (Ganirelix, Cetrorelix)."
+      },
+      {
+        origNo: 113,
+        subject: "Human Anatomy & Physiology",
+        question: "Which of the following are responsible for a rightward shift in the oxygen-hemoglobin dissociation curve?",
+        options: [
+          "Lower PO2",
+          "Higher H+",
+          "Higher pCO2",
+          "Both (b) and (c)"
+        ],
+        correctIndex: 3,
+        solution: "A rightward shift in the oxyhemoglobin dissociation curve (decreased O2 affinity, enhanced O2 unloading to tissues—the Bohr effect) is caused by higher H+ (lower pH), higher pCO2, increased temperature, and elevated 2,3-BPG.",
+        tip: "Bohr Effect: Increased H+ (acidosis), pCO2, temperature, and 2,3-BPG shift the O2-Hb curve to the RIGHT."
+      },
+      {
+        origNo: 114,
+        subject: "Pharmacology",
+        question: "Match the following Class and their Drug:\n(1) Alkylating\n(2) Platinum analog\n(3) Antimetabolite\n(4) EGF receptor inhibitor\n\n(P) 5-fluorouracil\n(Q) Cisplatin\n(R) Cetuximab\n(S) Chlorambucil",
+        options: [
+          "(1)-(P), (2)-(S), (3)-(Q), (4)-(R)",
+          "(1)-(Q), (2)-(R), (3)-(S), (4)-(P)",
+          "(1)-(S), (2)-(Q), (3)-(P), (4)-(R)",
+          "(1)-(Q), (2)-(R), (3)-(P), (4)-(S)"
+        ],
+        correctIndex: 2,
+        solution: "• (1) Alkylating agent → Chlorambucil ⇒ (S)\n• (2) Platinum analog → Cisplatin ⇒ (Q)\n• (3) Antimetabolite → 5-Fluorouracil ⇒ (P)\n• (4) EGF receptor monoclonal antibody → Cetuximab ⇒ (R)",
+        tip: "Chlorambucil = nitrogen mustard alkylator; Cisplatin = platinum crosslinker; Cetuximab = anti-EGFR mAb."
+      },
+      {
+        origNo: 115,
+        subject: "Pharmacology",
+        question: "Which of the following nasal decongestants is an α2 agonist?",
+        options: [
+          "Oxymetazoline",
+          "Terbutaline",
+          "Salbutamol",
+          "Methotrexate"
+        ],
+        correctIndex: 0,
+        solution: "Oxymetazoline (along with xylometazoline and naphazoline) is an imidazoline topical nasal decongestant that activates α1/α2 adrenergic receptors on nasal mucosal blood vessels to cause vasoconstriction.",
+        tip: "Oxymetazoline and Xylometazoline are imidazoline α-agonist nasal decongestants (prolonged use causes rhinitis medicamentosa)."
+      }
+    ];
+
+    const EXAM_DURATION_SECONDS = 3 * 60 * 60; // 180 minutes
+    const STORAGE_KEY = "gpat_cbt_portal_state_v2";
+
+    let QUESTIONS_DATA = [...BASE_QUESTIONS_DATA];
+    let currentPaperTitle = "GPAT 2025 Official PYQ Paper";
+    let currentPaperMode = "pyq";
+
+    let examState = {
+      paperTitle: "GPAT 2025 Official PYQ Paper",
+      paperMode: "pyq",
+      candidateName: "GPAT Aspirant",
+      currentIndex: 0,
+      timeRemaining: EXAM_DURATION_SECONDS,
+      answers: {},
+      visited: {},
+      marked: {},
+      submitted: false,
+      submitReason: "Submitted by Candidate"
+    };
+
+    let timerInterval = null;
+    let currentFilter = "all";
+
+    // ==================== HOMEPAGE INTERACTIONS ====================
+    function selectCategory(category, shouldScroll) {
+      const tilePyq = document.getElementById("tile-pyq");
+      const tileMock = document.getElementById("tile-mock");
+      const panelPyq = document.getElementById("panel-pyq-years");
+      const panelMock = document.getElementById("panel-mock-papers");
+
+      if (category === "pyq") {
+        tilePyq.classList.add("border-ntaBlue", "shadow-md");
+        tilePyq.classList.remove("border-slate-200");
+        tileMock.classList.remove("border-purple-600", "shadow-md");
+        tileMock.classList.add("border-slate-200");
+
+        panelPyq.classList.remove("hidden");
+        panelMock.classList.add("hidden");
+      } else {
+        tileMock.classList.add("border-purple-600", "shadow-md");
+        tileMock.classList.remove("border-slate-200");
+        tilePyq.classList.remove("border-ntaBlue", "shadow-md");
+        tilePyq.classList.add("border-slate-200");
+
+        panelMock.classList.remove("hidden");
+        panelPyq.classList.add("hidden");
+      }
+
+      if (shouldScroll) {
+        document.getElementById("test-hub").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function openPaperInstructions(title, mode) {
+      currentPaperTitle = title;
+      currentPaperMode = mode;
+
+      if (mode === "mock") {
+        QUESTIONS_DATA = [...BASE_QUESTIONS_DATA].sort(() => Math.random() - 0.5);
+      } else {
+        QUESTIONS_DATA = [...BASE_QUESTIONS_DATA];
+      }
+
+      document.getElementById("inst-paper-title").textContent = title;
+      document.getElementById("inst-total-q").textContent = `${QUESTIONS_DATA.length} Questions`;
+
+      // Check if saved session exists for this paper
+      const resumeBtn = document.getElementById("resume-btn");
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (parsed && !parsed.submitted && parsed.timeRemaining > 0 && parsed.paperMode === mode) {
+            resumeBtn.classList.remove("hidden");
+          } else {
+            resumeBtn.classList.add("hidden");
+          }
+        } else {
+          resumeBtn.classList.add("hidden");
+        }
+      } catch (e) {
+        resumeBtn.classList.add("hidden");
+      }
+
+      document.getElementById("screen-home").classList.add("hidden");
+      document.getElementById("screen-results").classList.add("hidden");
+      document.getElementById("screen-exam").classList.add("hidden");
+      document.getElementById("screen-instructions").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function goToHome() {
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById("screen-instructions").classList.add("hidden");
+      document.getElementById("screen-exam").classList.add("hidden");
+      document.getElementById("screen-results").classList.add("hidden");
+      document.getElementById("screen-home").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== INITIALIZATION & STORAGE ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("count-not-visited").textContent = BASE_QUESTIONS_DATA.length;
+    });
+
+    function saveStateToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          ...examState,
+          questionsOrder: QUESTIONS_DATA.map(q => q.origNo)
+        }));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function formatTime(totalSeconds) {
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+      return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    // ==================== START / RESUME EXAM ====================
+    function startNewExam() {
+      const nameInput = document.getElementById("candidate-name-input").value.trim();
+      examState = {
+        paperTitle: currentPaperTitle,
+        paperMode: currentPaperMode,
+        candidateName: nameInput || "GPAT Aspirant",
+        currentIndex: 0,
+        timeRemaining: EXAM_DURATION_SECONDS,
+        answers: {},
+        visited: { 0: true },
+        marked: {},
+        submitted: false,
+        submitReason: "Submitted by Candidate"
+      };
+      saveStateToStorage();
+      launchExamUI();
+    }
+
+    function resumeSavedExam() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && !saved.submitted && saved.timeRemaining > 0) {
+          examState = saved;
+          if (Array.isArray(saved.questionsOrder) && saved.questionsOrder.length === BASE_QUESTIONS_DATA.length) {
+            const byOrig = new Map(BASE_QUESTIONS_DATA.map(q => [q.origNo, q]));
+            QUESTIONS_DATA = saved.questionsOrder.map(no => byOrig.get(no)).filter(Boolean);
+          }
+          examState.visited[examState.currentIndex] = true;
+          launchExamUI();
+          return;
+        }
+      } catch (e) {}
+      startNewExam();
+    }
+
+    function launchExamUI() {
+      document.getElementById("screen-home").classList.add("hidden");
+      document.getElementById("screen-instructions").classList.add("hidden");
+      document.getElementById("screen-results").classList.add("hidden");
+      document.getElementById("screen-exam").classList.remove("hidden");
+
+      document.getElementById("exam-header-title").textContent = examState.paperTitle || currentPaperTitle;
+      document.getElementById("display-candidate-name").textContent = examState.candidateName;
+      buildPaletteButtons();
+      renderCurrentQuestion();
+      startTimer();
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (examState.timeRemaining <= 1) {
+          examState.timeRemaining = 0;
+          updateTimerDisplay();
+          clearInterval(timerInterval);
+          finalizeSubmission(true);
+        } else {
+          examState.timeRemaining--;
+          updateTimerDisplay();
+          if (examState.timeRemaining % 5 === 0) {
+            saveStateToStorage();
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const timerEl = document.getElementById("exam-timer");
+      timerEl.textContent = formatTime(examState.timeRemaining);
+      if (examState.timeRemaining <= 600) {
+        timerEl.classList.remove("text-amber-300");
+        timerEl.classList.add("text-red-400", "animate-pulse");
+      } else {
+        timerEl.classList.add("text-amber-300");
+        timerEl.classList.remove("text-red-400", "animate-pulse");
+      }
+    }
+
+    // ==================== QUESTION RENDERING & NAVIGATION ====================
+    function buildPaletteButtons() {
+      const grid = document.getElementById("palette-grid");
+      grid.innerHTML = "";
+      QUESTIONS_DATA.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.id = `palette-btn-${idx}`;
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        btn.onclick = () => jumpToQuestion(idx);
+        btn.className = "w-9 h-9 text-xs font-bold flex items-center justify-center transition-transform cursor-pointer status-not-visited";
+        grid.appendChild(btn);
+      });
+    }
+
+    function getQuestionStatusClass(idx) {
+      const isAnswered = examState.answers[idx] !== undefined;
+      const isMarked = !!examState.marked[idx];
+      const isVisited = !!examState.visited[idx];
+
+      if (isAnswered && isMarked) return "status-marked-answered";
+      if (isMarked) return "status-marked";
+      if (isAnswered) return "status-answered";
+      if (isVisited) return "status-not-answered";
+      return "status-not-visited";
+    }
+
+    function refreshPaletteAndCounts() {
+      let answered = 0;
+      let notAnswered = 0;
+      let notVisited = 0;
+      let marked = 0;
+      let markedAnswered = 0;
+
+      const jumpSelect = document.getElementById("quick-jump-select");
+      let jumpOptionsHtml = "";
+
+      QUESTIONS_DATA.forEach((q, idx) => {
+        const isAnswered = examState.answers[idx] !== undefined;
+        const isMarked = !!examState.marked[idx];
+        const isVisited = !!examState.visited[idx];
+
+        let statusTag = "";
+        if (isAnswered && isMarked) {
+          markedAnswered++;
+          statusTag = " [Ans+Rev]";
+        } else if (isMarked) {
+          marked++;
+          statusTag = " [Review]";
+        } else if (isAnswered) {
+          answered++;
+          statusTag = " [Answered]";
+        } else if (isVisited) {
+          notAnswered++;
+          statusTag = " [Skipped]";
+        } else {
+          notVisited++;
+        }
+
+        jumpOptionsHtml += `<option value="${idx}" ${idx === examState.currentIndex ? "selected" : ""}>Q.${idx + 1} (Paper Q.${q.origNo})${statusTag}</option>`;
+
+        const btn = document.getElementById(`palette-btn-${idx}`);
+        if (btn) {
+          btn.className = `w-9 h-9 text-xs font-bold flex items-center justify-center transition-transform cursor-pointer ${getQuestionStatusClass(idx)}`;
+          if (idx === examState.currentIndex) {
+            btn.classList.add("palette-active-ring");
+          }
+        }
+      });
+
+      if (jumpSelect) {
+        jumpSelect.innerHTML = jumpOptionsHtml;
+      }
+
+      const totalCount = QUESTIONS_DATA.length;
+      const totalAttempted = answered + markedAnswered;
+      const totalLeft = totalCount - totalAttempted;
+
+      document.getElementById("count-answered").textContent = answered;
+      document.getElementById("count-not-answered").textContent = notAnswered;
+      document.getElementById("count-not-visited").textContent = notVisited;
+      document.getElementById("count-marked").textContent = marked;
+      document.getElementById("count-marked-answered").textContent = markedAnswered;
+      document.getElementById("palette-progress-text").textContent = `${totalAttempted} / ${totalCount} Attempted`;
+
+      // Update always-visible progress strip under every question
+      document.getElementById("footer-total-count").textContent = totalCount;
+      document.getElementById("footer-attempted-count").textContent = totalAttempted;
+      document.getElementById("footer-left-count").textContent = totalLeft;
+      document.getElementById("footer-left-breakdown").textContent = `(${notAnswered + marked} Not Answered, ${notVisited} Not Visited)`;
+      document.getElementById("footer-marked-count").textContent = marked + markedAnswered;
+    }
+
+    function renderCurrentQuestion() {
+      const idx = examState.currentIndex;
+      examState.visited[idx] = true;
+      const q = QUESTIONS_DATA[idx];
+
+      document.getElementById("q-number-badge").textContent = `Question No. ${idx + 1} of ${QUESTIONS_DATA.length}`;
+      document.getElementById("q-original-num").textContent = `Paper Q.${q.origNo}`;
+      document.getElementById("q-subject-tag").textContent = q.subject;
+      document.getElementById("question-text").textContent = q.question;
+
+      const optionsContainer = document.getElementById("options-container");
+      optionsContainer.innerHTML = "";
+      const labels = ["A", "B", "C", "D"];
+      const selectedIdx = examState.answers[idx];
+
+      q.options.forEach((optText, optIdx) => {
+        const isSelected = selectedIdx === optIdx;
+        const optBtn = document.createElement("button");
+        optBtn.type = "button";
+        optBtn.onclick = () => selectOption(optIdx);
+        optBtn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3.5 cursor-pointer ${
+          isSelected
+            ? "border-ntaBlue bg-blue-50/80 shadow-xs"
+            : "border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50"
+        }`;
+
+        optBtn.innerHTML = `
+          <span class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${
+            isSelected ? "bg-ntaBlue text-white" : "bg-slate-100 text-slate-700 border border-slate-300"
+          }">
+            ${labels[optIdx]}
+          </span>
+          <span class="text-sm sm:text-[15px] text-slate-800 font-medium leading-snug pt-0.5">${escapeHtml(optText)}</span>
+        `;
+        optionsContainer.appendChild(optBtn);
+      });
+
+      document.getElementById("btn-prev").disabled = idx === 0;
+      refreshPaletteAndCounts();
+      saveStateToStorage();
+    }
+
+    function selectOption(optIdx) {
+      examState.answers[examState.currentIndex] = optIdx;
+      renderCurrentQuestion();
+    }
+
+    function clearResponse() {
+      delete examState.answers[examState.currentIndex];
+      renderCurrentQuestion();
+    }
+
+    function saveAndNext() {
+      const idx = examState.currentIndex;
+      delete examState.marked[idx];
+      if (idx < QUESTIONS_DATA.length - 1) {
+        examState.currentIndex++;
+      }
+      renderCurrentQuestion();
+    }
+
+    function markForReviewAndNext() {
+      const idx = examState.currentIndex;
+      examState.marked[idx] = true;
+      if (idx < QUESTIONS_DATA.length - 1) {
+        examState.currentIndex++;
+      }
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (examState.currentIndex > 0) {
+        examState.currentIndex--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function jumpToQuestion(targetIdx) {
+      if (targetIdx >= 0 && targetIdx < QUESTIONS_DATA.length) {
+        examState.currentIndex = targetIdx;
+        renderCurrentQuestion();
+        const sidebar = document.getElementById("palette-sidebar");
+        if (window.innerWidth < 1024 && !sidebar.classList.contains("hidden")) {
+          sidebar.classList.add("hidden");
+        }
+      }
+    }
+
+    function toggleMobilePalette() {
+      const sidebar = document.getElementById("palette-sidebar");
+      sidebar.classList.toggle("hidden");
+      sidebar.classList.toggle("flex");
+    }
+
+    // ==================== SUBMISSION & SCORECARD ====================
+    function openSubmitModal() {
+      let answeredOnly = 0;
+      let markedAnswered = 0;
+
+      QUESTIONS_DATA.forEach((_, idx) => {
+        const hasAns = examState.answers[idx] !== undefined;
+        const isMark = !!examState.marked[idx];
+        if (hasAns && isMark) markedAnswered++;
+        else if (hasAns) answeredOnly++;
+      });
+
+      const total = QUESTIONS_DATA.length;
+      const unattempted = total - (answeredOnly + markedAnswered);
+
+      document.getElementById("modal-total").textContent = total;
+      document.getElementById("modal-answered").textContent = answeredOnly;
+      document.getElementById("modal-marked-answered").textContent = markedAnswered;
+      document.getElementById("modal-unattempted").textContent = unattempted;
+
+      document.getElementById("submit-modal").classList.remove("hidden");
+    }
+
+    function closeSubmitModal() {
+      document.getElementById("submit-modal").classList.add("hidden");
+    }
+
+    function finalizeSubmission(isAutoTimeUp) {
+      closeSubmitModal();
+      if (timerInterval) clearInterval(timerInterval);
+      examState.submitted = true;
+      examState.submitReason = isAutoTimeUp ? "Auto-Submitted (Time Expired)" : "Submitted by Candidate";
+      saveStateToStorage();
+      renderResultsScreen();
+    }
+
+    function renderResultsScreen() {
+      document.getElementById("screen-home").classList.add("hidden");
+      document.getElementById("screen-instructions").classList.add("hidden");
+      document.getElementById("screen-exam").classList.add("hidden");
+      document.getElementById("screen-results").classList.remove("hidden");
+
+      let correct = 0;
+      let wrong = 0;
+      let unattempted = 0;
+
+      QUESTIONS_DATA.forEach((q, idx) => {
+        const userAns = examState.answers[idx];
+        if (userAns === undefined) {
+          unattempted++;
+        } else if (userAns === q.correctIndex) {
+          correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const positiveMarks = correct * 4;
+      const negativeMarks = wrong * 1;
+      const netScore = positiveMarks - negativeMarks;
+      const maxScore = QUESTIONS_DATA.length * 4;
+      const percentage = ((netScore / maxScore) * 100).toFixed(1);
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : "0.0";
+      const elapsedSeconds = EXAM_DURATION_SECONDS - examState.timeRemaining;
+      const elapsedMins = Math.floor(elapsedSeconds / 60);
+      const elapsedSecs = elapsedSeconds % 60;
+
+      document.getElementById("res-paper-title").textContent = `${examState.paperTitle || currentPaperTitle} • Scorecard & Solutions`;
+      document.getElementById("res-candidate-name").textContent = examState.candidateName;
+      document.getElementById("res-submit-reason").textContent = examState.submitReason;
+      document.getElementById("res-total-score").textContent = netScore;
+      document.getElementById("res-max-score").textContent = `/ ${maxScore}`;
+      document.getElementById("res-percentage").textContent = `${percentage}% Score`;
+
+      document.getElementById("res-correct-count").textContent = correct;
+      document.getElementById("res-positive-marks").textContent = `+${positiveMarks} Marks`;
+
+      document.getElementById("res-wrong-count").textContent = wrong;
+      document.getElementById("res-negative-marks").textContent = `-${negativeMarks} Marks`;
+
+      document.getElementById("res-unattempted-count").textContent = unattempted;
+      document.getElementById("res-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("res-time-taken").textContent = `Time: ${elapsedMins}m ${elapsedSecs}s`;
+
+      currentFilter = "all";
+      renderReviewList();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setReviewFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = "filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-ntaBlue text-white cursor-pointer";
+        } else {
+          btn.className = "filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+        }
+      });
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById("review-list");
+      const query = document.getElementById("review-search").value.trim().toLowerCase();
+      const labels = ["A", "B", "C", "D"];
+      container.innerHTML = "";
+
+      let shownCount = 0;
+
+      QUESTIONS_DATA.forEach((q, idx) => {
+        const userAns = examState.answers[idx];
+        const isCorrect = userAns !== undefined && userAns === q.correctIndex;
+        const isWrong = userAns !== undefined && userAns !== q.correctIndex;
+        const isUnattempted = userAns === undefined;
+        const isMarked = !!examState.marked[idx];
+
+        if (currentFilter === "correct" && !isCorrect) return;
+        if (currentFilter === "wrong" && !isWrong) return;
+        if (currentFilter === "unattempted" && !isUnattempted) return;
+        if (currentFilter === "marked" && !isMarked) return;
+
+        if (query) {
+          const hay = `q${idx + 1} q${q.origNo} ${q.subject} ${q.question} ${q.options.join(" ")} ${q.solution} ${q.tip}`.toLowerCase();
+          if (!hay.includes(query)) return;
+        }
+
+        shownCount++;
+
+        let statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">Unattempted (0)</span>`;
+        if (isCorrect) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Correct (+4)</span>`;
+        } else if (isWrong) {
+          statusBadge = `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800">Incorrect (-1)</span>`;
+        }
+
+        const optionsHtml = q.options.map((opt, oIdx) => {
+          const isThisCorrect = oIdx === q.correctIndex;
+          const isThisUser = oIdx === userAns;
+
+          let rowStyle = "border-slate-200 bg-slate-50/60 text-slate-700";
+          let tagHtml = "";
+
+          if (isThisCorrect) {
+            rowStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+            tagHtml = `<span class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white shrink-0">Correct Answer</span>`;
+          } else if (isThisUser && !isThisCorrect) {
+            rowStyle = "border-red-500 bg-red-50 text-red-950 font-semibold";
+            tagHtml = `<span class="ml-auto text-[11px] font-bold px-2 py-0.5 rounded bg-red-600 text-white shrink-0">Your Choice</span>`;
+          }
+
+          return `
+            <div class="p-2.5 sm:p-3 rounded-xl border ${rowStyle} flex items-center gap-3 text-xs sm:text-sm">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${
+                isThisCorrect ? "bg-emerald-600 text-white" : isThisUser ? "bg-red-600 text-white" : "bg-white border border-slate-300 text-slate-700"
+              }">${labels[oIdx]}</span>
+              <span>${escapeHtml(opt)}</span>
+              ${tagHtml}
+            </div>
+          `;
+        }).join("");
+
+        const card = document.createElement("article");
+        card.className = "bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden";
+        card.innerHTML = `
+          <div class="bg-slate-50 border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-bold text-ntaBlue text-sm">Question ${idx + 1}</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-medium">Paper Q.${q.origNo}</span>
+              <span class="text-xs px-2.5 py-0.5 rounded-full bg-blue-100 text-ntaBlue font-medium">${escapeHtml(q.subject)}</span>
+              ${isMarked ? `<span class="text-xs px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-semibold">Marked for Review</span>` : ""}
+            </div>
+            ${statusBadge}
+          </div>
+
+          <div class="p-4 sm:p-6 space-y-4">
+            <p class="text-sm sm:text-base font-semibold text-slate-900 whitespace-pre-line leading-relaxed">${escapeHtml(q.question)}</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              ${optionsHtml}
+            </div>
+
+            <!-- Detailed Explanation -->
+            <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-ntaBlue">Detailed Solution &amp; Concept</div>
+              <p class="text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed">${escapeHtml(q.solution)}</p>
+            </div>
+
+            <!-- GPAT Quick Tip -->
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex items-start gap-3">
+              <span class="px-2 py-0.5 rounded bg-amber-500 text-white text-[11px] font-extrabold uppercase tracking-wide shrink-0 mt-0.5">Quick Tip</span>
+              <p class="text-xs sm:text-sm text-amber-950 font-medium leading-relaxed">${escapeHtml(q.tip)}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (shownCount === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
+            No questions match the selected filter or search term.
+          </div>
+        `;
+      }
+    }
+
+    function retakeExam() {
+      localStorage.removeItem(STORAGE_KEY);
+      openPaperInstructions(currentPaperTitle, currentPaperMode);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
