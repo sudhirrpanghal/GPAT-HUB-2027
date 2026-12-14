@@ -1,0 +1,846 @@
+<!-- ... existing code ... -->
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- ===================================================================== -->
+  <!-- 0. PROFESSIONAL INTERACTIVE HOMEPAGE                                  -->
+  <!-- ===================================================================== -->
+  <div id="screen-home" class="min-h-screen flex flex-col">
+    <!-- Top Institutional Navigation Header -->
+    <header class="bg-ntaBlue text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="goToHome()">
+          <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-xl tracking-tight">
+            Rx
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight">GPAT National CBT Examination Portal</h1>
+            <p class="text-xs sm:text-sm text-blue-100">Graduate Pharmacy Aptitude Test • Official PYQ &amp; Mock Simulator</p>
+          </div>
+        </div>
+        <nav class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
+          <a href="#exam-portals" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-semibold transition">Test Series</a>
+          <a href="#prep-guide" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-semibold transition">GPAT Prep Guide</a>
+          <a href="#how-to-use" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-semibold transition">How to Use</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="bg-gradient-to-br from-ntaBlue via-ntaDark to-slate-900 text-white py-10 sm:py-14 px-4 sm:px-6 border-b border-white/10">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-400/20 border border-blue-300/30 text-blue-100 text-xs font-semibold">
+            <span>NBEMS / NTA Exam Pattern • +4 Correct / -1 Negative Marking</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+            Master GPAT with Real Computer-Based Exam Simulation
+          </h2>
+          <p class="text-sm sm:text-base text-blue-100/90 max-w-2xl leading-relaxed">
+            Practice authentic Previous Year Questions (PYQs) and full-length mock tests inside a realistic 3-hour CBT environment complete with question status palettes, instant scorecard analytics, detailed solutions, and GPAT Quick Tips.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="selectPortalCategory('pyq')" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-md transition cursor-pointer">
+              Explore GPAT PYQs &rarr;
+            </button>
+            <button onclick="selectPortalCategory('mock')" class="px-6 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-sm transition cursor-pointer">
+              Attempt Mock Papers
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Exam Pattern Snapshot Card -->
+        <div class="lg:col-span-4 bg-white/10 backdrop-blur-xs border border-white/20 rounded-2xl p-5 space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-300">Official Exam Blueprint</div>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="bg-slate-900/40 p-3 rounded-xl border border-white/10">
+              <div class="text-blue-200 text-xs">Duration</div>
+              <div class="font-extrabold text-lg">180 Mins</div>
+            </div>
+            <div class="bg-slate-900/40 p-3 rounded-xl border border-white/10">
+              <div class="text-blue-200 text-xs">Marking</div>
+              <div class="font-extrabold text-lg text-emerald-300">+4 / <span class="text-red-300">-1</span></div>
+            </div>
+            <div class="bg-slate-900/40 p-3 rounded-xl border border-white/10">
+              <div class="text-blue-200 text-xs">Mode</div>
+              <div class="font-extrabold text-base">Online CBT</div>
+            </div>
+            <div class="bg-slate-900/40 p-3 rounded-xl border border-white/10">
+              <div class="text-blue-200 text-xs">Analytics</div>
+              <div class="font-extrabold text-base">Tips + Keys</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Homepage Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-12">
+
+      <!-- ================================================================= -->
+      <!-- SECTION A: PRIMARY EXAM TILES (PYQ GPAT & MOCK PAPERS)            -->
+      <!-- ================================================================= -->
+      <section id="exam-portals" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-ntaBlue">Step 1 • Select Examination Mode</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Choose Your Test Category</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500">Click a tile below to view available question papers</p>
+        </div>
+
+        <!-- Two Primary Interactive Category Tiles -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- TILE 1: ATTEMPT PYQ GPAT -->
+          <div id="tile-category-pyq" onclick="selectPortalCategory('pyq')"
+            class="group cursor-pointer rounded-2xl bg-white p-6 sm:p-7 border-2 border-ntaBlue shadow-md hover:shadow-xl transition relative overflow-hidden">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-blue-100 text-ntaBlue flex items-center justify-center text-2xl font-extrabold shrink-0 group-hover:bg-ntaBlue group-hover:text-white transition">
+                PYQ
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                Verified Papers Available
+              </span>
+            </div>
+            <div class="mt-5 space-y-2">
+              <h4 class="text-xl font-extrabold text-slate-900 group-hover:text-ntaBlue transition">
+                Attempt GPAT Previous Year Papers (PYQ)
+              </h4>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Solve actual year-wise GPAT examination papers in real CBT mode with official answer keys, detailed explanations, and subject-wise Quick Tips.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm font-bold text-ntaBlue">
+              <span>Click to Select Exam Year (GPAT 2025 Ready)</span>
+              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </div>
+          </div>
+
+          <!-- TILE 2: ATTEMPT MOCK PAPERS -->
+          <div id="tile-category-mock" onclick="selectPortalCategory('mock')"
+            class="group cursor-pointer rounded-2xl bg-white p-6 sm:p-7 border-2 border-slate-200 hover:border-purple-600 shadow-sm hover:shadow-xl transition relative overflow-hidden">
+            <div class="flex items-start justify-between gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl font-extrabold shrink-0 group-hover:bg-purple-700 group-hover:text-white transition">
+                MOCK
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800">
+                Full-Length Practice
+              </span>
+            </div>
+            <div class="mt-5 space-y-2">
+              <h4 class="text-xl font-extrabold text-slate-900 group-hover:text-purple-700 transition">
+                Attempt GPAT Full-Length Mock Papers
+              </h4>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Simulate high-yield GPAT mock examinations covering Pharmacology, Pharmaceutics, Medicinal Chemistry, Pharmacognosy, and Jurisprudence.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs sm:text-sm font-bold text-purple-700">
+              <span>Click to View Mock Test Series</span>
+              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXPANDABLE SUB-PANEL: YEAR-WISE GPAT PYQ TILES -->
+        <div id="panel-pyq-years" class="bg-white rounded-2xl border border-blue-200 p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h4 class="text-lg font-extrabold text-ntaBlue">Select GPAT PYQ Examination Year</h4>
+              <p class="text-xs text-slate-500">Choose a year below to launch the official CBT instruction screen and start your 3-hour test.</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-blue-50 text-ntaBlue border border-blue-200">
+              CBT Simulator Active
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- GPAT 2025 PYQ TILE (ACTIVE) -->
+            <div onclick="openExamInstructions('GPAT 2025 Official PYQ Paper')"
+              class="cursor-pointer rounded-xl border-2 border-emerald-500 bg-gradient-to-br from-emerald-50/70 to-white p-5 hover:shadow-md transition flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-extrabold tracking-wide">
+                    GPAT 2025
+                  </span>
+                  <span class="text-xs font-bold text-emerald-700">● Live &amp; Ready</span>
+                </div>
+                <h5 class="text-lg font-extrabold text-slate-900 pt-1">GPAT 2025 Question Paper</h5>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Complete solved paper with 114 extracted MCQs, detailed explanations, and Quick Tips for every question.
+                </p>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-600 bg-white px-3 py-2 rounded-lg border border-slate-200">
+                  <span>114 Questions</span>
+                  <span>180 Mins</span>
+                  <span>+4 / -1</span>
+                </div>
+                <button type="button" class="w-full py-2.5 rounded-xl bg-ntaBlue hover:bg-ntaDark text-white font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer">
+                  Attempt GPAT 2025 PYQ &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- GPAT 2024 PYQ TILE (PRACTICE ARCHIVE SLOT) -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-5 flex flex-col justify-between space-y-4 opacity-85">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-700 text-white text-xs font-extrabold tracking-wide">
+                    GPAT 2024
+                  </span>
+                  <span class="text-xs font-semibold text-slate-500">Upload PDF to Enable</span>
+                </div>
+                <h5 class="text-lg font-bold text-slate-800 pt-1">GPAT 2024 Question Paper</h5>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                  Archive slot reserved for GPAT 2024 PYQ paper. Share the 2024 PDF anytime to add it to this portal.
+                </p>
+              </div>
+              <div class="text-xs font-semibold text-slate-500 bg-white px-3 py-2 rounded-lg border border-slate-200 text-center">
+                125 Questions • 180 Mins • +4 / -1
+              </div>
+            </div>
+
+            <!-- GPAT 2023 PYQ TILE (PRACTICE ARCHIVE SLOT) -->
+            <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-5 flex flex-col justify-between space-y-4 opacity-85">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-md bg-slate-700 text-white text-xs font-extrabold tracking-wide">
+                    GPAT 2023
+                  </span>
+                  <span class="text-xs font-semibold text-slate-500">Upload PDF to Enable</span>
+                </div>
+                <h5 class="text-lg font-bold text-slate-800 pt-1">GPAT 2023 Question Paper</h5>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                  Archive slot reserved for GPAT 2023 PYQ paper. Share the 2023 PDF anytime to add it to this portal.
+                </p>
+              </div>
+              <div class="text-xs font-semibold text-slate-500 bg-white px-3 py-2 rounded-lg border border-slate-200 text-center">
+                125 Questions • 180 Mins • +4 / -1
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXPANDABLE SUB-PANEL: MOCK PAPERS -->
+        <div id="panel-mock-papers" class="hidden bg-white rounded-2xl border border-purple-200 p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h4 class="text-lg font-extrabold text-purple-800">GPAT Full-Length Mock Test Series</h4>
+              <p class="text-xs text-slate-500">Practice full-syllabus mixed question sets with randomized/shuffled order for real exam temperament.</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-lg bg-purple-50 text-purple-800 border border-purple-200">
+              Mock Simulator
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- MOCK TEST 1 (SHUFFLED FULL PAPER PRACTICE) -->
+            <div onclick="openExamInstructions('GPAT All-India Full Mock Test #1', true)"
+              class="cursor-pointer rounded-xl border-2 border-purple-500 bg-gradient-to-br from-purple-50/70 to-white p-5 hover:shadow-md transition flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-md bg-purple-700 text-white text-xs font-extrabold tracking-wide">
+                    MOCK TEST 01
+                  </span>
+                  <span class="text-xs font-bold text-purple-700">● Shuffled CBT</span>
+                </div>
+                <h5 class="text-lg font-extrabold text-slate-900 pt-1">Full Syllabus Mock Paper — Set 1</h5>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Randomized question sequence across Pharmacology, Pharmaceutics, Chemistry, Pharmacognosy &amp; Analysis to test recall speed.
+                </p>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-600 bg-white px-3 py-2 rounded-lg border border-slate-200">
+                  <span>114 Questions</span>
+                  <span>180 Mins</span>
+                  <span>+4 / -1</span>
+                </div>
+                <button type="button" class="w-full py-2.5 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer">
+                  Start Mock Test #1 &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- MOCK TEST 2 -->
+            <div onclick="openExamInstructions('GPAT Rapid Revision Mock Test #2 (Top 50 High-Yield)', true, 50)"
+              class="cursor-pointer rounded-xl border-2 border-indigo-400 bg-gradient-to-br from-indigo-50/60 to-white p-5 hover:shadow-md transition flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-md bg-indigo-700 text-white text-xs font-extrabold tracking-wide">
+                    MINI MOCK 02
+                  </span>
+                  <span class="text-xs font-bold text-indigo-700">● 75-Min Sprint</span>
+                </div>
+                <h5 class="text-lg font-extrabold text-slate-900 pt-1">High-Yield 50-MCQ Speed Mock</h5>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Focused 50-question practice test ideal for daily accuracy drills and negative-marking control.
+                </p>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-600 bg-white px-3 py-2 rounded-lg border border-slate-200">
+                  <span>50 Questions</span>
+                  <span>180 Mins</span>
+                  <span>+4 / -1</span>
+                </div>
+                <button type="button" class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-xs sm:text-sm shadow-xs transition cursor-pointer">
+                  Start 50-MCQ Mock &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECTION B: COMPREHENSIVE GPAT PREPARATION GUIDE                   -->
+      <!-- ================================================================= -->
+      <section id="prep-guide" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-6 py-5">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-ntaBlue">Aspirant Strategy Handbook</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">Complete Guide to Preparing for the GPAT Exam</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Structured subject-wise weightage, high-yield topics, and negative-marking strategy to secure a top All-India Rank (AIR) and AICTE fellowship.
+          </p>
+        </div>
+
+        <div class="p-6 space-y-8">
+          <!-- Subject-Wise Weightage & High-Yield Focus Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-ntaBlue text-sm sm:text-base">1. Pharmaceutics &amp; Physical Pharmacy</h4>
+                <span class="px-2 py-0.5 rounded bg-ntaBlue text-white text-xs font-bold">~30–35 Qs</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                <strong>Core Focus:</strong> Rheology (Newtonian, Plastic, Thixotropy), Micromeritics (Carr's Index, True/Bulk density), Suspensions &amp; Emulsions, Tablet defects &amp; tooling, Sterilization kinetics (D &amp; Z values), Biopharmaceutics (BCS Class I–IV), and NDDS.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-emerald-900 text-sm sm:text-base">2. Pharmacology &amp; Pathophysiology</h4>
+                <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-xs font-bold">~28–32 Qs</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                <strong>Core Focus:</strong> ANS &amp; CNS drugs, Autacoids, Cardiovascular &amp; Diuretics (MOA &amp; sites of action), Chemotherapy (TB regimens like BPaLM, Anticancer toxicities, Antivirals), CYP450 inducers/inhibitors, and Clinical Trial Phases (NDA).
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-purple-50/60 border border-purple-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-purple-900 text-sm sm:text-base">3. Pharmaceutical &amp; Organic Chemistry</h4>
+                <span class="px-2 py-0.5 rounded bg-purple-700 text-white text-xs font-bold">~25–30 Qs</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                <strong>Core Focus:</strong> Named organic reactions (Balz-Schiemann, Diels-Alder, Wurtz, Friedel-Crafts), Stereochemistry (R/S, E/Z, Conformations), Heterocyclic basicity, Steroid numbering &amp; ring junctions, SAR, and Prodrugs.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-amber-900 text-sm sm:text-base">4. Pharmaceutical Analysis</h4>
+                <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-xs font-bold">~12–15 Qs</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                <strong>Core Focus:</strong> UV-Vis λmax values, Complexometric &amp; Adsorption indicators (Fajans', Volhard's), Karl Fischer reagents, Conductometric &amp; Potentiometric titrations, Polarography (Ilkovic equation), and Chromatography stationary phases.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-teal-900 text-sm sm:text-base">5. Pharmacognosy &amp; Phytochemistry</h4>
+                <span class="px-2 py-0.5 rounded bg-teal-700 text-white text-xs font-bold">~10–12 Qs</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                <strong>Core Focus:</strong> Alkaloid &amp; Glycoside chemical tests (Borntrager's, Ferric chloride for meconic acid), Botanical families, Tannin classification, and Ayurvedic formulations (Trikatu).
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-rose-900 text-sm sm:text-base">6. Jurisprudence, Micro &amp; Biotech</h4>
+                <span class="px-2 py-0.5 rounded bg-rose-700 text-white text-xs font-bold">~10–12 Qs</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                <strong>Core Focus:</strong> Drugs &amp; Cosmetics Act Schedules (H, G, P, F2, FF, F3, V, Y, T), Spurious vs. Misbranded drugs, ISO &amp; ICH Stability Zones, Disinfectant tests (Chick-Martin), and Biostatistics (Paired t-test, Kruskal-Wallis).
+              </p>
+            </div>
+          </div>
+
+          <!-- 4-Step Golden Preparation Strategy -->
+          <div class="bg-slate-50 rounded-xl p-5 border border-slate-200">
+            <h4 class="text-sm sm:text-base font-extrabold text-slate-900 mb-3">4-Point Exam Day &amp; Negative Marking Strategy</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                <div class="font-extrabold text-ntaBlue mb-1">1. Two-Pass Attempt Rule</div>
+                <p class="text-slate-600 text-xs leading-relaxed">In Pass 1 (first 90 mins), answer all 100% sure direct questions. Use <strong>Mark for Review</strong> for lengthy match-the-following or numericals to solve in Pass 2.</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                <div class="font-extrabold text-emerald-700 mb-1">2. Control -1 Negative Marks</div>
+                <p class="text-slate-600 text-xs leading-relaxed">Every 4 wrong guesses wipe out 1 correct answer (+4). Attempt a doubtful MCQ only when you can confidently eliminate at least 2 options.</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                <div class="font-extrabold text-purple-700 mb-1">3. Master Match-the-Following</div>
+                <p class="text-slate-600 text-xs leading-relaxed">GPAT heavily features 4-pair matching questions. Often identifying just 1 or 2 definite pairs eliminates 3 incorrect options immediately.</p>
+              </div>
+              <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+                <div class="font-extrabold text-amber-700 mb-1">4. Post-Test Tip Revision</div>
+                <p class="text-slate-600 text-xs leading-relaxed">After submitting any paper on this portal, filter by <strong>Incorrect</strong> and <strong>Unattempted</strong> and revise every GPAT Quick Tip box.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- SECTION C: HOW TO USE THIS WEBSITE (STEP-BY-STEP MANUAL)          -->
+      <!-- ================================================================= -->
+      <section id="how-to-use" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-6 py-5">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-ntaBlue">User Manual</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">How to Use This GPAT CBT Exam Portal</h3>
+        </div>
+
+        <div class="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="rounded-xl border border-slate-200 p-4 space-y-2 relative">
+            <div class="w-8 h-8 rounded-lg bg-ntaBlue text-white font-extrabold text-sm flex items-center justify-center">1</div>
+            <h4 class="font-bold text-slate-900 text-sm sm:text-base">Select PYQ Year or Mock</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Click <strong>Attempt GPAT PYQs</strong> (and choose <strong>GPAT 2025</strong>) or pick a <strong>Mock Paper</strong> above. Enter your name on the instructions screen and click <em>I am ready to begin</em>.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 p-4 space-y-2 relative">
+            <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-extrabold text-sm flex items-center justify-center">2</div>
+            <h4 class="font-bold text-slate-900 text-sm sm:text-base">Attempt &amp; Flag Questions</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Select option A/B/C/D and click <strong>Save &amp; Next</strong> (turns green). Use <strong>Mark for Review &amp; Next</strong> (turns purple) to flag tricky questions, or <strong>Clear Response</strong> to deselect.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 p-4 space-y-2 relative">
+            <div class="w-8 h-8 rounded-lg bg-purple-700 text-white font-extrabold text-sm flex items-center justify-center">3</div>
+            <h4 class="font-bold text-slate-900 text-sm sm:text-base">Jump &amp; Track Progress</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Use the <strong>Jump to: Q#</strong> dropdown or the right-side Question Palette to jump to any question anytime. Monitor <strong>Attempted vs. Left</strong> live in the bottom bar.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 p-4 space-y-2 relative">
+            <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-sm flex items-center justify-center">4</div>
+            <h4 class="font-bold text-slate-900 text-sm sm:text-base">Submit &amp; Study Solutions</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Click <strong>Submit Exam</strong> anytime (or let the 3-hour timer finish) to view your exact score (+4/-1), accuracy %, detailed explanations, and <strong>GPAT Quick Tips</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-5 px-4 sm:px-6 border-t border-slate-800">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>GPAT National CBT Examination Portal • Built for Pharmacy Aspirants</span>
+        <span>Marking Scheme: +4 for Correct Answer | -1 for Incorrect Answer</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. INSTRUCTION / START SCREEN                                         -->
+  <!-- ===================================================================== -->
+  <div id="screen-instructions" class="hidden min-h-screen flex flex-col">
+    <!-- Top Institutional Banner -->
+    <header class="bg-ntaBlue text-white shadow-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-xl tracking-tight">
+            Rx
+          </div>
+          <div>
+            <h1 id="inst-paper-title" class="text-lg sm:text-xl font-bold tracking-tight">GPAT 2025 — National Examination Mock Portal</h1>
+            <p class="text-xs sm:text-sm text-blue-100">Graduate Pharmacy Aptitude Test • Computer-Based Test (CBT) Simulator</p>
+          </div>
+        </div>
+        <button onclick="goToHome()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          &larr; Back to Home
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Instructions Card -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg font-bold text-slate-800">General Instructions — Please Read Carefully</h2>
+          <span id="meta-paper-stats" class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-100 text-ntaBlue">
+            Duration: 180 Mins • Questions: 114 (Max Marks: 456)
+          </span>
+        </div>
+<!-- ... existing code ... -->
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded bg-blue-500/30 border border-blue-400/30 font-semibold text-blue-100" id="exam-subbar-paper-name">
+              Section: GPAT 2025 Paper (Q1–Q34, Q36–Q115)
+            </span>
+            <span id="subbar-subject" class="hidden sm:inline-block px-2.5 py-0.5 rounded bg-white/10 text-slate-200 font-medium">
+              Pharmaceutical Sciences
+            </span>
+          </div>
+<!-- ... existing code ... -->
+    <!-- Top Header -->
+    <header class="bg-ntaBlue text-white shadow-md sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 id="res-paper-title" class="text-lg sm:text-xl font-bold">GPAT 2025 PYQ — Official Scorecard &amp; Solution Key</h1>
+          <p class="text-xs text-blue-200">Candidate: <span id="res-candidate-name" class="font-semibold text-white">GPAT Aspirant</span> • Time Taken: <span id="res-time-taken" class="font-semibold text-amber-300">00:00:00</span></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="goToHome()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-semibold border border-white/20 transition cursor-pointer">
+            Home
+          </button>
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-semibold border border-white/20 transition cursor-pointer">
+            Print / Save PDF
+          </button>
+          <button onclick="retakeExam()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+            Retake Exam
+          </button>
+        </div>
+      </div>
+    </header>
+<!-- ... existing code ... -->
+    // =====================================================================
+    // EXAM ENGINE STATE & CONSTANTS
+    // =====================================================================
+    const TOTAL_DURATION_SECONDS = 3 * 60 * 60; // 3 Hours = 10,800 seconds
+    const MARKS_CORRECT = 4;
+    const MARKS_WRONG = -1;
+    const STORAGE_KEY = 'gpat_2025_cbt_state_v2';
+
+    let activeQuestions = [...QUESTIONS_DATA];
+    let selectedPaperTitle = 'GPAT 2025 Official PYQ Paper';
+
+    let examState = {
+      paperTitle: 'GPAT 2025 Official PYQ Paper',
+      candidateName: 'GPAT Aspirant',
+      currentIdx: 0,
+      remainingSeconds: TOTAL_DURATION_SECONDS,
+      isSubmitted: false,
+      questionOrderIds: QUESTIONS_DATA.map(q => q.id),
+      // Per-question array: { selectedOption: null | 0..3, visited: boolean, marked: boolean }
+      responses: []
+    };
+
+    let timerInterval = null;
+    let currentReviewFilter = 'all';
+
+    // =====================================================================
+    // HOMEPAGE & PORTAL NAVIGATION
+    // =====================================================================
+    function goToHome() {
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById('screen-instructions').classList.add('hidden');
+      document.getElementById('screen-exam').classList.add('hidden');
+      document.getElementById('screen-results').classList.add('hidden');
+      document.getElementById('screen-home').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectPortalCategory(category) {
+      const pyqTile = document.getElementById('tile-category-pyq');
+      const mockTile = document.getElementById('tile-category-mock');
+      const pyqPanel = document.getElementById('panel-pyq-years');
+      const mockPanel = document.getElementById('panel-mock-papers');
+
+      if (category === 'pyq') {
+        pyqTile.classList.add('border-ntaBlue', 'shadow-md');
+        pyqTile.classList.remove('border-slate-200');
+        mockTile.classList.remove('border-purple-600', 'shadow-md');
+        mockTile.classList.add('border-slate-200');
+
+        pyqPanel.classList.remove('hidden');
+        mockPanel.classList.add('hidden');
+        pyqPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        mockTile.classList.add('border-purple-600', 'shadow-md');
+        mockTile.classList.remove('border-slate-200');
+        pyqTile.classList.remove('border-ntaBlue', 'shadow-md');
+        pyqTile.classList.add('border-slate-200');
+
+        mockPanel.classList.remove('hidden');
+        pyqPanel.classList.add('hidden');
+        mockPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function openExamInstructions(paperTitle, shuffle = false, limit = null) {
+      selectedPaperTitle = paperTitle;
+      let pool = [...QUESTIONS_DATA];
+      if (shuffle) {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+      }
+      if (limit && limit < pool.length) {
+        pool = pool.slice(0, limit);
+      }
+      activeQuestions = pool;
+
+      const totalQ = activeQuestions.length;
+      const maxM = totalQ * MARKS_CORRECT;
+      document.getElementById('inst-paper-title').textContent = `${paperTitle} — CBT Portal`;
+      document.getElementById('meta-paper-stats').textContent =
+        `Duration: 180 Mins • Questions: ${totalQ} (Max Marks: ${maxM})`;
+
+      document.getElementById('screen-home').classList.add('hidden');
+      document.getElementById('screen-exam').classList.add('hidden');
+      document.getElementById('screen-results').classList.add('hidden');
+      document.getElementById('screen-instructions').classList.remove('hidden');
+
+      checkSavedSession();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =====================================================================
+    // INITIALIZATION
+    // =====================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const totalQ = activeQuestions.length;
+      const maxM = totalQ * MARKS_CORRECT;
+      document.getElementById('meta-paper-stats').textContent =
+        `Duration: 180 Mins • Questions: ${totalQ} (Max Marks: ${maxM})`;
+
+      checkSavedSession();
+    });
+
+    function checkSavedSession() {
+      const banner = document.getElementById('resume-banner');
+      banner.classList.add('hidden');
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (
+          parsed &&
+          parsed.paperTitle === selectedPaperTitle &&
+          Array.isArray(parsed.responses) &&
+          Array.isArray(parsed.questionOrderIds) &&
+          parsed.responses.length === parsed.questionOrderIds.length
+        ) {
+          banner.classList.remove('hidden');
+        }
+      } catch (e) {
+        console.warn('Unable to read saved session:', e);
+      }
+    }
+
+    function initFreshState() {
+      const nameInput = document.getElementById('candidate-name-input').value.trim();
+      examState = {
+        paperTitle: selectedPaperTitle,
+        candidateName: nameInput || 'GPAT Aspirant',
+        currentIdx: 0,
+        remainingSeconds: TOTAL_DURATION_SECONDS,
+        isSubmitted: false,
+        questionOrderIds: activeQuestions.map(q => q.id),
+        responses: activeQuestions.map(() => ({
+          selectedOption: null,
+          visited: false,
+          marked: false
+        }))
+      };
+      // Mark Q1 as visited upon starting
+      examState.responses[0].visited = true;
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(examState));
+      } catch (e) {
+        console.warn('LocalStorage save error:', e);
+      }
+    }
+
+    function resetSavedProgress(hideBanner = false) {
+      localStorage.removeItem(STORAGE_KEY);
+      if (hideBanner) {
+        document.getElementById('resume-banner').classList.add('hidden');
+      }
+    }
+
+    // =====================================================================
+    // NAVIGATION BETWEEN SCREENS
+    // =====================================================================
+    function startNewExam() {
+      const agreed = document.getElementById('agree-checkbox').checked;
+      if (!agreed) {
+        const box = document.getElementById('agree-checkbox').parentElement;
+        box.classList.add('ring-2', 'ring-red-400', 'rounded-lg', 'p-1');
+        setTimeout(() => box.classList.remove('ring-2', 'ring-red-400', 'p-1'), 1500);
+        return;
+      }
+      initFreshState();
+      launchExamUI();
+    }
+
+    function resumeSavedExam() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return startNewExam();
+        examState = JSON.parse(raw);
+        if (Array.isArray(examState.questionOrderIds)) {
+          const mapById = new Map(QUESTIONS_DATA.map(q => [q.id, q]));
+          activeQuestions = examState.questionOrderIds.map(id => mapById.get(id)).filter(Boolean);
+        }
+        if (examState.isSubmitted) {
+          showResultsScreen();
+          return;
+        }
+        launchExamUI();
+      } catch (e) {
+        startNewExam();
+      }
+    }
+
+    function launchExamUI() {
+      document.getElementById('screen-home').classList.add('hidden');
+      document.getElementById('screen-instructions').classList.add('hidden');
+      document.getElementById('screen-results').classList.add('hidden');
+      document.getElementById('screen-exam').classList.remove('hidden');
+
+      document.getElementById('header-candidate-name').textContent = examState.candidateName;
+      document.getElementById('top-total-count').textContent = activeQuestions.length;
+      document.getElementById('exam-subbar-paper-name').textContent = `Section: ${examState.paperTitle}`;
+
+      buildPaletteGrid();
+      renderCurrentQuestion();
+      startCountdownTimer();
+    }
+<!-- ... existing code ... -->
+    function renderCurrentQuestion() {
+      const idx = examState.currentIdx;
+      const q = activeQuestions[idx];
+      const resp = examState.responses[idx];
+      resp.visited = true;
+
+      // Update Header Labels
+      document.getElementById('q-number-label').textContent = `Question No. ${idx + 1}`;
+      document.getElementById('q-orig-badge').textContent = `GPAT 2025 Q.${q.id}`;
+      document.getElementById('q-subject-badge').textContent = q.subject;
+      document.getElementById('subbar-subject').textContent = q.subject;
+      document.getElementById('palette-progress-text').textContent = `${idx + 1} / ${activeQuestions.length}`;
+<!-- ... existing code ... -->
+    function saveAndNext() {
+      const idx = examState.currentIdx;
+      // Clear "marked for review" flag if user explicitly clicks Save & Next
+      examState.responses[idx].marked = false;
+      if (idx < activeQuestions.length - 1) {
+        examState.currentIdx++;
+      }
+      renderCurrentQuestion();
+    }
+
+    function markForReviewAndNext() {
+      const idx = examState.currentIdx;
+      examState.responses[idx].marked = true;
+      if (idx < activeQuestions.length - 1) {
+        examState.currentIdx++;
+      }
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (examState.currentIdx > 0) {
+        examState.currentIdx--;
+        renderCurrentQuestion();
+      }
+    }
+
+    function jumpToQuestion(targetIdx) {
+      if (targetIdx >= 0 && targetIdx < activeQuestions.length) {
+        examState.currentIdx = targetIdx;
+        renderCurrentQuestion();
+<!-- ... existing code ... -->
+    function buildPaletteGrid() {
+      const grid = document.getElementById('question-palette-grid');
+      const jumpSelect = document.getElementById('quick-jump-select');
+      grid.innerHTML = '';
+      if (jumpSelect) jumpSelect.innerHTML = '';
+
+      activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+<!-- ... existing code ... -->
+      const jumpSelect = document.getElementById('quick-jump-select');
+
+      activeQuestions.forEach((q, idx) => {
+        const status = getQuestionStatus(idx);
+<!-- ... existing code ... -->
+      const totalQ = activeQuestions.length;
+      const totalAttempted = cAnswered + cMarkedAnswered;
+      const totalLeft = totalQ - totalAttempted;
+<!-- ... existing code ... -->
+    function openSubmitModal() {
+      let answered = 0;
+      let markedAnswered = 0;
+      let markedOnly = 0;
+      let unattempted = 0;
+
+      activeQuestions.forEach((_, idx) => {
+        const status = getQuestionStatus(idx);
+        if (status === 'answered') answered++;
+        else if (status === 'marked-answered') markedAnswered++;
+        else if (status === 'marked') markedOnly++;
+        else unattempted++;
+      });
+
+      const totalAttempted = answered + markedAnswered;
+      const totalLeft = activeQuestions.length - totalAttempted;
+
+      document.getElementById('modal-total').textContent = activeQuestions.length;
+      document.getElementById('modal-answered').textContent = totalAttempted;
+<!-- ... existing code ... -->
+    function showResultsScreen() {
+      document.getElementById('screen-home').classList.add('hidden');
+      document.getElementById('screen-instructions').classList.add('hidden');
+      document.getElementById('screen-exam').classList.add('hidden');
+      document.getElementById('screen-results').classList.remove('hidden');
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unattemptedCount = 0;
+      let markedCount = 0;
+
+      activeQuestions.forEach((q, idx) => {
+        const resp = examState.responses[idx];
+        if (resp.marked) markedCount++;
+        if (resp.selectedOption === null) {
+          unattemptedCount++;
+        } else if (resp.selectedOption === q.correctIndex) {
+          correctCount++;
+        } else {
+          wrongCount++;
+        }
+      });
+
+      const totalQ = activeQuestions.length;
+      const maxMarks = totalQ * MARKS_CORRECT;
+      const positiveMarks = correctCount * MARKS_CORRECT;
+      const negativeMarks = wrongCount * Math.abs(MARKS_WRONG);
+      const totalScore = positiveMarks - negativeMarks;
+      const attemptedCount = correctCount + wrongCount;
+      const accuracy = attemptedCount > 0 ? ((correctCount / attemptedCount) * 100).toFixed(1) : '0.0';
+      const percentage = Math.max(0, (totalScore / maxMarks) * 100).toFixed(1);
+      const attemptRate = ((attemptedCount / totalQ) * 100).toFixed(1);
+      const elapsedSec = Math.max(0, TOTAL_DURATION_SECONDS - examState.remainingSeconds);
+
+      // Populate Scorecard
+      document.getElementById('res-paper-title').textContent = `${examState.paperTitle} — Scorecard & Solution Key`;
+      document.getElementById('res-candidate-name').textContent = examState.candidateName;
+<!-- ... existing code ... -->
+      const labels = ['A', 'B', 'C', 'D'];
+      let renderedCount = 0;
+
+      activeQuestions.forEach((q, idx) => {
+        const resp = examState.responses[idx];
+<!-- ... existing code ... -->
