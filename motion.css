@@ -1,0 +1,172 @@
+/* The original colour variables are shared across the study and exam views. */
+.ss-hero {
+  padding-right: clamp(270px, 36%, 461px);
+  background: radial-gradient(ellipse at 84% 44%, #245561 0, transparent 49%),
+              linear-gradient(110deg, #142e46, #1b4059);
+  isolation: isolate;
+}
+.hero.ss-hero::after { content: none }
+.ss-art {
+  position:absolute; display:grid; place-items:center;
+  width:36%; height:100%; top:0; right:1%;
+  pointer-events:none; user-select:none; z-index:-1;
+}
+.ss-art > svg { display:block; width:100%; height:100%; max-height:370px; min-height:0 }
+.ss-hero h1 { text-wrap: balance; letter-spacing: -.017em }
+.ss-hero p { text-wrap: pretty; max-width: 46em }
+.hero-library h1 { max-width:17em }
+.hero-library .hero-actions button { padding:11px 13px; line-height:1.4 }
+.hero-actions button { min-height:43px; text-align:center }
+.hero-actions button:first-child:hover { background:#efd298; color:#142e46 }
+.hero-actions button.secondary:hover { background:#ffffff24; color:white; border-color:#ffffff70 }
+.ss-toggle:not([hidden]) {
+  display:grid; place-items:center; position:absolute; right:16px; bottom:16px;
+  width:34px; height:34px; padding:0; border-radius:50%;
+  background:#102b4166; color:#e8f2f6; border:1px solid #d1e3e74a;
+}
+.ss-toggle svg { width:18px; height:18px; stroke-width:2.5 }
+.ss-toggle:hover { background:#102b41cc; color:#ffe2a8; border-color:#e7ca8c }
+.ss-toggle:focus-visible { outline-offset:2px }
+.ss-hand { transform: rotate(38deg) }
+.ss-orbit { transform: rotate(18deg) }
+.ss-reverse { transform: rotate(-18deg) }
+.ss-hand, .ss-orbit, .ss-reverse { transform-origin:0 0 }
+.ss-capsule { transform-origin: 240px 155px }
+.sky-glint { transform-origin: 0 0 }
+.tile .tile-icon svg { flex-shrink:0 }
+.tile .tile-icon { border:1px solid #207a7312 }
+.tile .tile-icon, .tile .arrow { transition: transform .24s ease, background-color .24s ease, color .24s ease }
+.tile .arrow { display:inline-block; line-height:1.2 }
+.tile, .specialist-grid button, .result {
+  transition: transform .22s ease, border-color .18s ease, box-shadow .22s ease;
+  overflow-wrap:anywhere;
+}
+.tile:is(:hover,:focus-visible), .specialist-grid button:is(:hover,:focus-visible), .result:is(:hover,:focus-visible) {
+  box-shadow: 0 9px 25px #10294110; border-color:var(--gold)
+}
+.tile:is(:hover,:focus-visible) .tile-icon { background-color:#207a73; color:#fff }
+.tile:is(:hover,:focus-visible) .arrow { transform:translateX(3px) }
+.tile-link { margin-top:auto; color:var(--teal); padding-top:12px; display:flex; align-items:center; justify-content:space-between; width:100% }
+.tile-link .arrow { font-size:18px }
+.exam-tile p { margin-bottom:9px }
+.exam-tile .tag { line-height:1.55 }
+.exam-tile small { margin-bottom:3px }
+.exam-panel .quiz-option.exam-selected > span { color:white; background:#207a73; border-color:#207a73 }
+.exam-panel .quiz-option:focus-visible { outline-offset:1px }
+.exam-panel .quiz-number { flex-wrap:wrap; gap:6px }
+.exam-panel .quiz-number span { white-space:normal }
+.exam-stem { line-height:1.45 }
+.exam-panel .exam-stem { font-size:clamp(17px,2.1vw,22px) }
+.review-notice, .recall-input { background:var(--surface) }
+.stat .bar i,.tile .bar i { transform-origin:left }
+.stat { min-width:0 }
+.stat b,.cbt-timer b,.quiz-stats b { font-variant-numeric:tabular-nums }
+.top .top-btn, .searchbar button, .hero-actions button, .readtools button, .quiz-option, .exam-actions button, .exam-banner {
+  transition:color .15s, background-color .16s, border-color .16s, box-shadow .18s, transform .16s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .hero-actions button:hover, .specialist-grid button:hover, .exam-banner:hover { transform:translateY(-2px) }
+  .tile:hover .tile-icon { transform:translateY(-1px) scale(1.05) }
+  .tile:hover .tile-icon path, .tile:focus-visible .tile-icon path { animation:ss-draw .58s ease-out backwards; stroke-dasharray:100 }
+  .top-btn:active, .hero-actions button:active,.tile:active { transform:scale(.99) }
+}
+@keyframes ss-draw { from { stroke-dashoffset:100 } to { stroke-dashoffset:0 } }
+@keyframes ss-drift {
+  0%,100% { transform:translateY(1px) rotate(-1deg) }
+  50% { transform:translateY(-7px) rotate(2deg) }
+}
+@keyframes ss-orbit { from{transform:rotate(18deg)} to{transform:rotate(378deg)} }
+@keyframes ss-reverse { from{transform:rotate(-18deg)} to{transform:rotate(-378deg)} }
+@keyframes ss-tick { from{transform:rotate(38deg)} to{transform:rotate(398deg)} }
+@keyframes ss-spark { 0%,100%{opacity:.5;transform:scale(.8)} 50%{opacity:1;transform:scale(1.12)} }
+@keyframes ss-meter { from {stroke-dashoffset:565.487} }
+@keyframes ss-reveal { from{opacity:0;translate:0 8px} to{opacity:1;translate:0 0} }
+@keyframes ss-rise { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)} }
+@keyframes ss-extend { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+@keyframes ss-pop { from {transform:scale(.83)} 60%{transform:scale(1.08)} to {transform:scale(1)} }
+@keyframes ss-art-in { from {opacity:0;transform:translateX(8px) scale(.94)} to {opacity:1; transform:none} }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .ss-capsule { animation:ss-drift 6.6s ease-in-out infinite }
+  .ss-orbit { animation:ss-orbit 21s linear infinite }
+  .ss-reverse { animation:ss-reverse 21s linear infinite }
+  .ss-hand { animation:ss-tick 60s steps(60,end) infinite }
+  .sky-glint { animation:ss-spark 4.1s ease-in-out infinite }
+  .ss-meter { animation:ss-meter .95s cubic-bezier(.2,.6,.25,1) backwards }
+  .ss-art > svg { animation:ss-art-in .6s cubic-bezier(.15,.75,.12,1) backwards }
+  .ss-art.ss-away * { animation-play-state:paused!important }
+  .hero > h1, .chapterhero > h1 { animation:ss-rise .26s ease-out backwards }
+  .hero > p, .hero-actions { animation:ss-rise .32s .04s ease-out backwards }
+  .ss-entry { animation:ss-reveal .32s cubic-bezier(.18,.68,.35,1) calc(var(--ss-index) * 48ms) backwards }
+  .stat .bar i,.tile .bar i { animation:ss-extend .65s .12s ease-out backwards }
+  .toast:not(.hide),.ss-feedback { animation:ss-rise .23s ease-out backwards }
+  .ss-pop { animation:ss-pop .27s ease-out }
+}
+.ss-still, .ss-still * { scroll-behavior:auto!important }
+.ss-still *, .ss-still *::before, .ss-still *::after { transition:none!important }
+.ss-still *:not(.ss-capsule,.ss-orbit,.ss-reverse,.ss-hand,.sky-glint) {animation:none!important}
+.ss-still .ss-art :is(.ss-capsule,.ss-orbit,.ss-reverse,.ss-hand,.sky-glint) { animation-play-state:paused!important }
+.ss-still :is(.tile,.tile-icon,.arrow,.hero-actions button,.specialist-grid button,.exam-banner) { transform:none!important }
+@media (prefers-reduced-motion:reduce) {
+  html,body * { scroll-behavior:auto!important; animation:none!important; transition:none!important }
+  .tile,.tile-icon,.arrow,.hero-actions button,.specialist-grid button,.exam-banner { transform:none!important }
+  .ss-toggle {display:none!important}
+}
+@media (min-width:1060px) {
+  .hero-library { padding-block:40px }
+  .hero-library h1 { font-size:clamp(40px,3.6vw,48px) }
+  .hero-library h1 .ss-lead { display:block }
+  .hero-library .hero-actions { column-gap:8px }
+}
+@media (min-width:731px) and (max-width:1059px) {
+  .ss-hero { padding:29px 34% 29px 29px }
+  .ss-hero h1 { font-size:clamp(31px,4vw,38px) }
+  .ss-art {width:34%;right:.2%}
+  .hero-library .hero-actions { margin-right:-18% }
+  .hero-library .ss-art { height:78% }
+  .top-inner {column-gap:9px; padding-inline:16px}
+}
+@media (max-width:730px) {
+  .ss-hero { padding:19px 20px 23px }
+  .ss-art { top:0; right:35px; width:121px; height:82px; z-index:0 }
+  .ss-hero > .eyebrow { margin-right:136px; min-height:47px; display:flex; align-items:center; line-height:1.45; letter-spacing:.12em }
+  .ss-toggle:not([hidden]) {top:22px;right:9px;width:30px;height:30px}
+  .ss-hero h1 { margin-top:16px; font-size:clamp(28px,5.8vw,35px); line-height:1.16; text-wrap:pretty }
+  .ss-hero p { font-size:14px }
+  .ss-hero .hero-actions { margin-top:17px }
+  .hero-actions {gap:8px}
+  .hero-actions button {min-height:44px}
+  .tile .tile-icon {width:38px;height:38px;margin-bottom:11px}
+  .tile .tile-icon svg {width:23px;height:23px}
+  .stats { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .stat span {display:block; line-height:1.45; margin-top:2px}
+  .tile h3 {hyphens:auto}
+}
+@media (max-width:550px) {
+  .top .top-btn {padding:8px 10px; font-size:12px}
+  .brand {flex:1 0 100%}
+  .top .top-btn {flex:1}
+  .hero-library .hero-actions button {width:100%}
+  .exam-running .brand { flex:auto }
+  .exam-running .top .top-btn {flex:0 1 auto}
+  .exam-running .cbt-top {position:static}
+  html {scroll-padding-top:176px}
+  .grid,.mini-grid {grid-template-columns:1fr}
+  .tile {padding:17px;min-height:auto}
+  .tile:not(.exam-tile) {display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:10px;align-items:center}
+  .tile:not(.exam-tile) .tile-icon {grid-area:1 / 1 / 3 / 2;margin:0}
+  .tile:not(.exam-tile) .tag {grid-area:1 / 2 / 2 / 3;align-self:end}
+  .tile:not(.exam-tile) h3 {grid-area:2 / 2 / 3 / 3;align-self:start;margin:3px 0}
+  .tile:not(.exam-tile) :is(p,.tile-bottom,.bar) {grid-column:1 / -1}
+  .tile:not(.exam-tile) p {margin:10px 0}
+  .quiz-number {flex-wrap:wrap}
+}
+@media (max-width:360px) {
+  .ss-hero { padding-inline:15px }
+  .ss-hero .eyebrow {font-size:10px;letter-spacing:.08em;margin-right:118px}
+  .ss-art {width:97px;right:35px}
+}
+@media print {
+  .ss-art,.ss-toggle { display:none!important }
+  .ss-hero {padding-right:22px}
+  * { animation:none!important; transition:none!important }
+}
