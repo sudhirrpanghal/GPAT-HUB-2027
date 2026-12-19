@@ -21,7 +21,7 @@ const CompoundDesk=(()=>{
     <div class="chem-grid">
      <section id="chemPanel" aria-label="Browse compounds">
       <div class="chem-controls">
-       <label class="chem-input">${ico('search',18)}<input id="chemSearch" autocomplete="off" type="search" placeholder="Name, formula or drug class" aria-label="Search compounds by name, formula, class or PubChem CID"></label>
+       <label class="chem-input">${ico('search',18)}<input id="chemSearch" autocomplete="off" type="search" placeholder="Name, class, formula or target" aria-label="Search compounds by name, formula, class, mechanism or PubChem CID"></label>
        <div class="chem-filters"><select id="chemUnit" aria-label="Filter by unit"></select><select id="chemGroup" aria-label="Filter by drug class"></select></div>
        <div class="chem-checks"><label><input type="checkbox" id="chemStar"> Synthesis topics</label><label><input type="checkbox" id="chemSaved"> Saved</label></div>
       </div>
@@ -41,6 +41,7 @@ const CompoundDesk=(()=>{
       </div>
       <div class="chem-desc">
         <div id="chemElements"></div>
+        <button id="openProfile" hidden></button><section id="chemMoa" aria-label="Compound mechanism"></section>
         <div id="chemTags"></div>
         <p id="chemNote" hidden></p>
         <div class="chem-actions">
@@ -53,6 +54,8 @@ const CompoundDesk=(()=>{
      <div id="chemEmpty" hidden><div>${ico('molecule',40)}<h2>No matches</h2><p>Try another spelling or clear the active filters.</p><button id="chemRestart">Show all compounds</button></div></div>
     </div>
     <details class="chem-info"><summary>How to study the models &amp; check sources</summary>
+     <p>Read the three steps below a model or hide the explanation and practise recall as you browse. Use the class link to compare related medicines and review important adverse effects. Shared mechanisms describe the pharmacology of a class. The mechanism of an individual agent may vary.</p>
+     <p>Supplementary reading includes regulatory labels, PubChem, DrugBank and research articles. Some records describe chemical scaffolds or toxicity. Use these notes for study only.</p>
      <p>Drag a model, or focus it and use the arrow keys. Tap an atom to identify its element. Use the circular arrow to reset the view. Zoom into a 2D drawing and scroll to inspect the bonds. Saved compounds stay in this browser.</p>
      <p>Semester and unit tags follow the ${courseLinks} for BP402T, BP501T and BP601T. Choose Practical in the unit filter for BP406P or BP607P. The synthesis filter selects entries marked with an asterisk in those courses. Some entries appear in two semesters. The 19 β-lactam examples illustrate classes. Concept-only units and variable polymers such as cholestyramine and colestipol have no separate molecular model.</p>
      <p>Formulas correspond to the linked PubChem records. Molar masses are calculated with RDKit for the displayed forms. Some show the parent molecule or active ion of a named salt. Mixtures are labelled where a representative component is used. Hydrogens are implicit in 3D. Use the 2D drawing for bond order, formal charges and specified stereochemistry.</p>
@@ -100,6 +103,15 @@ const CompoundDesk=(()=>{
      pin.setAttribute('aria-label',pin.title);
      list.querySelector('[aria-current]')?.classList.toggle('pinned',isSaved)
    }
+   let hidden=false;
+   $('chemMoa').onclick=ev=>{
+     const button=ev.target.closest('#moaCover');if(!button)return;
+     hidden=!hidden;
+     $('moaContent').hidden=hidden;
+     $('moaPrompt').hidden=!hidden;
+     button.setAttribute('aria-expanded',String(!hidden));
+     button.textContent=hidden?'Reveal explanation':'Hide explanation';
+   };
    function changed(m,i){
      current=m;
      const prev=list.querySelector('[aria-current]');
@@ -108,6 +120,10 @@ const CompoundDesk=(()=>{
      list.children[i]?.setAttribute('aria-current','true');
      reveal();updatePin();
      $('chemName').textContent=m.name;
+     $('openProfile').hidden=!DRUG_NOTES[m.cid];
+     $('openProfile').innerHTML=ico('book',16)+' Interactive drug profile '+ico('arrow',16);
+     $('openProfile').onclick=()=>DailyDrug.open(m.cid);
+     $('chemMoa').innerHTML=MechanismNotes.compound(m,hidden);
      $('chemForm').textContent=m.label;
      $('chemMass').textContent=m.mass.toFixed(2)+' g/mol';
      $('chemElements').innerHTML=[...new Set(m.atoms.map(a=>a[0]))].sort((a,b)=>Object.keys(MoleculeLab.names).indexOf(a)-Object.keys(MoleculeLab.names).indexOf(b)).map(k=>`<span title="${MoleculeLab.names[k]}"><i style="--dot:${MoleculeLab.colours[k][2]};--flatDot:${flatTones[k]||MoleculeLab.colours[k][2]}"></i>${k} <small>${MoleculeLab.names[k]}</small></span>`).join('');
@@ -123,7 +139,7 @@ const CompoundDesk=(()=>{
    function filter(initial=false){
      const q=clean(search.value);
      const include=t=>inUnit(t)&&(!group.value||group.value===t[1])&&(!star.checked||t[2]);
-     const match=m=>!q||[m.name,m.formula,m.label,m.cid,m.alias||'',...m.tags.filter(include).flatMap(t=>[t[1],t[0]%10?codes[Math.trunc(t[0]/10)]:t[0]===40?'BP406P':'BP607P'])].some(x=>clean(x).includes(q));
+     const match=m=>!q||[m.name,m.formula,m.label,m.cid,m.alias||'',PHARMA.compoundMoA[m.cid].text,...PHARMA.compoundMoA[m.cid].steps,...m.tags.filter(include).flatMap(t=>[t[1],t[0]%10?codes[Math.trunc(t[0]/10)]:t[0]===40?'BP406P':'BP607P'])].some(x=>clean(x).includes(q));
      filtered=ordered.filter(m=>(!pins.checked||marks.has(m.cid))&&m.tags.some(include)&&match(m));
      if(q){
        const rank=m=>clean(m.name)===q||String(m.cid)===q||clean(m.formula)===q?0:clean(m.name).startsWith(q)?1:2;

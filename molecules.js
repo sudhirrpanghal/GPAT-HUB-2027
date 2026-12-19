@@ -55,9 +55,9 @@ const MoleculeLab = (() => {
     return {pts,lines};
   }
   const defs=Object.entries(colours).map(([k,cs])=>`<radialGradient id="atom-${k}" cx=".32" cy=".23" r=".80">${cs.map((color,i)=>`<stop offset="${[0,.19,.47,.91,1][i]}" stop-color="${color}"/>`).join('')}</radialGradient>`).join('');
-  function parts(m) {
+  function parts(m,prefix="") {
     return m.bonds.map(()=>`<g fill="none" stroke-linecap="round" pointer-events="none"><path stroke="#446379"/><path stroke="#bed6dc"/><path stroke="#f9ffff" opacity=".85" /></g>`).join('')+
-    m.atoms.map(([key],i)=>`<g data-atom="${i}" class="mol-atom"><circle r="1" fill="url(#atom-${key})"/><ellipse fill="white" cx="-.34" cy="-.5" rx=".23" ry=".125" transform="rotate(-17)" opacity=".6"/><path d="M-.58 .6Q.09 1.07 .70 .43" stroke="#fff" stroke-width=".036" fill="none" opacity=".21"/><circle class="mol-halo" r="1.12" fill="none" stroke="#ffe5ae" stroke-width=".065" opacity="0"/></g>`).join('');
+    m.atoms.map(([key],i)=>`<g data-atom="${i}" class="mol-atom"><circle r="1" fill="url(#${prefix}atom-${key})"/><ellipse fill="white" cx="-.34" cy="-.5" rx=".23" ry=".125" transform="rotate(-17)" opacity=".6"/><path d="M-.58 .6Q.09 1.07 .70 .43" stroke="#fff" stroke-width=".036" fill="none" opacity=".21"/><circle class="mol-halo" r="1.12" fill="none" stroke="#ffe5ae" stroke-width=".065" opacity="0"/></g>`).join('');
   }
   function draw(nodes,g,m,rot) {
     const {pts,lines}=project(m,...rot);
@@ -77,6 +77,7 @@ const MoleculeLab = (() => {
   const icon=(path)=>`<svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="${path}"/></svg>`;
   function markup(detail=false){
     return `<div class="lab" id="lab" role="group" aria-label="Interactive molecule viewer">
+      ${detail?'':'<button class="dayHome" id="dayHome" aria-label="Open drug of the day"></button>'}
       <div class="lab-hint">${icon('M3 12h18m-4-4 4 4-4 4M7 8l-4 4 4 4')}<span id="molTip">Drag to rotate</span></div>
       <svg class="lab-scene" id="molScene" tabindex="0" viewBox="0 0 450 222" role="img" aria-describedby="molKeys" xmlns="http://www.w3.org/2000/svg">
       <defs>${defs}</defs><g id="molParts"></g></svg>
@@ -145,7 +146,7 @@ const MoleculeLab = (() => {
       if(!models.length)return;
       drag=null;
       index=(n+models.length)%models.length;model=models[index];
-      g.innerHTML=parts(model);g.dataset.depth='';nodes=[...g.children];
+      g.innerHTML=parts(model,settings?.prefix);g.dataset.depth='';nodes=[...g.children];
       if(settings){
         $('molPosition').textContent=`${index+1} of ${models.length}`;
         $('prevMol').disabled=$('nextMol').disabled=models.length===1;
@@ -154,7 +155,8 @@ const MoleculeLab = (() => {
       }else{
         $('molName').textContent=model.name;$('molFormula').textContent=model.label;
         $('molFind').setAttribute('aria-label','Explore '+model.name+' · '+model.label);
-        $('molFind').title='Open '+model.name+' in the compound library';
+        $('molFind').title=DRUG_NOTES[model.cid]?'View '+model.name+' profile':'Explore compound';
+        $('molName').textContent=DRUG_NOTES[model.cid]?.name||model.name;
       }
       svg.setAttribute('aria-label',model.name+' model, '+model.formula+'. Hydrogens omitted.');
       reset();
@@ -201,7 +203,7 @@ const MoleculeLab = (() => {
       $('playMol').onclick=()=>{paused=!(paused||manual);manual=false;motionLabel();wake()};
       $('view3d').onclick=()=>setMode(settings.use2D=false);
       $('view2d').onclick=()=>setMode(settings.use2D=true);
-    }else $('molFind').onclick=()=>go('compounds/'+model.cid);
+    }else $('molFind').onclick=()=>DRUG_NOTES[model.cid]?DailyDrug.open(model.cid):go('compounds/'+model.cid);
     function visibility(){visible=!document.hidden;wake()}
     function changedMotion(){if(!svg.isConnected)return;motionLabel();wake()}
     document.addEventListener('visibilitychange',visibility);

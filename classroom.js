@@ -1,3 +1,35 @@
+// Mechanism study panels share the same citations in both views.
+const MechanismNotes=(()=>{
+ function sources(o){
+
+   const links=o.sources.map(([name,url])=>`<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(name)} ↗</a>`).join('');
+   return links?`<div class="moa-cites"><b>Reading</b>${links}</div>`:''
+ }
+ function panel(o){
+   return `<section class="moa-study">
+     <div class="moa-title"><h3>How it works</h3>
+      <div class="moa-switch" role="group" aria-label="Explanation length"><button data-length="brief" aria-pressed="false">In brief</button><button data-length="text" aria-pressed="true">In detail</button></div>
+     </div>
+     <p id="phExplanation" aria-live="polite">${e(o.text)}</p>${sources(o)}
+   </section>`
+ }
+ function compound(m,hidden){
+   const o=PHARMA.compoundMoA[m.cid],group=PHARMA.items[o.classId];
+   const title={class:'Mechanism of action',specific:'Mechanism of action',scaffold:'Scaffold and activity',toxic:'Mechanism of toxicity'}[o.kind];
+   const hint=o.kind==='scaffold'?'Can this structure alone predict a therapeutic effect?':`How does ${e(m.name)} act? Recall the target and the resulting effect.`;
+   const label=o.kind==='class'?'Class mechanism':'Related class';
+   return `<div class="moa-title"><h3>${title}</h3><button id="moaCover" aria-controls="moaContent" aria-expanded="${!hidden}">${hidden?'Reveal':'Hide'} explanation</button></div>
+   <p id="moaPrompt" ${hidden?'':'hidden'}>${hint}</p>
+   <div id="moaContent" ${hidden?'hidden':''}>
+    <ol class="moa-rail" aria-label="${title} in three steps">${o.steps.map((s,i)=>`<li><span>0${i+1}</span>${e(s)}</li>`).join('')}</ol>
+    <p>${e(o.text)}</p>
+    ${group?`<div class="moa-jump"><span>${label}</span><button data-go="classes/${group.group+1}/moa-${group.id}">${e(group.title)} →</button></div>`:''}
+    ${sources(o)}
+   </div>`
+ }
+ return {compound,panel}
+})();
+
 /* Study Studio • local pharmacology library */
 const PharmDesk=(()=>{
  'use strict';
@@ -7,7 +39,7 @@ const PharmDesk=(()=>{
  const variants={adrenaline:'epinephrine',noradrenaline:'norepinephrine',acetaminophen:'paracetamol',frusemide:'furosemide',lignocaine:'lidocaine',cromolyn:'cromoglicic acid',insulin:'human insulin',rifampin:'rifampicin',sulphanilamide:'sulfanilamide',suxamethonium:'succinylcholine',glycopyrrolate:'glycopyrronium',ciclosporin:'cyclosporine'};
  const mols=new Map(COMPOUNDS.map(m=>[norm(m.name),m.cid]));
  const match=n=>{const a=plain(n).toLowerCase();return mols.get(norm(variants[a]||a))};
- const searchText=items.map(o=>norm([o.title,...o.drugs,o.topic,o.common,o.alert,o.text,...o.steps].join(' ')));
+ const searchText=items.map(o=>norm([o.title,...o.drugs,o.topic,o.common,o.alert,o.text,o.brief,...o.steps].join(' ')));
  const tones=['#107c79','#ab6723','#2869a6','#864e85','#386d7c','#8059ad','#b84954','#257e96','#b34b5c','#468052','#26736b','#536bb4','#8a5080','#27776c'];
  const intro=['Cholinergic and adrenergic pathways, ganglia and glaucoma','Histamine, migraine, prostaglandins, arthritis and gout','Cough, mucus clearance and asthma','Pituitary, thyroid, diabetes, reproduction and bone','Neuromuscular blockers, muscle relaxants and local anaesthetics','Anaesthesia, seizures, mood, movement and pain','Blood pressure, angina, heart failure and rhythm','Diuretics, antidiuretics and renal transport','Anaemia, haemostasis, thrombosis and cholesterol','Acid control, vomiting, bowel movement and inflammation','Cell walls, protein synthesis, tuberculosis and leprosy','Fungi, hepatitis, HIV, malaria, protozoa and worms','Cytotoxic, targeted and hormone-directed therapies','Immune modifiers, chelators, dermatology and vaccines'];
  // Original vector symbols. These are pathway schematics, not structural formulas.
@@ -61,9 +93,9 @@ const PharmDesk=(()=>{
       <button id="phSaved" aria-pressed="false">${ico('saved',17)} Saved <small id="phSavedCount"></small></button></div>
      <div id="phBody"></div>
      <details class="ph-about"><summary>Study notes and sources</summary>
-      <p>Category headings follow the sixth edition of <i>Pharmacological Classification of Drugs with Doses and Preparations</i> by K. D. Tripathi. Related branches are grouped for revision. An example can occur in several topics. Older agents are included for classification and may be restricted or unavailable.</p>
+      <p>Related branches are grouped for revision. An example can occur in several topics. Older agents are included for classification and may be restricted or unavailable.</p>
       <p>These explanations highlight selected effects and exceptions. Risks depend on the individual drug, route and patient. The symbols are teaching aids. The cards are not prescribing advice or a complete safety reference. Check the current product information for clinical decisions.</p>
-      <p>Each card includes further reading and a drug-label lookup. Online references need internet access. Your saved list stays in this browser.</p></details>
+      <p>Choose In detail for the pharmacology behind a pathway or In brief for quick recall. Each card includes a drug-label lookup. Online references need internet access. Your saved list stays in this browser.</p></details>
      <dialog id="phDialog" aria-labelledby="phTitle"></dialog></main>`
  }
  const previews=gs=>gs.map((g,i)=>`<button data-go="classes/${i+1}" class="ph-card" style="--tone:${tones[i]}">
@@ -137,6 +169,7 @@ const PharmDesk=(()=>{
    dlg.onclose=()=>{
      clearTimeout(timeout);document.body.classList.remove('ph-locked');
      if(!out.isConnected)return;
+     if(route().includes('/moa-'))try{history.replaceState(history.state,'','#'+route().split('/moa-')[0])}catch{}
      const target=opener?.dataset?.card;const offset=scrollY;
      list();
      window.scrollTo({top:offset,behavior:'instant'});
@@ -286,7 +319,7 @@ const PharmDesk=(()=>{
          <div class="ph-steps">${o.steps.map((s,n)=>`<button class="ph-node" data-step="${n}"><span class="ph-drawing">${sym(imageKey(o,n))}<em>${n+1}</em></span><strong>${e(s)}</strong></button>`).join('')}</div>
          <div id="phCaption"></div>
        </section>
-       <p class="ph-text">${e(o.text)}</p>
+       ${MechanismNotes.panel(o)}
        <div class="ph-effects"><section><h3>Typical effects</h3><p>${e(o.common)}</p></section><section><h3>Important risks &amp; exceptions</h3><p>${e(o.alert)}</p></section></div>
        ${gloss(o)}<details class="ph-reading"><summary>Topic references and safety notes</summary><p>Selected adverse effects for revision. Frequency and risk differ by agent and route. Check the individual label for the full safety profile. The diagram illustrates the pathway in simplified steps.</p>
        <div>${o.read.map(k=>`<a href="${e(refs[k][1])}" target="_blank" rel="noopener noreferrer">${e(refs[k][0])} ↗</a>`).join('')}<a href="https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=${encodeURIComponent(plain(o.drugs[0]))}" target="_blank" rel="noopener noreferrer">Search US labels for ${e(plain(o.drugs[0]))} ↗</a></div></details>
@@ -304,7 +337,7 @@ const PharmDesk=(()=>{
      const others=shuffle(cats[o.group].ids.filter(j=>j!==answer&&!items[j].drugs.some(n=>o.drugs.includes(n))&&items[j].steps[0]!==o.steps[0])).slice(0,3);
      selected=answer;
      dlg.innerHTML=top(`Quick recall · ${pos+1} of ${quizSet.length}`)+`<div class="ph-q"><h2 id="phTitle">Which class fits this mechanism?</h2>
-       <p>${e(o.text)}</p><div class="ph-answers">${shuffle([answer,...others]).map((j,k)=>`<button data-answer="${j}"><b>${'ABCD'[k]}</b>${e(items[j].title)}</button>`).join('')}</div>
+       <p>${e(o.brief)}</p><div class="ph-answers">${shuffle([answer,...others]).map((j,k)=>`<button data-answer="${j}"><b>${'ABCD'[k]}</b>${e(items[j].title)}</button>`).join('')}</div>
        <div id="phFeedback" role="status"></div></div>`;open()
    }
    function begin(){
@@ -315,6 +348,11 @@ const PharmDesk=(()=>{
      if(ev.target===dlg){const b=dlg.getBoundingClientRect();if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)close();return}
      const b=ev.target.closest('button');if(!b||b.disabled)return;
      const d=b.dataset;
+     if(d.length){
+       $('phExplanation').textContent=items[selected][d.length];
+       dlg.querySelectorAll('[data-length]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+       return
+     }
      if(d.step!==undefined){progress(+d.step);return}
      if(d.molecule){close();go('compounds/'+d.molecule);return}
      if(d.answer!==undefined){
@@ -355,13 +393,18 @@ const PharmDesk=(()=>{
      }
    };
    list();
+   const requested=route().split('/')[2];
+   if(/^moa-[0-9]+$/.test(requested)){
+     const id=Number(requested.slice(4));
+     if(visible.includes(id)){seq=visible.slice();card(id)}
+   }
    return ()=>{clearTimeout(timeout);dlg.onclose=null;close()};
  }
 
  async function jpeg(o){
    // Draw directly at export resolution to preserve the diagram and lettering.
    await document.fonts.ready;
-   const c=document.createElement('canvas');c.width=1600;c.height=2100;
+   const c=document.createElement('canvas');c.width=1600;c.height=3200;
    const ctx=c.getContext('2d');
    const rect=(x,y,w,h,col,r=22)=>{ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()};
    const ink='#133248',teal='#066961',gold='#f6d493';
@@ -389,7 +432,9 @@ const PharmDesk=(()=>{
      type(['01    ACTION','02    CHANGE','03    RESULT'][n],cx,y+272,24,gold,true,true);
      para(step,cx,y+322,427,31,'#ffffff',true,true);
    });
-   y=para(o.text,70,y+491,1450,39,ink)+22;
+   y=para(o.text,70,y+491,1450,39,ink)+13;
+   const reading=o.sources.map(a=>a[0]).join('   /   ');
+   if(reading)y=para(reading,70,y,1450,25,teal)+21;
    for(const [a,b,c1,c2] of [['TYPICAL EFFECTS',o.common,'#dff2eb',teal],['IMPORTANT RISKS & EXCEPTIONS',o.alert,'#f9eadb','#974621']]){
      rect(62,y,1476,205,c1);type(a,103,y+52,27,c2,true);
      const end=para(b,103,y+107,1390,33,ink);y=Math.max(y+224,end+14);

@@ -38,7 +38,7 @@ function initStudioHeader(){
   $('findAll').innerHTML=ico('search',19);
   themeIcon();
   document.addEventListener('keydown',ev=>{
-    if(ev.key==='/'&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey&&!ev.target.matches('input,textarea,select,[contenteditable]')&&!route().startsWith('exam/')&&!$('reviewBox').open&&!$('phDialog')?.open){
+    if(ev.key==='/'&&!ev.metaKey&&!ev.ctrlKey&&!ev.altKey&&!ev.target.matches('input,textarea,select,[contenteditable]')&&!route().startsWith('exam/')&&!$('reviewBox').open&&!$('phDialog')?.open&&!$('dailyDialog').open){
       ev.preventDefault();$('globalInput').focus();$('globalInput').select();
     }
   });
@@ -204,13 +204,13 @@ function practiceRound(items){
 
 function paperBrowser(){
  const labels=['papers','models','models','niper','niper','gate','other'];
- const opts=[['all','All papers'],['papers','GPAT'],['models','Models'],['niper','NIPER'],['gate','GATE'],['other','Other']];
+ const opts=[['all','All papers'],['papers','GPAT PYQs'],['models','Models'],['niper','NIPER'],['gate','GATE'],['other','Other']];
  app.innerHTML=`<main class="container test-library">${crumb()}
  <section class="hero hero-tests"><div class="eyebrow">Timed CBT · ${Object.keys(EXAMS).length} sets</div><h1>Examination portal</h1>
  <p>Set a timer, mark questions for review and check your answers after you submit.</p>
  <div class="hero-actions">${exam&&EXAMS[exam.key]?`<button data-go="${exam.finished?'examresult':'exam'}/${exam.key}">${exam.finished?'Last result':'Resume saved examination'} ${ico('arrow')}</button>`:''}<button class="secondary" data-go="home">Study library</button></div></section>
  <div class="paper-filter">${pillBar('paperTypes',opts,'Filter timed sets')}<label>${ico('search',17)}<input id="paperSearch" type="search" aria-label="Find an exam by name or year" placeholder="Find a paper or year"></label></div>
- <div class="paper-info"><strong id="paperTotal" aria-live="polite">${Object.keys(EXAMS).length} sets</strong><details><summary>About these papers</summary><p>Historical selections contain the number of questions shown. The uploaded 2021–2025 sets reorder the same 50 questions. Model series may overlap. Timers and +4/−1 scoring are for practice and may differ from the original rules.</p></details></div>
+ <div class="paper-info"><strong id="paperTotal" aria-live="polite">${Object.keys(EXAMS).length} sets</strong><details><summary>About these papers</summary><p>The 2013–2024 papers have 125 questions each, including both 2023 shifts. The 2025 compilation has 114 and the 2026 compilation has 124. Each scored answer earns 4 marks if correct or loses 1 if incorrect. Blank and unscored questions carry no penalty.</p></details></div>
  ${examGroups.map((g,i)=>`<section data-papers="${labels[i]}"><div class="sectionhead"><h2>${e(g)}</h2></div><div class="grid">${orderedExamEntries(g).map(([k,x])=>examTile(k,x)).join('')}</div></section>`).join('')}
  <div id="noPapers" class="empty" hidden>No papers match these filters. <button id="clearFilters">Clear filters</button></div>${foot()}</main>`;
  let selected='all';
@@ -233,8 +233,9 @@ function paperBrowser(){
  $('paperSearch').oninput=filter;
  $('clearFilters').onclick=()=>{$('paperSearch').value='';$('paperTypes').querySelector('button').click();$('paperSearch').focus()};
 }
-function resultBars(right,wrong,n){
-  const groups=[['correct','Correct',right],['wrong','Incorrect',wrong],['unanswered','Unanswered',n-right-wrong]];
+function resultBars(right,wrong,n,unscored=0){
+  const groups=[['correct','Correct',right],['wrong','Incorrect',wrong],['unanswered','Unanswered',n-right-wrong-unscored]];
+  if(unscored)groups.push(['unscored','Unscored',unscored]);
   return `<div class="score-details" id="scoreDetails"><div class="summary-row"><h2>Answer breakdown</h2><button data-review="all" aria-pressed="true">All ${n}</button></div>
   <div class="distribution" aria-hidden="true">${groups.map(([k,l,v])=>`<i data-type="${k}" style="width:${v/n*100}%"></i>`).join('')}</div>
   <div class="score-buttons">${groups.map(([k,l,v])=>`<button data-review="${k}" aria-pressed="false"><i data-type="${k}"></i><span>${l}</span><strong>${v}</strong></button>`).join('')}</div></div>`;
@@ -277,7 +278,7 @@ function bindWorkspace(view){
  releaseLab();releaseReader();releaseLab=releaseReader=()=>{};
  if(view==='classes')releaseLab=PharmDesk.mount();
  else if(view==='compounds')releaseLab=CompoundDesk.mount();
- else if($('lab'))releaseLab=MoleculeLab.mount($,go,StudioMotion.still);
+ else if($('lab'))releaseLab=DailyDrug.home();
  if($('reader'))releaseReader=readerMeter();
  const target=view==='classes'?'classNav':view==='compounds'?'compoundNav':view==='saved'?'savedBtn':view.startsWith('exam')?'examNav':'libraryBtn';
  for(const k of ['savedBtn','examNav','libraryBtn','compoundNav','classNav']){

@@ -5,3 +5,9 @@ Content attribution: The Pearson Guide to the GPAT and Other Competitive Examina
 Bibliographic reference in original material: Organic Chemistry by Morrison Boyd & Bhattacharjee, 7th Edition, Pearson.
 
 The portal is an independent learning interface, not affiliated with the publishers or examination authorities. Source attribution does not confer permission to publish or redistribute copyrighted materials. Obtain appropriate rights before public deployment. Source keys and historical content have not been independently verified. See the audit files for original source labels and completeness.
+
+Mechanism notes
+K. D. Tripathi, Essentials of Medical Pharmacology, seventh edition (2013), Jaypee Brothers Medical Publishers. The study explanations are paraphrased. The classification also draws on K. D. Tripathi, Pharmacological Classification of Drugs with Doses and Preparations, sixth edition. Additional records and research articles are linked on the relevant cards. No textbook pages are embedded in the mechanism notes.
+
+Daily profiles
+These profiles combine the existing compound models, class library and exam archive with educational summaries and linked references. PubChem identifiers refer to the displayed chemical form. Clinical uses can be historical or investigational. Consult the original publications and local product information for current status. Related profiles illustrate a class, topic or structural similarity, never therapeutic interchangeability. Molecular neighbourhoods use RDKit fingerprints of the stored heavy-atom graphs. The previous-year items use the study keys in this archive. New recall questions are identified separately.
