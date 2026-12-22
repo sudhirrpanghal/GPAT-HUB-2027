@@ -11,3 +11,114 @@ K. D. Tripathi, Essentials of Medical Pharmacology, seventh edition (2013), Jayp
 
 Daily profiles
 These profiles combine the existing compound models, class library and exam archive with educational summaries and linked references. PubChem identifiers refer to the displayed chemical form. Clinical uses can be historical or investigational. Consult the original publications and local product information for current status. Related profiles illustrate a class, topic or structural similarity, never therapeutic interchangeability. Molecular neighbourhoods use RDKit fingerprints of the stored heavy-atom graphs. The previous-year items use the study keys in this archive. New recall questions are identified separately.
+
+V21 study tools
+Subject and topic assignments are educational labels for the 18 GPAT papers in this archive. The answer checker distinguishes key references from independent corrections. Source numbering and choice order can vary. The two ID cross-checks use the original archive mapping and the NTA final keys.
+2021 https://nta.ac.in/Download/Notice/Notice_20210318185851.pdf
+2022 https://www.nta.ac.in/Download/Notice/Notice_20220521173847.pdf
+Plasmodesmata, GPAT 2015 position 44, study correction based on NCBI MeSH https://www.ncbi.nlm.nih.gov/mesh/68031425/
+Lidocaine, GPAT 2017 position 14, study calculation using the supplied values and the weak-base equation https://pmc.ncbi.nlm.nih.gov/articles/PMC7808030/
+
+V22 pharmacology simulations and pharmacy calculations
+These are idealised teaching examples for GPAT practice. The models and numerical examples are educational and have no patient-specific application.
+Hill and Emax models · Pharmacodynamic modeling
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3684160/
+Receptor occupancy and competitive antagonism · section 7
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4036078/
+University of Florida · Pharmacokinetic equations
+https://pharmacy.ufl.edu/files/2012/06/pc_pha5127_ans-first_2013.pdf#page=11
+OpenStax · Concentration and dilution
+https://assets.openstax.org/oscms-prodcms/media/documents/Chemistry-OP_XdqVZpQ.pdf#page=165
+University of Washington · Concentration expressions
+https://courses.washington.edu/pharm309/calculations/Lesson2.pdf
+OpenStax · Buffers
+https://openstax.org/books/chemistry/pages/14-6-buffers
+University of Florida · AUC and kinetics
+https://pharmacy.ufl.edu/files/2013/01/2006-5128-hw1-ans.pdf
+NCBI Bookshelf · Drug bioavailability
+https://www.ncbi.nlm.nih.gov/books/NBK557852/
+
+V24 · Interactive labs
+
+The human body is an original parametric teaching model. Geometry, relative positions, vessels and organ colours are illustrative. The model omits many structures. The simplified diagrams and response models should not guide diagnosis or treatment. The in-app organ cards contain NCBI Bookshelf links for further reading. Three.js r160 is included locally under the MIT licence. The complete licence is in three.min.js and in the standalone HTML.
+
+Receptor model
+IUPHAR Pharmacology Education Project · Receptors
+https://pharmacologyeducation.org/receptors/
+Basic receptor theory, occupancy and competition
+https://pmc.ncbi.nlm.nih.gov/articles/PMC4036078/
+Further study on the limits of occupancy as a predictor of response
+https://pmc.ncbi.nlm.nih.gov/articles/PMC5464340/
+The simulator models a single independent site at equilibrium. Signal is the sum of occupancy weighted by efficacy. Illustrative concentrations are unrelated to clinical doses.
+
+Medicinal chemistry
+The 26 paired views reuse the existing compound records and link directly to the PubChem pages for both substances. Atom numbering is local to the model. The comparisons are study notes. The viewer does not calculate binding energies, affinities, potency or clinical equivalence.
+https://pubchem.ncbi.nlm.nih.gov/
+https://www.ncbi.nlm.nih.gov/books/NBK538180/
+https://www.ncbi.nlm.nih.gov/books/NBK526029/
+https://www.ncbi.nlm.nih.gov/books/NBK545311/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC8253488/
+
+Pharmacognosy
+The 118 botanical illustrations were generated for the study atlas with OpenAI image generation. The artwork is illustrative. Use authenticated specimens and appropriate pharmacopoeial standards for identification. Each entry has further reading or a PubMed search, plus a Kew search.
+https://powo.science.kew.org/
+https://www.ema.europa.eu/en/medicines/herbal
+https://www.nccih.nih.gov/health/aloe-vera
+https://pmc.ncbi.nlm.nih.gov/articles/PMC6273298/
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11672656/
+
+The V22 content and its source records remain in this update. Editing or adding a lab does not grant publication rights for pre-existing materials. Review permissions and educational accuracy before public release.
+
+V24 · Anatomy, physiology and medicine guide
+The 11 isolated anatomical views are original 3D teaching illustrations. Surface landmarks, proportions, vascular branching and orientation are simplified and colours are illustrative. Structures behind the visible surface can have labels. The pancreatic duct is shown externally to make its route visible. The models and lessons cover selected structures and processes only.
+
+OpenStax Anatomy and Physiology 2e · Organ structure, sensory pathways, hormone regulation, circulation, digestion and urinary physiology. Each organ links to a relevant section.
+https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction
+OpenStax Pharmacology for Nurses · Drug classes
+https://openstax.org/books/pharmacology/pages/preface
+NCBI Bookshelf · Comparative pharmacology and monographs
+https://www.ncbi.nlm.nih.gov/books/NBK598522/
+https://www.ncbi.nlm.nih.gov/books/NBK560587/
+https://www.ncbi.nlm.nih.gov/books/NBK368432/
+https://www.ncbi.nlm.nih.gov/books/NBK538217/
+US National Library of Medicine · Product labels, including pancreatic enzymes
+https://dailymed.nlm.nih.gov/dailymed/
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=073201aa-556d-4a70-918e-84e9616fd88d
+
+The browser groups medicine names, formulations and selected natural substances by study purpose. It draws on the existing class library and supplementary examples. An agent can appear under several topics. Some target other tissues in the same pathway. Shared mechanism summaries describe classes and can mention more than one agent. Some entries are historical, restricted or available only in selected regions. A DailyMed search may return several products or no result. Refer to current local product information for clinical questions.
+
+V24 · Medicinal chemistry
+The 18 added comparisons are original notes based on the stored molecular graphs. The selectable comparison atoms use the site's atom order. Conventional ring numbering in the explanations differs from the viewer's local atom index. PubChem record links accompany both compounds. Further reading on selected drug families
+https://www.ncbi.nlm.nih.gov/books/NBK430894/
+https://www.ncbi.nlm.nih.gov/books/NBK47444/
+https://www.ncbi.nlm.nih.gov/books/NBK547920/
+
+V24 · Pharmacognosy
+Sources for further study and quality control are listed below. The atlas is a revision aid. Its microscopy observations and analytical markers are clues for comparison with authenticated references. They do not certify sample identity, purity, safe use or therapeutic efficacy. The art may show the parent plant, fruit or flower alongside the part of interest. Common and trade names can cover more than one species. Use the scientific name, plant part and applicable pharmacopoeial monograph. Do not collect, taste, extract or self-administer material based on an entry.
+
+World Health Organization · Quality control methods for herbal materials
+https://www.who.int/publications/i/item/9789241500739
+Pharmacopoeia Commission for Indian Medicine and Homoeopathy · Ayurvedic Pharmacopoeia of India index
+https://pcimh.gov.in/WriteReadData/RTF1984/1536816324.pdf
+National Medicinal Plants Board · e-Charak knowledge resources
+https://echarak.ayush.gov.in/knowledge_resources
+European Medicines Agency · European Union herbal monographs, including chamomile, willow bark and herbal teas
+https://www.ema.europa.eu/en/human-regulatory-overview/herbal-medicinal-products/european-union-monographs-list-entries
+https://www.ema.europa.eu/en/medicines/herbal/matricariae-flos
+https://www.ema.europa.eu/en/medicines/herbal/salicis-cortex
+https://www.ema.europa.eu/en/medicines/herbal/species-diureticae
+NCCIH · Herbs at a Glance
+https://www.nccih.nih.gov/health/herbsataglance
+Microscopy and chromatographic differentiation of Centella and Bacopa
+https://pmc.ncbi.nlm.nih.gov/articles/PMC12218382/
+LiverTox · Tinospora
+https://www.ncbi.nlm.nih.gov/books/NBK608429/
+Pharmaceutical gums and excipients
+https://pmc.ncbi.nlm.nih.gov/articles/PMC10059891/
+
+Selected recognition tests · colour responses are preliminary analytical clues
+https://pmc.ncbi.nlm.nih.gov/articles/PMC3330865/
+https://downloads.regulations.gov/FDA-2000-N-0114-0002/attachment_2.pdf#page=53
+https://www.fssai.gov.in/upload/uploadfiles/files/RevisedI%20Manual%20on%20Oils%20and%20Fats%20-upload_compressed.pdf#page=41
+
+The update retains V23 study materials and the prior rights notices. Obtain an appropriate editorial review and confirm redistribution rights before publishing.

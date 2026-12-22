@@ -32,7 +32,7 @@ function initStudioHeader(){
   for (const [id,icon,label] of [['libraryBtn','book','Study library'],['compoundNav','molecule','Compounds'],['classNav','groups','Drug classes'],['examNav','clock','Timed CBT'],['savedBtn','saved','Saved']]){
     $(id).innerHTML=ico(icon,17)+'<span>'+label+'</span>';
   }
-  $('libraryBtn').onclick=()=>go('home');
+  $('libraryBtn').onclick=()=>go('library');
   $('compoundNav').onclick=()=>go('compounds');
   $('classNav').onclick=()=>go('classes');
   $('findAll').innerHTML=ico('search',19);
@@ -82,15 +82,10 @@ function subjects(){
  const done=STUDY.filter(x=>state.done.includes(x.id)).length,pc=percent(done,STUDY.length);
  const correct=attempted.length-wrong.length;
  const destination=last?'chapter/'+last.id:'unit/syllabus';
- app.innerHTML=`<main class="container dashboard">
+ app.innerHTML=`<main class="container dashboard">${Learn.nav("home")}
   <section class="hero hero-library">
     <div class="welcome">
-      <div class="eyebrow today">${ico('cal',15)}${day}</div>
-      <h1>Good <em>${part}.</em></h1>
-      <p>${last?'Continue with <strong>'+e(chapterLabel(last.title))+'</strong>.':'Start with the GPAT syllabus or choose a subject below.'}</p>
-      <div class="hero-actions"><button data-go="${destination}">${last?'Resume reading':'Open syllabus'}${ico('arrow')}</button>
-      <button class="secondary" id="quickPractice">${ico('bolt',17)} Quick practice</button></div>
-      <button data-go="compounds" class="openAtlas">${ico("molecule",17)} Browse ${COMPOUNDS.length} compounds</button> <button class="openAtlas classJump" data-go="classes">${ico("groups",17)} Drug classes ${ico("arrow",15)}</button>
+      ${PracticeLab.greeting(part,last)}
     </div>
     ${MoleculeLab.markup()}
   </section>
@@ -100,13 +95,15 @@ function subjects(){
    <button id="seeMistakes" title="${wrong.length?'Review mistakes':'Start a practice round'}"><span class="stat-icon gold">${ico('aim',22)}</span><span><small>Quiz accuracy</small><b>${attempted.length?percent(correct,attempted.length)+'%':'—'} <em>${wrong.length?wrong.length+' to review':attempted.length?'All correct':'No attempts yet'}</em></b></span>${ico('arrow',15)}</button>
    <button data-go="saved" title="Open saved study material"><span class="stat-icon blue">${ico('saved',20)}</span><span><small>Bookmarks</small><b>${state.bookmarks.filter(id=>C[id]&&!TIMED_ONLY.has(id)).length} <em>saved</em></b></span>${ico('arrow',15)}</button>
   </section>
-  <div class="library-head"><h2>Study library</h2>${pillBar('subjectsFilter',[['all','All'],['core','Core subjects'],['extra','Additional'],['tools','Resources']],'Show subjects')}</div>
+  ${Learn.homeCards()}
+  <div class="library-head" id="studyLibrary"><h2>Study library</h2>${pillBar('subjectsFilter',[['all','All'],['core','Core subjects'],['extra','Additional'],['tools','Resources']],'Show subjects')}</div>
   ${subjectRows.map(([id,label,units])=>`<section class="subject-group" data-category="${id}" aria-label="${label}"><h3 class="group-title ${id==='core'?'only-sr':''}">${label}</h3>
     <div class="grid subject-grid">${units.map((u,i)=>subjectCard(U[u],i,id)).join('')}</div></section>`).join('')}
   <section class="subject-group" data-category="tools"><h3 class="group-title">Specialist chapters</h3>
     <div class="specialist-grid">${recommended.map(([id,title])=>`<button data-go="chapter/${id}">${e(title)}${ico('arrow',15)}</button>`).join('')}</div></section>
   <button class="exam-banner" data-go="exams"><div><div class="eyebrow">Timed CBT</div><h2>Examination portal</h2><p>${Object.keys(EXAMS).length} practice sets with a timer, review flags and results</p></div><span>View papers ${ico('arrow')}</span></button>
   ${foot()}</main>`;
+  $('personalise').onclick=PracticeLab.edit;
   $('seeProgress').onclick=progressBoard;
   $('quickPractice').onclick=$('seeAttempts').onclick=()=>practiceSetup(false);
   $('seeMistakes').onclick=()=>practiceSetup(!!wrong.length);
@@ -155,6 +152,7 @@ function practiceSetup(misses){
    $('roundCount').innerHTML=counts.map(n=>`<option>${n}</option>`).join('');
    $('startRound').disabled=!pool.length;$('poolInfo').textContent=fmt(pool.length)+' available';
  }
+ if(!misses&&groups.includes(PracticeLab.focus()))$('roundUnit').value=PracticeLab.focus();
  $('roundUnit').onchange=sync;sync();
  $('startRound').onclick=()=>{
    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
@@ -205,10 +203,10 @@ function practiceRound(items){
 function paperBrowser(){
  const labels=['papers','models','models','niper','niper','gate','other'];
  const opts=[['all','All papers'],['papers','GPAT PYQs'],['models','Models'],['niper','NIPER'],['gate','GATE'],['other','Other']];
- app.innerHTML=`<main class="container test-library">${crumb()}
+ app.innerHTML=`<main class="container test-library">${Learn.nav("exams")}
  <section class="hero hero-tests"><div class="eyebrow">Timed CBT · ${Object.keys(EXAMS).length} sets</div><h1>Examination portal</h1>
  <p>Set a timer, mark questions for review and check your answers after you submit.</p>
- <div class="hero-actions">${exam&&EXAMS[exam.key]?`<button data-go="${exam.finished?'examresult':'exam'}/${exam.key}">${exam.finished?'Last result':'Resume saved examination'} ${ico('arrow')}</button>`:''}<button class="secondary" data-go="home">Study library</button></div></section>
+ <div class="hero-actions">${exam&&EXAMS[exam.key]?`<button data-go="${exam.finished?'examresult':'exam'}/${exam.key}">${exam.finished?'Last result':'Resume saved examination'} ${ico('arrow')}</button>`:''}<button class="secondary" data-go="mock">Custom mock</button><button class="secondary" data-go="history">Test history</button></div></section>
  <div class="paper-filter">${pillBar('paperTypes',opts,'Filter timed sets')}<label>${ico('search',17)}<input id="paperSearch" type="search" aria-label="Find an exam by name or year" placeholder="Find a paper or year"></label></div>
  <div class="paper-info"><strong id="paperTotal" aria-live="polite">${Object.keys(EXAMS).length} sets</strong><details><summary>About these papers</summary><p>The 2013–2024 papers have 125 questions each, including both 2023 shifts. The 2025 compilation has 114 and the 2026 compilation has 124. Each scored answer earns 4 marks if correct or loses 1 if incorrect. Blank and unscored questions carry no penalty.</p></details></div>
  ${examGroups.map((g,i)=>`<section data-papers="${labels[i]}"><div class="sectionhead"><h2>${e(g)}</h2></div><div class="grid">${orderedExamEntries(g).map(([k,x])=>examTile(k,x)).join('')}</div></section>`).join('')}
@@ -280,6 +278,7 @@ function bindWorkspace(view){
  else if(view==='compounds')releaseLab=CompoundDesk.mount();
  else if($('lab'))releaseLab=DailyDrug.home();
  if($('reader'))releaseReader=readerMeter();
+ if(view==='library')requestAnimationFrame(()=>$('studyLibrary')?.scrollIntoView({block:'start'}));
  const target=view==='classes'?'classNav':view==='compounds'?'compoundNav':view==='saved'?'savedBtn':view.startsWith('exam')?'examNav':'libraryBtn';
  for(const k of ['savedBtn','examNav','libraryBtn','compoundNav','classNav']){
    if(target===k)$(k).setAttribute('aria-current','page');
