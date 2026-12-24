@@ -110,10 +110,11 @@ const DailyDrug=(()=>{
   return `<h3>Compare with</h3><div class="dd-rel">${z.n.related.map(([id,label])=>`<button data-peer="${id}"><span><strong>${e(name(id))}</strong><small>${e(label)}</small></span>${ico('arrow',15)}</button>`).join('')}</div>`
  }
  function overview(z){
-  const {n,o,c,fx}=z;
+  const {n,o,c,fx}=z,trip=Explore.journeyFor(z.id);
   return `<div class="dd-headline"><h3>Mechanism of action</h3>${o.kind==='class'?'<small>Shared class mechanism</small>':''}</div>
     <ol class="dd-steps">${o.steps.map((s,i)=>`<li><b>0${i+1}</b>${e(s)}</li>`).join('')}</ol>
     <p>${e(o.text)}</p>
+    ${trip?`<div class="dd-rel"><button data-route="explore/journey/${trip}"><span><strong>Follow ${e(z.title)} in 3D</strong><small>Drug journey · 6 stages and 5 questions</small></span>${ico('arrow',15)}</button></div>`:''}
     <div class="dd-pair"><section><h3>${ico('aim',17)} ${n.classUse?'Typical class uses':'Therapeutic use'}</h3><p>${e(n.use)}</p></section>
     <section><h3>${ico('streak',16)} ${n.effects?'Adverse effects':'Class effects & risks'}</h3><p>${e(fx)}</p></section></div>`;
  }

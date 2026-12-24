@@ -110,8 +110,8 @@ function createStudyTools(){
  const urlQuery=s=>encodeURIComponent(s).replace(/'/g,'%27');
  const status=r=>tag(statuses[r.status],['teal','blue','','','','amber'][r.status]);
  function nav(current){
-  const items=[['home','grid','Dashboard'],['challenge','bolt','Daily challenge'],['analyse','chart','PYQ analyser'],['mock','clock','Custom mock'],['verify','shield','Answer check'],['explore/body','flask','Interactive labs'],['calculators','calc','Calculators']];
-  return `<nav class="st-nav" aria-label="Study tools">${wrap(items,([route,icon,t])=>`<button data-go="${route}" ${(route===current||(route==='explore/body'&&current==='lab'))?'aria-current="page"':''}>${ico(icon,17)}<span>${t}</span>${route==='challenge'&&day()?.done?ico('tick',14):''}</button>`)}</nav>`;
+  const items=[['home','grid','Dashboard'],['challenge','bolt','Daily challenge'],['analyse','chart','PYQ analyser'],['mock','clock','Custom mock'],['verify','shield','Answer check'],['explore/hap','flask','Interactive labs'],['calculators','calc','Calculators']];
+  return `<nav class="st-nav" aria-label="Study tools">${wrap(items,([route,icon,t])=>`<button data-go="${route}" ${(route===current||(route==='explore/hap'&&current==='lab'))?'aria-current="page"':''}>${ico(icon,17)}<span>${t}</span>${route==='challenge'&&day()?.done?ico('tick',14):''}</button>`)}</nav>`;
  }
  function frame(name,title,intro,body,action=''){
   app.innerHTML=`<main class="container tools">${nav(name)}<header class="st-head"><div><h1>${title}</h1><p>${intro}</p></div>${action}</header>${body}${foot()}</main>`

@@ -122,3 +122,379 @@ https://downloads.regulations.gov/FDA-2000-N-0114-0002/attachment_2.pdf#page=53
 https://www.fssai.gov.in/upload/uploadfiles/files/RevisedI%20Manual%20on%20Oils%20and%20Fats%20-upload_compressed.pdf#page=41
 
 The update retains V23 study materials and the prior rights notices. Obtain an appropriate editorial review and confirm redistribution rights before publishing.
+
+GPAT Study Studio V25  |  Anatomy, pharmacology and drug journeys
+
+The additional 3D meshes, teaching paths, interactive graphs and practice questions were built for this edition. The linked readings support the anatomy, pharmacology and pharmacokinetics. The references do not supply or validate the numerical simulation constants. These exercises and explanations are original study material. The quizzes are practice questions and are separate from the GPAT papers and supplied keys.
+
+The anatomy viewer focuses on selected external and internal landmarks. Thickness, branching, proportions, colours and organ separation have been adapted for legibility. The skin section is enlarged. Structures can overlap, so rotate the model or change the comparison layer to inspect a label. The drug trails connect conceptual compartments. The same particle does not literally follow every branch or all stages in sequence. Timing is illustrative, and no distance, amount, tissue concentration or duration can be inferred.
+
+The lab uses dimensionless inputs and a simple saturable response. In the competition exercises, the two constants of 20 and the capacity factor illustrate a shift in the response curve. The renal and glucose exercises instead use a downstream reduction factor. The time course is an illustrative rise and decay. All constants, baseline indices and transformations are educational choices. The pressure and airway examples assume ideal tube flow. The small animated signals illustrate trends and carry no diagnostic interpretation. For details expand Equations and assumptions below an experiment.
+
+This is an educational resource for studying processes. It must not be used to choose a medicine, dose, route, treatment, emergency response or monitoring plan. Clinical use requires current local professional references and individual assessment. US product information is linked as a pharmacology reading source. Formulations may differ between markets.
+
+Background
+OpenStax, Anatomy and Physiology 2e, Rice University
+https://openstax.org/books/anatomy-and-physiology-2e/pages/preface
+IUPHAR Pharmacology Education Project, glossary
+https://pharmacologyeducation.org/glossary/
+NCBI Bookshelf, Pharmacokinetics
+https://www.ncbi.nlm.nih.gov/books/NBK557744/
+NCBI Bookshelf, Histamine
+https://www.ncbi.nlm.nih.gov/books/NBK557790/
+NCBI Bookshelf, therapeutic uses of diuretic agents
+https://www.ncbi.nlm.nih.gov/books/NBK557838/
+NCBI Bookshelf, Nitrates
+https://www.ncbi.nlm.nih.gov/books/NBK545149/
+NCBI Bookshelf, Timolol
+https://www.ncbi.nlm.nih.gov/books/NBK545176/
+NCBI Bookshelf, Famotidine
+https://www.ncbi.nlm.nih.gov/books/NBK548228/
+OpenStax, Blood flow, blood pressure and resistance
+https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance
+
+
+System readings in OpenStax Anatomy and Physiology 2e
+Skeletal
+https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system
+Muscular
+https://openstax.org/books/anatomy-and-physiology-2e/pages/11-1-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems
+Nervous
+https://openstax.org/books/anatomy-and-physiology-2e/pages/13-2-the-central-nervous-system
+Cardiovascular
+https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance
+Respiratory
+https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system
+Digestive
+https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system
+Urinary
+https://openstax.org/books/anatomy-and-physiology-2e/pages/25-3-gross-anatomy-of-the-kidney
+Endocrine
+https://openstax.org/books/anatomy-and-physiology-2e/pages/17-1-an-overview-of-the-endocrine-system
+Lymphatic & immune
+https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems
+Integumentary
+https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin
+Female reproductive
+https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-female-reproductive-system
+Male reproductive
+https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-male-reproductive-system
+
+Drug journeys and pharmacokinetics · DailyMed, PubMed and NCBI Bookshelf
+Paracetamol · Oral tablet
+https://www.ncbi.nlm.nih.gov/books/NBK482369/
+Metoprolol · Oral tablet
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13b7404f-e16b-5d43-e063-6394a90a3fca
+Omeprazole · Oral delayed release
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b43f6b44-9de3-4efb-a467-487aee28f6a0
+Metformin · Oral tablet
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f9e78e0f-6a0a-4db3-bc09-5500748f9c84
+Furosemide · Oral tablet
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12719d48-49b8-422d-a7ae-9e3a29adbb50
+Salbutamol · Inhaled aerosol
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c278b6f-d32b-b750-e053-2995a90ad7e9
+Timolol · Ophthalmic drops
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cebc9a5e-0bdb-4f23-9b2c-cde543b62fb6
+Insulin lispro · Subcutaneous injection
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2be14cbb-197a-4da8-82c8-2443594e7f6f
+Nitroglycerin · Sublingual tablet
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=941ac242-120e-47c1-ac03-50026ff93dd6
+Lidocaine · Intravenous injection
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=313a7e1f-c1a9-4fa5-bb83-7256c271b351
+Morphine · Intravenous injection
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d181906-f3ec-4222-1883-e61577a3122e
+Levothyroxine · Oral tablet
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=55f4c679-86cb-b97f-e063-6294a90ad5ef
+Fluoxetine · Oral capsule
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8b8fe00e-7a2f-486b-9b72-465a494d8939
+Digoxin · Oral tablet
+https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dba3b3f7-3ff2-4996-8653-b0e54a398bf9
+Aspirin · Oral tablet
+https://pubmed.ncbi.nlm.nih.gov/6436696/
+
+Organ experiments · NCBI Bookshelf and PubMed
+Cardiac rate
+https://www.ncbi.nlm.nih.gov/books/NBK538180/
+Vascular pressure
+https://www.ncbi.nlm.nih.gov/books/NBK538180/
+Bronchodilation
+https://www.ncbi.nlm.nih.gov/books/NBK542249/
+Breathing drive
+https://www.ncbi.nlm.nih.gov/books/NBK548244/
+Intestinal contraction
+https://pubmed.ncbi.nlm.nih.gov/9403794/
+Bladder tone
+https://www.ncbi.nlm.nih.gov/books/NBK538163/
+Gastric secretion
+https://www.ncbi.nlm.nih.gov/books/NBK547758/
+Pupil diameter
+https://www.ncbi.nlm.nih.gov/books/NBK470384/
+Muscle transmission
+https://www.ncbi.nlm.nih.gov/books/NBK537168/
+Renal transport
+https://www.ncbi.nlm.nih.gov/books/NBK499921/
+Glucose transport
+https://www.ncbi.nlm.nih.gov/books/NBK6012/
+
+V26 · Human Anatomy and Physiology
+
+Original teaching text, questions, vector diagrams, fictional practice cases and numerical examples for this module. Programme names identify the intended audience. The professional courses and NEET have additional requirements. The 3D reconstructions and diagrams illustrate selected anatomy. They should never be used to infer a patient's anatomy or to guide diagnosis or treatment. Model proportions, relative placements and details can differ from living anatomy. Check course and assessment requirements with your department. Keep the credits with all distributed copies.
+
+Curriculum and reading
+Pharmacy Council of India · BP101T and BP201T, with related practical topics
+https://pci.gov.in/documents/1277/Syllabus_B_Pharm_Y4DhvIW.pdf
+Pharmacy Council of India · B.Pharm 2026 syllabus, selected pathophysiology themes
+https://pci.gov.in/documents/1455/B.Pharm_Syllabus_2026-_NEP2020_compressed.pdf
+Ross & Wilson Anatomy and Physiology in Health and Illness · Elsevier publication listing and topic scope
+https://evolve.elsevier.com/cs/product/9780323834605?role=student
+OpenStax · Anatomy and Physiology 2e, further reading for the ten interactive diagrams and unit reviews
+https://openstax.org/books/anatomy-and-physiology-2e/pages/preface
+https://openstax.org/books/anatomy-and-physiology-2e/pages/3-2-the-cytoplasm-and-cellular-organelles
+https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin
+https://openstax.org/books/anatomy-and-physiology-2e/pages/18-chapter-review
+https://openstax.org/books/anatomy-and-physiology-2e/pages/14-1-sensory-perception
+https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle
+https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons
+https://openstax.org/books/anatomy-and-physiology-2e/pages/23-chapter-review
+https://openstax.org/books/anatomy-and-physiology-2e/pages/25-chapter-review
+https://openstax.org/books/anatomy-and-physiology-2e/pages/17-3-the-pituitary-gland-and-hypothalamus
+https://openstax.org/books/anatomy-and-physiology-2e/pages/3-4-protein-synthesis
+MedlinePlus · health topics
+https://medlineplus.gov/healthtopics.html
+NCI · What Is Cancer?
+https://www.cancer.gov/about-cancer/understanding/what-is-cancer
+American Heart Association · CPR background
+https://cpr.heart.org/en/resources/what-is-cpr
+CDC · About STIs
+https://www.cdc.gov/sti/about/index.html
+Anatomy.app was a design reference for studying interactive anatomy. The new module uses its own interface, prose and teaching diagrams. No illustrations or proprietary 3D assets from that service or from Ross & Wilson are included.
+
+Atlas data and adaptations
+Derived from open-anatomy-3d 0.1.0 and its structure catalogue by MervinR07. The model and catalogue adaptations are available under Creative Commons Attribution 4.0 International.
+https://github.com/MervinR07/open-anatomy-3d
+https://creativecommons.org/licenses/by/4.0/
+Internal structures were selected, regrouped, repackaged, relabelled, recoloured and fitted. Exterior skin surfaces were omitted. The thyroid, parathyroids and spinal cord are schematic. Joint markers show approximate centres. Some labels address whole groups. Extra cardiac cavities and valve surfaces, deep brain structures and parts of the left eye come from BodyParts3D. These were merged, simplified, rescaled and positioned within the atlas. The coloured cardiac spaces represent the volumes inside the chambers. Blood-vessel colours are a study convention.
+
+BodyParts3D © The Database Center for Life Science, licensed under CC BY 4.0
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+https://dbarchive.biosciencedbc.jp/update_histories/180
+https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip
+https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip
+
+Lung lobe surfaces · Kristen Browne and Heidi Schlehlein, 2023. HuBMAP Human Reference Atlas, CC BY 4.0. Derived from the National Library of Medicine Visible Human Project. Lung segments were simplified, assembled by lobe and fitted to the two thoraces. The existing airway tree and the lung meshes are from different reconstructions.
+3D Reference Organ for Lung, Male v1.3
+https://doi.org/10.48539/HBM737.FFBT.876
+3D Reference Organ for Lung, Female v1.3
+https://doi.org/10.48539/HBM794.PKQV.978
+https://creativecommons.org/licenses/by/4.0/
+
+The following provenance and licence notices cover the upstream anatomy package and decoder. Paths in the upstream notices refer to their source repositories. The upstream descriptions include the complete source models. V26 uses a subset of these assets. The decoder is from meshoptimizer 0.24.0.
+https://github.com/zeux/meshoptimizer
+
+
+# Attribution
+
+The models are adapted works. Anyone who displays or redistributes them must
+keep these credits.
+
+## Credit line
+
+> Anatomy: BodyParts3D © The Database Center for Life Science (CC BY 4.0);
+> female organs: Human Reference Atlas 3D Reference Organs, HuBMAP (CC BY 4.0);
+> female body: MakeHuman (CC0). Modified by open-anatomy-3d
+> (https://github.com/MervinR07/open-anatomy-3d), CC BY 4.0.
+
+The `open-anatomy-3d` package exports this as `ATTRIBUTION`.
+
+## Sources
+
+### BodyParts3D 4.0 — both models
+
+© The Database Center for Life Science (DBCLS), licensed under
+**Creative Commons Attribution 4.0 International (CC BY 4.0)**.
+Source: https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/
+(`isa_BP3D_4.0_obj_99`, `partof_BP3D_4.0_obj_99`, `*_element_parts.txt`).
+
+The dataset README (2025-02-27) states CC BY 4.0. The headers inside the 2013
+OBJ files still carry the older "CC BY-SA 2.1 Japan" notice; the current
+published terms are the ones applied here.
+
+### Human Reference Atlas — 3D Reference Organ Set, united female v1.10 — female model
+
+HuBMAP / Cyberinfrastructure for Network Science Center, Indiana University,
+licensed under **CC BY 4.0**.
+Source: https://cdn.humanatlas.io/digital-objects/ref-organ/united-female/v1.10/
+Used for the female-specific organs: breast (mammary glandular) tissue,
+uterus, ovaries, fallopian tubes and vagina.
+
+### MakeHuman — female model
+
+hm08 base mesh, female targets and default rig/weights, **CC0 1.0**
+(https://github.com/makehumancommunity/makehuman). Used for the female skin
+surface. No attribution is required; credited for transparency.
+
+## What was changed
+
+Generated by [`pipeline/`](pipeline):
+
+- **Male model:** about 2,200 BodyParts3D meshes classified into 128 named
+  structures by FMA part-of membership and English name; cavities, hair and
+  a few tiny ligaments dropped. Each structure's meshes were merged and
+  decimated with meshoptimizer (about 6.4M → 1.0M triangles), converted from
+  millimetres/Z-up to metres/Y-up, then quantized and compressed with
+  `EXT_meshopt_compression`.
+- **Joint hotspots** (shoulder, elbow, wrist, hip, knee, ankle) are not
+  meshes; their centres are computed from the adjoining bone ends and stored
+  in the catalog.
+- **Female model:** an average young adult MakeHuman female body, posed into
+  the same relaxed anatomical pose as the male model and subdivided; the
+  BodyParts3D anatomy fitted into it with a thin-plate-spline warp driven by
+  about 600 matched landmarks; male-only structures dropped and the HRA female
+  organs added (extracted, decimated and compressed).
+
+# Model licence — CC BY 4.0
+
+The 3D models (`packages/open-anatomy-3d/models/anatomy-male.glb`,
+`packages/open-anatomy-3d/models/anatomy-female.glb`) and the structure
+catalog (`packages/open-anatomy-3d/catalog.json`) are licensed under the
+**Creative Commons Attribution 4.0 International** licence.
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to share and adapt them for any purpose, including commercially,
+as long as you **give appropriate credit, link to the licence, and indicate if
+changes were made**. The credit must cover the upstream sources too — use the
+text in [ATTRIBUTION.md](ATTRIBUTION.md), or the `ATTRIBUTION` string exported
+by the `open-anatomy-3d` package.
+
+No warranties are given. The models are for education and visualisation and
+are not suitable for diagnosis or any clinical decision.
+
+MIT License
+
+Copyright (c) 2026 MervinR07
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+This licence covers the source code only. The 3D models in
+packages/open-anatomy-3d/models/ and the structure catalog are licensed under
+CC BY 4.0 — see LICENSE-MODELS.md and ATTRIBUTION.md.
+
+MIT License
+
+Copyright (c) 2016-2025 Arseny Kapoulkine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+V27 · Regional anatomy and atlas interface
+
+Anatomy.app's public viewer provided a reference for interaction and layout. This viewer, its study notes and its rendering controls were developed independently. Anatomy.app artwork, model files, text and software are not distributed here. The two underlying anatomical collections have different licences. Preserve these credits and the in-app credits accessible through the book button.
+
+Regional model files and associated model thumbnails
+Écorché (https://github.com/Charleeh/ecorche), CC BY-SA 4.0. Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0.
+Licence for the adapted regional model and its thumbnails
+https://creativecommons.org/licenses/by-sa/4.0/
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+The upstream mesh and metadata files used were model/ecorche.meshopt.glb and model/ecorche.structures.json. This edition repackages mesh buffers for offline use, groups structures into study views, adjusts surface colours and lighting, and renders thumbnails. Twenty-two higher-detail skull bones from BodyParts3D 4.0 were registered to the regional model and given new baked ambient shading. The regional adaptation and its model derivatives are shared under the same CC BY-SA 4.0 terms. These assets are distinct from the site software, course and other study material.
+
+Organ atlas and associated model thumbnails
+The V26 reference anatomy collection and its additional vertex shading and model renders remain under CC BY 4.0, as described in the V26 notices. The software renderer and WebGL renderer use different lighting approximations. Colour, surface texture, transparency and section clipping are teaching aids. These are selected adult reference structures, with omissions and simplifications. Geometric cuts reveal open surfaces. They cannot reproduce anatomy in a diagnostic cross-section or scan. Use under educational supervision.
+
+Basis for the new original short notes and suggested reading
+OpenStax Anatomy and Physiology 2e · chapters 7–11, 13–14, 19, 22 and 23
+https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull
+https://openstax.org/books/anatomy-and-physiology-2e/pages/7-3-the-vertebral-column
+https://openstax.org/books/anatomy-and-physiology-2e/pages/7-4-the-thoracic-cage
+https://openstax.org/books/anatomy-and-physiology-2e/pages/8-2-bones-of-the-upper-limb
+https://openstax.org/books/anatomy-and-physiology-2e/pages/8-4-bones-of-the-lower-limb
+https://openstax.org/books/anatomy-and-physiology-2e/pages/9-6-anatomy-of-selected-synovial-joints
+https://openstax.org/books/anatomy-and-physiology-2e/pages/11-3-axial-muscles-of-the-head-neck-and-back
+https://openstax.org/books/anatomy-and-physiology-2e/pages/11-4-axial-muscles-of-the-abdominal-wall-and-thorax
+https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs
+https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs
+Additional anatomy background
+https://teachmeanatomy.info/
+https://www.kenhub.com/en/library/anatomy
+https://www.ncbi.nlm.nih.gov/books/
+The notices below reproduce the upstream attribution document. References to relative licence files relate to the upstream repository. For the model licence see the full text link above.
+
+
+# Attribution
+
+Écorché is a derivative work of two anatomical datasets. This file gives their credits, their licence notices and the changes made to them, as their licences require.
+
+## Sources
+
+### BodyParts3D
+
+- **Credit:** BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution 4.0 International.
+- **Site:** https://dbarchive.biosciencedbc.jp/en/bodyparts3d/
+- **Licence page:** https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+- **Files used:** `isa_BP3D_4.0_obj_99.zip` (version 4.0, "is-a" tree, OBJ, full resolution), sha256 `40665852c49f218326590e204db91064a1ecfc3c6f8cbd7bbbcaac62c7cd409e`.
+- **Licence history:** the OBJ files in this archive still carry the notice "Creative Commons Attribution-Share Alike 2.1 Japan" in their headers. The Database Center for Life Science now publishes BodyParts3D under CC BY 4.0. Releasing this derivative under CC BY-SA 4.0 meets the conditions of both licences: CC BY-SA 2.1 Japan allows adaptations under a later version with the same licence elements.
+
+### Z-Anatomy
+
+- **Credit:** Z-Anatomy, the libre 3D atlas of anatomy, by Gauthier Kervyn, licensed under CC BY-SA 4.0. Z-Anatomy is itself built on BodyParts3D.
+- **Site:** https://www.z-anatomy.com/
+- **Source:** https://github.com/Z-Anatomy/The-blend
+- **Structures used:** latissimus dorsi, rectus abdominis, internal oblique, transversus abdominis, quadratus lumborum, multifidus (cervicis, thoracis, lumborum), rotatores, posterior layer of the thoracolumbar fascia. From the head: temporalis, masseter (superficial and deep parts), medial and lateral pterygoids, frontalis, orbicularis oculi (orbital and palpebral parts), orbicularis oris, zygomaticus major and minor, levator labii superioris, depressor labii inferioris, depressor anguli oris, risorius, mentalis, procerus, nasalis, corrugator supercilii. Left and right of each.
+
+### BodyExplorer
+
+The Z-Anatomy meshes were taken from the glTF export published by the BodyExplorer project (Johan Bellander, https://github.com/JohanBellander/BodyExplorer, commit `7d04bf3c4de2bd9cb234dd51d7e6857c099afafd`): `public/anatomy.glb` and `public/mesh_mapping.json`. BodyExplorer's code is MIT-licensed. The mesh data in it keeps the Z-Anatomy and BodyParts3D licences above. No BodyExplorer code is included here.
+
+## Changes made to the source data
+
+The model in `model/` differs from the sources in these ways. [`tools/`](tools/README.md) reproduces them all from the original files.
+
+1. **Selection.** About 575 BodyParts3D meshes are kept: bones, cartilages, teeth, sclera and cornea, and skeletal muscles. Vessels, nerves, organs, ligaments and skin are dropped. The Z-Anatomy structures listed above are added.
+2. **Coordinates.** The data is converted from millimetres in the BodyParts3D frame to metres, Y up, the figure facing +Z, soles on y = 0.
+3. **Simplification.** Triangle counts are reduced with meshoptimizer, under a geometric error budget per structure. Duplicate vertices are welded.
+4. **Layering.** Where Z-Anatomy and BodyParts3D overlap, the Z-Anatomy surface is displaced so that it lies on the correct side of its neighbour: trapezius over latissimus dorsi, latissimus dorsi over erector spinae and serratus posterior inferior, the external oblique's sheath over rectus abdominis, and deep muscles under what covers them. Overlaps of up to 4 mm inside BodyParts3D are also resolved. Displacements are smoothed over each surface.
+5. **Symmetry.** The muscles are clipped at the midline. The right side is replaced by the mirror image of the left.
+6. **Remeshing.** The external oblique and serratus anterior, made of overlapping fibre bundles, are replaced by a single surface rebuilt from a distance field, within about 1 mm of the original.
+7. **Orientation.** Z-Anatomy meshes, wound inside out in the source, are rewound to face outward.
+8. **Attributes.** Vertex normals are recomputed. Vertex colours encode a tissue tint (bone, cartilage, muscle, tendon) and baked ambient occlusion. Positions are quantized to 0.1 mm and normals to 8 bits.
+9. **Names and metadata.** Each structure keeps its English name and, for BodyParts3D, its FMA concept ID. Its layer, side and source dataset are added. When one structure has two meshes, the second gets a "(2)" suffix.
+
+## Licence of this work
+
+- Model files (`model/ecorche.glb`, `model/ecorche.meshopt.glb`, `model/ecorche.structures.json`, `docs/preview.jpg`): **CC BY-SA 4.0**, full text in [LICENSES/CC-BY-SA-4.0.txt](LICENSES/CC-BY-SA-4.0.txt).
+- Code (`index.html`, `tools/`): **MIT**, full text in [LICENSES/MIT.txt](LICENSES/MIT.txt).
+
+There is no warranty for either. This is not a medical device and must not be used for diagnosis or treatment.

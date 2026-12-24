@@ -109,7 +109,7 @@ const PracticeLab=(()=>{
   app.innerHTML=`<main class="container tools rx-lab">${Explore.nav('lab')}
    <header class="st-head"><div><h1>Pharmacology lab</h1><p>Change a parameter, compare the curves and test your prediction.</p></div>
    ${action('calculators','Pharmacy calculators')}</header>
-   <nav class="rx-modes" aria-label="Lab experiments">${list(expts,(t,i)=>`<button data-go="lab/${t.id}" aria-pressed="${t===m}"><span>0${i+1}</span>${t.short} ${prefs.passed.includes(t.id)?ico('tick',14):''}</button>`)}</nav>
+   <div class="v-strip"><nav class="x-toggle v25-sub"><button data-go="explore/physlab">Organ experiments</button><button aria-pressed="true">Curve experiments</button></nav><button class="st-btn soft" data-go="explore/journey">Drug journey ↗</button></div><nav class="rx-modes" aria-label="Lab experiments">${list(expts,(t,i)=>`<button data-go="lab/${t.id}" aria-pressed="${t===m}"><span>0${i+1}</span>${t.short} ${prefs.passed.includes(t.id)?ico('tick',14):''}</button>`)}</nav>
    <div class="rx-work">
    <section class="st-panel rx-figure">
     <div class="st-title"><h2>${m.title}</h2><div class="rx-legend"><b>Live</b><span id="rxLegend">Reference</span></div></div>
