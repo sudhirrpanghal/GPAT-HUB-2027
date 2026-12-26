@@ -7,7 +7,7 @@ const PracticeLab=(()=>{
  const list=(a,fn)=>a.map(fn).join('');
  const num=n=>n===0?'0':Math.abs(n)>=1e7||Math.abs(n)<.0001?n.toExponential(4):String(+n.toPrecision(6));
  const nice=n=>n===0?'0':Math.abs(n)<.01?num(n):String(+n.toFixed(2));
- const action=(go,t)=>`<button class="st-btn" data-go="${e(go)}">${t} ${ico('arrow',15)}</button>`;
+ const action=(go,t)=>`<button class="st-btn" data-go="${e(go)}">${t}${paidTag(go)} ${ico('arrow',15)}</button>`;
  const refs={
   model:['Hill and Emax models · Pharmacodynamic modeling','https://pmc.ncbi.nlm.nih.gov/articles/PMC3684160/'],
   shift:['Receptor occupancy and competitive antagonism · section 7','https://pmc.ncbi.nlm.nih.gov/articles/PMC4036078/'],
@@ -23,7 +23,7 @@ const PracticeLab=(()=>{
  function greeting(part,last){
   const distance=Date.parse(prefs.date+'T00:00:00Z')/86400000-dayNumber();
   const target=Number.isFinite(distance)&&distance>=0?(distance?distance+' day'+(distance===1?'':'s')+' to your exam':'Exam day'):'';
-  const u=U[prefs.unit],chapter=last&&(!u||last.unit===u.id)?last:null;
+  const u=U[prefs.unit],chapter=last&&(!u||last.unit===u.id)&&!lockedView('chapter',last.id)?last:null;
   const jump=chapter?'chapter/'+chapter.id:u?'unit/'+u.id:'unit/syllabus';
   const note=chapter?'Continue with <strong>'+e(chapterLabel(chapter.title))+'</strong>.':u?'Your focus is <strong>'+e(u.title)+'</strong>.':'Pick a subject or start with the GPAT syllabus.';
   return `<div class="rx-top"><div class="eyebrow today"></div><button id="personalise">${ico('edit22',13)} Personalise</button></div>
@@ -48,7 +48,7 @@ const PracticeLab=(()=>{
  }
  function home({n,complete,score,streak,active,wrong,focus,recent,accuracy}){
   const last=expts.find(t=>t.id===prefs.lastLab),c=tools.find(t=>t.id===prefs.recent[0]);
-  const block=(icon,name,href,sub,art)=>`<button class="rx-short rx-${icon}" data-go="${href}"><span class="rx-copy"><b>${name}</b><small>${sub}</small></span>${art}<span class="rx-go">${ico('arrow',17)}</span></button>`;
+  const block=(icon,name,href,sub,art)=>`<button class="rx-short rx-${icon}" data-go="${href}"><span class="rx-copy"><b>${name}${paidTag(href)}</b><small>${sub}</small></span>${art}<span class="rx-go">${ico('arrow',17)}</span></button>`;
   const curve=`<svg viewBox="0 0 84 60" aria-hidden="true" class="rx-illustration"><path d="M4 2v53h78M4 38h78M4 21h78M23 2v53M43 2v53M63 2v53" stroke="currentColor" opacity=".17" fill="none"/><path d="M5 52C46 52 42 11 80 11" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3" opacity=".55" fill="none"/><path d="M5 50C43 50 18 6 80 6" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="33" cy="26" r="4" stroke="currentColor" stroke-width="2" fill="var(--surface)"/></svg>`;
   const calc=`<svg class="rx-illustration" viewBox="0 0 84 60" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><g transform="translate(19 4) rotate(8 21 25)"><rect width="43" height="52" rx="7" fill="currentColor" fill-opacity=".08"/><rect x="6" y="6" width="31" height="12" rx="2" fill="var(--surface)"/><path d="M20 12h2m5 0h4M9 26h4m6 0h4m6 0h4M9 34h4m6 0h4m6 0h4M9 42h4m6 0h4m6 0h4"/></g></svg>`;
   return `<section class="rx-launch" aria-label="Study shortcuts">
@@ -58,7 +58,7 @@ const PracticeLab=(()=>{
    </section>
    ${Explore.home()}<div class="rx-summary">
     ${active?`<button data-go="exam/${exam.key}">${ico('clock',16)} ${Date.now()>=exam.deadline?'View result':'Resume'} · ${e(EXAMS[exam.key].title)} ${ico('arrow',14)}</button>`:recent?`<button data-go="history/${recent.when}">${ico('clock',16)} Last score · ${4*recent.right-recent.wrong}/${4*recent.total}</button>`:''}
-    ${wrong?`<button data-go="mock/missed">${ico('aim',16)} Retry ${wrong} missed · Focus on ${e(focus)}</button>`:''}
+    ${wrong?`<button data-go="mock/missed">${ico('aim',16)} Retry ${wrong} missed · Focus on ${e(focus)}${paidTag('mock/missed')}</button>`:''}
     <button data-go="history">${ico('chart',16)} ${accuracy!=='—'?accuracy+' accuracy · ':''}Performance history ${ico('arrow',14)}</button>
    </div>`
  }
@@ -197,10 +197,11 @@ const PracticeLab=(()=>{
    prefs.saved.unshift(r);saveLocal();notebook();notify('Trial saved on this browser.');
   };
   function pass(){if(prefs.passed.includes(m.id))$('rxPass').textContent='✓ Completed'}
-  app.querySelectorAll('[data-try]').forEach(b=>b.onclick=()=>{
-   const ok=+b.dataset.try===m.quiz[2];
+  app.querySelectorAll('[data-try]').forEach(b=>b.onclick=async()=>{
+   if(!await checkChoice(m,+b.dataset.try)||!b.isConnected)return;
+   const ok=+b.dataset.try===m.answer;
    app.querySelectorAll('[data-try]').forEach(a=>a.removeAttribute('data-outcome'));
-   b.dataset.outcome=ok?'right':'wrong';$('rxMsg').textContent=ok?'Correct. '+m.quiz[3]:'Try again. Use the controls to check your prediction.';
+   b.dataset.outcome=ok?'right':'wrong';$('rxMsg').textContent=ok?'Correct. '+m.explanation:'Try again. Use the controls to check your prediction.';
    if(ok&&!prefs.passed.includes(m.id)){prefs.passed.push(m.id);saveLocal();pass();app.querySelector('.rx-modes [aria-pressed=true]').insertAdjacentHTML('beforeend',ico('tick',14))}
   });
   sync();notebook();pass();

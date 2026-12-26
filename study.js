@@ -13,23 +13,26 @@ function createStudyTools(){
  const wrap=(a,t)=>a.map(t).join('');
  const statuses=['NTA ID match','Reviewed correction','Linked key','Supplied key','Archive key','Unscored'];
  const records=[],pool=[],byId=new Map(),lookup=new WeakMap();
- for(const [k,codes] of Object.entries(papers)){
-  const x=EXAMS[k],year=+x.title.match(/20\d\d/)[0];
-  x.questions.forEach((q,i)=>{
-   const id=ID(k,i),t=codes[i],[s,topic]=topics[t],sub=subs[s][0];
-   if(fix[id]){
-    const [a,printed,explanation,learnLink]=fix[id];
-    Object.assign(q,{printed,corrected:true,explanation,learnLink,answer:'ABCDE'.indexOf(a)});
-   }
-   const oid=(k==='pyq2021'||k==='pyq2022')?nta[q.refLabel.split(' ').pop()]:'';
+ const paperYear=x=>+x.title.match(/20\d\d/)[0];
+ function enter(k,i,q,t){
+   const x=EXAMS[k],year=paperYear(x);
+   const id=ID(k,i),[s,topic]=topics[t],sub=subs[s][0];
+   const oid=q.ntaMatch;
    const status=!gradeable(q)?5:q.corrected?1:oid?0:x.links?.[q.refNo]?.[1]?2:q.pyq?3:4;
    const r={id,k,i,q,x,year,t,s,sub,topic,oid,status};
    r.stem=tidy(q.text);
    r.search=norm([label(r),q.refLabel,q.n,topic,sub,q.text,...q.options,...(q.table||[]).flat(),q.explanation].join(' '));
    r.signature=JSON.stringify([tidy(q.text).toLowerCase(),q.table||'',q.visual??'',q.options.map(a=>tidy(a).toLowerCase()).sort()]);
-   byId.set(id,r);lookup.set(q,r);records.push(r);if(status!==5)pool.push(r);
-  });
+   byId.set(id,r);lookup.set(q,r);return r
  }
+ for(const [k,codes] of Object.entries(papers))EXAMS[k].questions.forEach((q,i)=>{
+  const r=enter(k,i,q,codes[i]);records.push(r);if(r.status!==5)pool.push(r)
+ });
+ const extras=FREE_QUESTIONS.map(({k,i,q,t,daily})=>({r:enter(k,i,q,t),daily}));
+ const dailyPool=PAID?pool.filter(r=>r.q.hasNote&&!r.q.corrected):extras.filter(x=>x.daily).map(x=>x.r);
+ // The free analyser counts subjects across every paper without receiving the locked questions.
+ const analysed=PAID?records:Object.entries(PAPER_SUBJECTS).flatMap(([k,codes])=>codes.map(c=>({k,s:c>>1,year:paperYear(EXAMS[k]),q:{scored:!!(c&1)}})));
+ const analysedPapers=[...new Set(analysed.map(r=>r.k))];
  const key='gpat-personal-v21';
  let mem={days:{},runs:[],flags:{}};
  try{mem={...mem,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
@@ -43,7 +46,7 @@ function createStudyTools(){
   if(!a&&!create)return;
   if(a?.ids?.length===10)return a;
   const order=shuffle(subs.map((_,i)=>i),d*193+67);
-  const source=shuffle(pool.filter(r=>r.q.explanation&&!r.q.corrected),d*57+98117);
+  const source=shuffle(dailyPool,d*57+98117);
   const ids=a?.ids?.slice(0,5)||[];
   const used=new Set(ids.map(id=>byId.get(id)?.signature));
   const picks=order.concat(shuffle(order,d*457+57).slice(0,2));
@@ -102,7 +105,7 @@ function createStudyTools(){
   return a
  }
  const arrow=()=>ico('arrow',16);
- const btn=(route,label,cls='')=>`<button class="st-btn ${cls}" data-go="${e(route)}">${label}</button>`;
+ const btn=(route,label,cls='')=>`<button class="st-btn ${cls}" data-go="${e(route)}">${label}${paidTag(route)}</button>`;
  const tag=(text,tone='')=>`<span class="st-tag ${tone}">${e(text)}</span>`;
  const dot=s=>`<i class="st-dot" style="--dot:${subs[s][1]}"></i>`;
  const accent=(n,d)=>d?(100*n/d).toFixed(1).replace(/\.0$/,'')+'%':'—';
@@ -110,8 +113,8 @@ function createStudyTools(){
  const urlQuery=s=>encodeURIComponent(s).replace(/'/g,'%27');
  const status=r=>tag(statuses[r.status],['teal','blue','','','','amber'][r.status]);
  function nav(current){
-  const items=[['home','grid','Dashboard'],['challenge','bolt','Daily challenge'],['analyse','chart','PYQ analyser'],['mock','clock','Custom mock'],['verify','shield','Answer check'],['explore/hap','flask','Interactive labs'],['calculators','calc','Calculators']];
-  return `<nav class="st-nav" aria-label="Study tools">${wrap(items,([route,icon,t])=>`<button data-go="${route}" ${(route===current||(route==='explore/hap'&&current==='lab'))?'aria-current="page"':''}>${ico(icon,17)}<span>${t}</span>${route==='challenge'&&day()?.done?ico('tick',14):''}</button>`)}</nav>`;
+  const items=[['home','grid','Dashboard'],['challenge','bolt','Daily challenge'],['analyse','chart','PYQ analyser'],['mock','clock','Custom mock'],['verify','shield','Answer check'],[PAID?'explore/hap':'explore/receptors','flask','Interactive labs'],['calculators','calc','Calculators']];
+  return `<nav class="st-nav" aria-label="Study tools">${wrap(items,([route,icon,t])=>`<button data-go="${route}" ${(route===current||(route==='explore/hap'&&current==='lab'))?'aria-current="page"':''}>${ico(icon,17)}<span>${t}${paidTag(route)}</span>${route==='challenge'&&day()?.done?ico('tick',14):''}</button>`)}</nav>`;
  }
  function frame(name,title,intro,body,action=''){
   app.innerHTML=`<main class="container tools">${nav(name)}<header class="st-head"><div><h1>${title}</h1><p>${intro}</p></div>${action}</header>${body}${foot()}</main>`
@@ -166,7 +169,7 @@ function createStudyTools(){
 
  const notice='Study keys can contain errors. Check the source and original option order before relying on an answer.';
  function evidence(r){
-  const {q,x,oid}=r;
+  const {q,x}=r,oid=q.oid;
   const [title,url]=x.links?.[q.refNo]||[x.source||'Study archive',''];
   const link=(s,u)=>/^https?:\/\//.test(u||'')?`<a href="${e(u)}" target="_blank" rel="noopener noreferrer">${e(s)} ↗</a>`:e(s);
   const where=[q.refLabel,q.sourcePage?'page '+q.sourcePage:''].filter(Boolean).join(' · ');
@@ -195,18 +198,18 @@ function createStudyTools(){
  function inspect(id,picked,show=false){
   const r=rec(id);if(!r)return;
   const {q}=r;
+  show=show&&q.checked;
   pop(label(r),'');
   const box=$('boxBody');
   function paint(){
    const flagged=Object.hasOwn(mem.flags,id);
    box.innerHTML=`<article class="st-check">${r.topic?`<p class="st-trail">${dot(r.s)}${e(r.sub)} / ${e(r.topic)}</p>`:''}
     ${qbody(q,picked,show)}
-    ${!show?'<button class="st-btn soft" id="revealKey">Reveal study key</button>':evidence(r)}
+    ${!show?'':evidence(r)}
     <div class="st-actions">${show?'<button class="st-btn" id="tryKey">Try again</button>':''}${r.topic?`<button class="st-btn" id="flagKey">${ico('saved',15)} ${flagged?'Remove flag':'Flag for review'}</button>`:''}</div>
     ${flagged?`<label class="st-field">Private review note<textarea id="flagNote" maxlength="800" rows="3" placeholder="Record a doubt, correction or reference…">${e(mem.flags[id])}</textarea></label><small>Saved on this browser. Your note does not change the key.</small>`:''}
     </article>`;
-   box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{picked=+b.dataset.pick;show=true;paint();box.querySelector('.st-feed').scrollIntoView({block:'nearest'})});
-   if($('revealKey'))$('revealKey').onclick=()=>{show=true;paint();box.querySelector('.st-feed').scrollIntoView({block:'nearest'})};
+   box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=async()=>{if(!await checkChoice(q,+b.dataset.pick))return;picked=+b.dataset.pick;show=true;paint();box.querySelector('.st-feed').scrollIntoView({block:'nearest'})});
    if($('tryKey'))$('tryKey').onclick=()=>{show=false;picked=undefined;paint();$('reviewBox').scrollTop=0};
    if($('flagKey'))$('flagKey').onclick=()=>{
     if(flagged){if(mem.flags[id]&&!confirm('Remove the flag and your review note?'))return;delete mem.flags[id]}
@@ -273,8 +276,9 @@ function createStudyTools(){
     ${qbody(r.q,a.answers[a.i],done)}
     ${done?`<div class="st-actions"><button class="st-btn solid" id="dailyNext">${a.i===9?'See results':'Next question'} ${arrow()}</button><button class="st-btn" data-inspect="${r.id}" data-picked="${a.answers[a.i]}">Check source</button></div>`:''}
    </section>${side}</div>`,tag(score+' correct','teal'));
-  app.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+  app.querySelectorAll('[data-pick]').forEach(b=>b.onclick=async()=>{
    if(!fresh()||a.answers.length!==a.i)return;
+   if(!await checkChoice(r.q,+b.dataset.pick)||a.answers.length!==a.i)return;
    a.answers.push(+b.dataset.pick);a.at=Date.now();if(a.answers.length===10)a.done=true;
    persist();
    challenge(true);
@@ -287,7 +291,7 @@ function createStudyTools(){
  const years=Array.from({length:17},(_,i)=>2026-i);
  function scopeFields(first=2010,last=2026){
   return `<label class="st-field">From<select id="stFrom">${wrap(years,y=>option(y,y,y===first))}</select></label><label class="st-field">Through<select id="stTo">${wrap(years,y=>option(y,y,y===last))}</select></label>
-    <label class="st-field">Paper<select id="stPaper">${option('','All in range')+wrap(Object.keys(papers),k=>option(k,EXAMS[k].title))}</select></label>`
+    <label class="st-field">Paper<select id="stPaper">${option('','All in range')+wrap(analysedPapers,k=>option(k,EXAMS[k].title))}</select></label>`
  }
  function scope(){
   const lo=+$('stFrom').value,hi=+$('stTo').value;
@@ -311,12 +315,13 @@ function createStudyTools(){
    <section class="st-panel st-fields st-filters">${scopeFields()}<label class="st-field">Count<select id="stGrade">${option('all','All questions')+option('graded','Scored only')}</select></label><button id="stReset" class="st-btn">Reset</button></section>
    <div class="st-columns st-analytics">
     <section class="st-panel"><div class="st-title"><h2>Subject weightage</h2><small id="stTotal"></small></div><div id="stStack"></div><div id="stShare"></div></section>
-    <section class="st-panel"><div class="st-title"><h2>Topics</h2><button id="stClear" class="st-btn plain">All subjects</button></div><label class="st-field"><span class="only-sr">Find a topic</span><input type="search" placeholder="Filter topics" id="stTopicFilter"></label><div id="stTopics"></div><button id="stMore" class="st-btn plain"></button></section>
+    ${PAID?'':'<section class="st-panel"><div class="st-title"><h2>Topics</h2><span class="st-tag gold">Paid</span></div><p>Full access shows how often each topic appears in every paper and builds custom mocks by topic.</p></section>'}
+    <section class="st-panel" ${PAID?'':'hidden'}><div class="st-title"><h2>Topics</h2><button id="stClear" class="st-btn plain">All subjects</button></div><label class="st-field"><span class="only-sr">Find a topic</span><input type="search" placeholder="Filter topics" id="stTopicFilter"></label><div id="stTopics"></div><button id="stMore" class="st-btn plain"></button></section>
    </div>
    <section class="st-panel st-trends"><div class="st-title"><h2 id="stTrendTitle"></h2><small>Share of each paper</small></div><div id="stTrend"></div><p id="stReadout" aria-live="polite"></p></section>
 `,btn('mock','Build a mock '+arrow(),'solid'));
   function draw(){
-   const f=scope(),base=($('stGrade').value==='graded'?pool:records).filter(r=>allowed(r,f));
+   const f=scope(),base=analysed.filter(r=>($('stGrade').value!=='graded'||gradeable(r.q))&&allowed(r,f));
    const subjects=subs.map(([name,color],s)=>({s,name,color,n:count(base,r=>r.s===s)})).sort((a,b)=>b.n-a.n);
    const rows=base.filter(r=>sub===-1||r.s===sub);
    const results=rows.filter(r=>!topic||r.t===topic);
@@ -413,11 +418,11 @@ function createStudyTools(){
   $('mMix').onchange=$('mCount').oninput=()=>preview();
   app.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>{$('mCount').value=b.dataset.count;$('mTime').value=Math.ceil(+b.dataset.count*1.4);preview()});
   $('mShuffle').onclick=()=>{seed=Date.now();preview();notify('Questions reshuffled')};
-  $('mStart').onclick=()=>{
+  $('mStart').onclick=async()=>{
    preview();if(!draw.length)return;
    if(exam&&!exam.finished&&!confirm('Starting this mock replaces your unfinished test. Continue?'))return;
    const duration=+$('mTime').value,set=draw.map(r=>r.id);if(!install(set,duration))return;
-   exam={key:'custom',set,paperVersion:12,name:exam?.name||'Pharmacy aspirant',answers:{},marked:{},visited:{0:true},index:0,deadline:Date.now()+duration*60000,duration,finished:false};
+   const run=await beginPaper('custom');if(!run)return;exam={run,key:'custom',set,paperVersion:12,name:exam?.name||'Pharmacy aspirant',answers:{},marked:{},visited:{0:true},index:0,deadline:Date.now()+duration*60000,duration,finished:false};
    esave();go('exam/custom')
   };preview(true)
  }
@@ -440,9 +445,9 @@ function createStudyTools(){
    const z=DRUG_NOTES[m.cid],o=PHARMA.compoundMoA[m.cid];
    add(2,z?.name||m.name,m.label+' · '+o.text,(z?'drug/':'compounds/')+m.cid,[m.name,m.cid,m.formula,m.alias,m.tags?.flat(),z?.use,z?.sar,z?.effects,PHARMA.items[o.classId]?.title].join(' '));
   }
-  for(const c of PHARMA.items)add(3,c.title,c.topic+' · '+c.drugs.join(', '),'classes/'+(c.group+1)+'/moa-'+c.id,[c.text,c.common,c.alert].join(' '));
+  for(const c of PHARMA.items)if(!c.locked)add(3,c.title,c.topic+' · '+c.drugs.join(', '),'classes/'+(c.group+1)+'/moa-'+c.id,[c.text,c.common,c.alert].join(' '));
   for(const [k,x] of Object.entries(EXAMS)){
-   add(7,x.title,x.group+' · '+x.questions.length+' questions','examstart/'+k);
+   add(7,x.title,x.group+' · '+(x.count||x.questions.length)+' questions','examstart/'+k);
    x.questions.forEach((q,i)=>{
     const r=lookup.get(q);
     add(r?4:6,label({x,q}),tidy(q.text),'',r?.search||q.options.join(' '),ID(k,i))
@@ -471,7 +476,7 @@ function createStudyTools(){
   const excerpt=(start?'…':'')+text.slice(start,start+limit)+(text.length>start+limit?'…':'');
   const safe=e(excerpt),re=e(query).replace(/[.*+?^{}$()|[\]\\]/g,'\\$&');
   const goTo=r.to+(r.type===1&&pos!==-1?'/'+urlQuery(query):'');
-  return `<button class="st-row st-found" ${r.inspect?'data-inspect="'+e(r.inspect)+'"':'data-go="'+e(goTo)+'"'}><span><small>${e(groups[r.type])}</small><b>${e(r.name)}</b><span>${re?safe.replace(new RegExp(re,'ig'),m=>'<mark>'+m+'</mark>'):safe}</span></span>${arrow()}</button>`
+  return `<button class="st-row st-found" ${r.inspect?'data-inspect="'+e(r.inspect)+'"':'data-go="'+e(goTo)+'"'}><span><small>${e(groups[r.type])}</small><b>${e(r.name)}${r.inspect?'':paidTag(r.to)}</b><span>${re?safe.replace(new RegExp(re,'ig'),m=>'<mark>'+m+'</mark>'):safe}</span></span>${arrow()}</button>`
  }
  function searchPage(query){
   $('globalInput').value=query;

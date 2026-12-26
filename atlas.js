@@ -27,6 +27,7 @@ const CompoundDesk=(()=>{
       </div>
       <div class="chem-summary"><button id="chemShow" aria-expanded="false" aria-controls="chemList"><span class="showMobile">Browse</span><span id="chemCount" role="status"></span> ${ico('sort',16)}</button><button id="chemClear">Clear filters</button></div>
       <div id="chemList" tabindex="-1" aria-label="Matching compounds"></div>
+      ${PAID?'':'<p class="tier-note">'+ordered.length+' of '+FREE.compounds+' compounds are free. Full access opens the rest.</p>'}
      </section>
      <article id="chemDetail" aria-label="Selected compound">
       <div class="chem-title">

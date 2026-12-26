@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"build":"node build.cjs","test":"node --test tests/*.cjs","smoke":"node smoke.cjs","pretest":"npm run build"},"dependencies":{"@supabase/supabase-js":"^2.121.0"},"devDependencies":{"@electric-sql/pglite":"^0.6.4","playwright-core":"^1.66.1"}}

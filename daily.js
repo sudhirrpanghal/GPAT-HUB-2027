@@ -104,9 +104,10 @@ const DailyDrug=(()=>{
  midnight();
  function info(id){
   const m=maps.get(id),n=DRUG_NOTES[id],o=PHARMA.compoundMoA[id],c=PHARMA.items[o.classId];
-  return {id,m,n,o,c,title:name(id),group:n.group||c.title,fx:n.effects||[c.common.replace(/\.?$/,'.'),c.alert].join(' ')};
+  return {id,m,n,o,c,title:name(id),group:n.group||c.title,fx:n.effects||n.classEffects||[c.common.replace(/\.?$/,'.'),c.alert].join(' ')};
  }
  function related(z){
+  if(!z.n.related.length)return '';
   return `<h3>Compare with</h3><div class="dd-rel">${z.n.related.map(([id,label])=>`<button data-peer="${id}"><span><strong>${e(name(id))}</strong><small>${e(label)}</small></span>${ico('arrow',15)}</button>`).join('')}</div>`
  }
  function overview(z){
@@ -147,7 +148,7 @@ const DailyDrug=(()=>{
  }
  function quiz(z,i=0){
   const {qs,match}=z.n;
-  const list=qs.map(([k,j])=>({paper:EXAMS[k].title,q:EXAMS[k].questions[j]}));
+  const list=qs.map(([k,j])=>({paper:EXAMS[k].title,q:paperQuestion(k,j)}));
   list.push({q:recall(z),paper:'Quick recall'});
   const {q,paper}=list[i],isPast=i<qs.length;
   return `<div class="dd-quiz" data-index="${i}"><div class="dd-headline"><h3>${isPast?e(paper)+' · Q'+q.n:'Quick recall'}</h3><small>${isPast?(match?'Class match · '+e(match):'Previous-year question'):'Original practice'}</small></div>
@@ -156,16 +157,18 @@ const DailyDrug=(()=>{
    <div id="dd-feedback" role="status"></div>
    <div class="dd-pages">${list.length>1?list.map(({q,paper},j)=>`<button data-q="${j}" aria-pressed="${j===i}">${j===qs.length?'Recall':(match?'Class PYQ ':'PYQ ')+(j+1)}</button>`).join(''):'<small>No linked past question. This is a new revision exercise.</small>'}</div></div>`
  }
- function answer(i){
+ async function answer(i){
   const z=card,j=+dialog.querySelector('.dd-quiz').dataset.index,p=z.n.qs[j];
-  const q=p?EXAMS[p[0]].questions[p[1]]:recall(z);
+  const q=p?paperQuestion(...p):recall(z),view=dialog.querySelector('.dd-quiz');
+  // Keys for past questions stay on the server until the user answers.
+  if(p&&(!await checkChoice(q,i)||!view.isConnected))return;
   for(const btn of dialog.querySelectorAll('[data-choice]')){
    btn.disabled=true;
    if(+btn.dataset.choice===q.answer)btn.classList.add('dd-right');
    else if(+btn.dataset.choice===i)btn.classList.add('dd-wrong');
   }
   const txt=q.explanation||q.tip||'';
-  dd('feedback').innerHTML=`<strong>${q.answer===i?'Correct':'Answer'} · ${'ABCDE'[q.answer]}</strong>${txt?' '+e(txt):''}`;
+  dd('feedback').innerHTML=`<strong>${!gradeable(q)?'Unscored question':(q.answer===i?'Correct':'Answer')+' · '+'ABCDE'[q.answer]}</strong>${txt?' '+e(txt):''}`;
   const feedback=dd('feedback'),foot=dialog.querySelector('.dd-footer'),body=dd('body');
   const edge=Math.min(foot.getBoundingClientRect().top,dialog.getBoundingClientRect().bottom)-10;
   const delta=feedback.getBoundingClientRect().bottom-edge;
@@ -198,7 +201,7 @@ const DailyDrug=(()=>{
       <div class="dd-caption">
        <h2 id="dd-name" ${title.length>14?'data-long':''}>${e(title)}</h2>
        <div class="dd-formula"><span>${e(m.label)}</span><i></i>${m.mass.toFixed(2)} g/mol</div>
-       ${c?`<button class="dd-class" data-route="classes/${c.group+1}/moa-${c.id}">${e(group)} ${ico('arrow',15)}</button>`:`<span class="dd-class">${e(group)}</span>`}
+       ${c?`<button class="dd-class" data-route="classes/${c.group+1}/moa-${c.id}">${e(group)}${paidTag('classes/'+(c.group+1))} ${ico('arrow',15)}</button>`:`<span class="dd-class">${e(group)}</span>`}
       </div>
       <div class="dd-picture">${html}
        <div class="dd-tools"><div class="dd-view"><button id="dd-view3d" aria-label="3D structure">3D</button><button id="dd-view2d" aria-label="2D structure">2D</button></div>

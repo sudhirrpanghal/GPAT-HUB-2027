@@ -23,7 +23,7 @@ const MechanismNotes=(()=>{
    <div id="moaContent" ${hidden?'hidden':''}>
     <ol class="moa-rail" aria-label="${title} in three steps">${o.steps.map((s,i)=>`<li><span>0${i+1}</span>${e(s)}</li>`).join('')}</ol>
     <p>${e(o.text)}</p>
-    ${group?`<div class="moa-jump"><span>${label}</span><button data-go="classes/${group.group+1}/moa-${group.id}">${e(group.title)} →</button></div>`:''}
+    ${group?`<div class="moa-jump"><span>${label}</span><button data-go="classes/${group.group+1}/moa-${group.id}">${e(group.title)}${paidTag('classes/'+(group.group+1))} →</button></div>`:''}
     ${sources(o)}
    </div>`
  }
@@ -100,7 +100,7 @@ const PharmDesk=(()=>{
  }
  const previews=gs=>gs.map((g,i)=>`<button data-go="classes/${i+1}" class="ph-card" style="--tone:${tones[i]}">
    <span class="ph-art">${sym(catPic[i])}</span><span class="ph-cardNo">${String(i+1).padStart(2,'0')}</span><span class="ph-cardLink">${ico('arrow',18)}</span>
-   <strong>${e(g.title)}</strong><span class="ph-brief">${e(intro[i])}</span><span class="ph-stats">${g.topics.length} topics <i>·</i> ${g.ids.length} study cards</span></button>`).join('');
+   <strong>${e(g.title)}${paidTag('classes/'+(i+1))}</strong><span class="ph-brief">${e(intro[i])}</span><span class="ph-stats">${g.topics.length} topics <i>·</i> ${g.count||g.ids.length} study cards</span></button>`).join('');
  const key='gpat_v15_pharm_pins';
  function saved(){try{return new Set(JSON.parse(localStorage.getItem(key)||'[]').filter(id=>items[id]))}catch{return new Set()}}
  function pickDrugs(o){
@@ -108,7 +108,7 @@ const PharmDesk=(()=>{
  }
  const shuffle=arr=>{let a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  function mount(){
-   const ci=Number(document.querySelector('.ph').dataset.ci),category=cats[ci],base=category?.ids||items.map(o=>o.id);
+   const ci=Number(document.querySelector('.ph').dataset.ci),category=cats[ci],base=category?.ids||items.filter(o=>!o.locked).map(o=>o.id);
    const search=$('phFind'),out=$('phBody'),savedBtn=$('phSaved'),dlg=$('phDialog'),pins=saved(),test=$('phQuiz');
    let only=false,topic=-1,visible=[],seq=[],selected=-1,at=0,timeout=0,practice=false,quizSet=[],pos=0,score=0,opener=null;
    function count(){
@@ -333,11 +333,9 @@ const PharmDesk=(()=>{
      if(pos>=quizSet.length){
        dlg.innerHTML=top('Quick recall')+`<div class="ph-q"><h2 id="phTitle">${score} of ${quizSet.length} correct</h2><p>${score===quizSet.length?'All mechanisms identified.':'Revisit any unfamiliar mechanisms in the class list.'}</p><button class="ph-btn" data-action="again">Practise again</button></div>`;open();return
      }
-     const answer=quizSet[pos],o=items[answer];
-     const others=shuffle(cats[o.group].ids.filter(j=>j!==answer&&!items[j].drugs.some(n=>o.drugs.includes(n))&&items[j].steps[0]!==o.steps[0])).slice(0,3);
-     selected=answer;
+     const card=CLASS_QUIZ[quizSet[pos]];
      dlg.innerHTML=top(`Quick recall · ${pos+1} of ${quizSet.length}`)+`<div class="ph-q"><h2 id="phTitle">Which class fits this mechanism?</h2>
-       <p>${e(o.brief)}</p><div class="ph-answers">${shuffle([answer,...others]).map((j,k)=>`<button data-answer="${j}"><b>${'ABCD'[k]}</b>${e(items[j].title)}</button>`).join('')}</div>
+       <p>${e(card.q)}</p><div class="ph-answers">${card.options.map((title,k)=>`<button data-answer="${k}"><b>${'ABCD'[k]}</b>${e(title)}</button>`).join('')}</div>
        <div id="phFeedback" role="status"></div></div>`;open()
    }
    function begin(){
@@ -356,8 +354,11 @@ const PharmDesk=(()=>{
      if(d.step!==undefined){progress(+d.step);return}
      if(d.molecule){close();go('compounds/'+d.molecule);return}
      if(d.answer!==undefined){
-       const correct=+d.answer===selected;score+=Number(correct);
-       dlg.querySelectorAll('[data-answer]').forEach(el=>{el.disabled=true;el.classList.toggle('right',+el.dataset.answer===selected)});
+       const card=CLASS_QUIZ[quizSet[pos]];
+       if(!await checkChoice(card,+d.answer)||!b.isConnected)return;
+       selected=card.classId;
+       const correct=+d.answer===card.answer;score+=Number(correct);
+       dlg.querySelectorAll('[data-answer]').forEach(el=>{el.disabled=true;el.classList.toggle('right',+el.dataset.answer===card.answer)});
        if(!correct)b.classList.add('incorrect');
        $('phFeedback').innerHTML=`<b>${correct?'Correct.':'Answer · '+e(items[selected].title)}</b><p>${e(items[selected].steps.join(' → '))}</p><div><button data-action="review">Review card</button><button class="ph-btn" data-action="continue">${pos+1===quizSet.length?'See result':'Next question'} →</button></div>`;
        $('phFeedback').scrollIntoView({block:'nearest'});return

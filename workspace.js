@@ -53,7 +53,7 @@ const chapterLabel=title=>title.replace(/^Chapter\s+\d+\s+/i,'');
 function chapterQuestions(){
   const items=[];
   for (const c of STUDY) for (const q of c.quiz||[]){
-    if(q.o && Object.hasOwn(q.o,q.a) && q.q && Object.keys(q.o).length>=2)
+    if(q.o && q.qid && q.q && Object.keys(q.o).length>=2)
       items.push({c,q,chosen:state.quiz?.[c.id]?.[q.n]});
   }
   return items;
@@ -100,7 +100,7 @@ function subjects(){
   ${subjectRows.map(([id,label,units])=>`<section class="subject-group" data-category="${id}" aria-label="${label}"><h3 class="group-title ${id==='core'?'only-sr':''}">${label}</h3>
     <div class="grid subject-grid">${units.map((u,i)=>subjectCard(U[u],i,id)).join('')}</div></section>`).join('')}
   <section class="subject-group" data-category="tools"><h3 class="group-title">Specialist chapters</h3>
-    <div class="specialist-grid">${recommended.map(([id,title])=>`<button data-go="chapter/${id}">${e(title)}${ico('arrow',15)}</button>`).join('')}</div></section>
+    <div class="specialist-grid">${recommended.map(([id,title])=>`<button data-go="chapter/${id}"><span>${e(title)}${paidTag('chapter/'+id)}</span>${ico('arrow',15)}</button>`).join('')}</div></section>
   <button class="exam-banner" data-go="exams"><div><div class="eyebrow">Timed CBT</div><h2>Examination portal</h2><p>${Object.keys(EXAMS).length} practice sets with a timer, review flags and results</p></div><span>View papers ${ico('arrow')}</span></button>
   ${foot()}</main>`;
   $('personalise').onclick=PracticeLab.edit;
@@ -170,9 +170,10 @@ function practiceRound(items){
    <div id="roundNote" aria-live="polite"></div>
    <div class="start-line"><small>${e(chapterLabel(c.title))}</small><button class="primary" id="roundNext" disabled>${pos+1===items.length?'Results':'Next'} ${ico('arrow',16)}</button></div>`);
    let answered=false;
-   $('roundOptions').onclick=ev=>{
+   $('roundOptions').onclick=async ev=>{
     const selected=ev.target.closest('[data-pick]');if(!selected||answered)return;
     answered=true;
+    if(!await checkChoice(q,selected.dataset.pick)){answered=false;return}
     const correct=selected.dataset.pick===q.a;
     if(!correct)misses.push(item);
     $('roundOptions').querySelectorAll('button').forEach(btn=>{
@@ -206,7 +207,7 @@ function paperBrowser(){
  app.innerHTML=`<main class="container test-library">${Learn.nav("exams")}
  <section class="hero hero-tests"><div class="eyebrow">Timed CBT · ${Object.keys(EXAMS).length} sets</div><h1>Examination portal</h1>
  <p>Set a timer, mark questions for review and check your answers after you submit.</p>
- <div class="hero-actions">${exam&&EXAMS[exam.key]?`<button data-go="${exam.finished?'examresult':'exam'}/${exam.key}">${exam.finished?'Last result':'Resume saved examination'} ${ico('arrow')}</button>`:''}<button class="secondary" data-go="mock">Custom mock</button><button class="secondary" data-go="history">Test history</button></div></section>
+ <div class="hero-actions">${exam&&EXAMS[exam.key]?`<button data-go="${exam.finished?'examresult':'exam'}/${exam.key}">${exam.finished?'Last result':'Resume saved examination'} ${ico('arrow')}</button>`:''}<button class="secondary" data-go="mock">Custom mock${paidTag('mock')}</button><button class="secondary" data-go="history">Test history</button></div></section>
  <div class="paper-filter">${pillBar('paperTypes',opts,'Filter timed sets')}<label>${ico('search',17)}<input id="paperSearch" type="search" aria-label="Find an exam by name or year" placeholder="Find a paper or year"></label></div>
  <div class="paper-info"><strong id="paperTotal" aria-live="polite">${Object.keys(EXAMS).length} sets</strong><details><summary>About these papers</summary><p>The 2013–2024 papers have 125 questions each, including both 2023 shifts. The 2025 compilation has 114 and the 2026 compilation has 124. Each scored answer earns 4 marks if correct or loses 1 if incorrect. Blank and unscored questions carry no penalty.</p></details></div>
  ${examGroups.map((g,i)=>`<section data-papers="${labels[i]}"><div class="sectionhead"><h2>${e(g)}</h2></div><div class="grid">${orderedExamEntries(g).map(([k,x])=>examTile(k,x)).join('')}</div></section>`).join('')}
